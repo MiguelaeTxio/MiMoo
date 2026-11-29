@@ -3,6 +3,8 @@ name: Build and Deploy APK
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - 'DOCS/SESSION/BITACORAS/**'
 
 jobs:
   build:

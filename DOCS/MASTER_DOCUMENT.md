@@ -9,11 +9,12 @@ commitear como cualquier otro archivo del proyecto, vía
 
 ## TABLA DE HITOS
 
-**El estado de cada hito (EN PROGRESO / PAUSADO) vive exclusivamente
-en `DOCS/ANNEX_ROUTER.md` — este archivo nunca lo menciona.** Este
-documento es puramente descriptivo: qué es cada hito y, más abajo en
-la Hoja de Ruta Estratégica, qué hay construido/verificado y qué
-queda abierto en cada uno.
+**Desde 2026-11-29 no hay hito «EN PROGRESO» ni «PAUSADO»: todos los
+hitos están abiertos y cada sesión trabaja por tarea** (ver
+`DOCS/ANNEX_ROUTER.md` y `DOCS/SESSION/BITACORAS/README.md`). Este
+documento es puramente descriptivo: qué es cada hito y, más abajo en la
+Hoja de Ruta Estratégica, qué hay construido/verificado y qué queda
+abierto en cada uno.
 
 | Hito | Título | Anexo |
 |---|---|---|

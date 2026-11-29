@@ -1,54 +1,62 @@
 # MIMOO — ENRUTADOR DE ANEXOS
 
-*Vive en `DOCS/ANNEX_ROUTER.md`. **Único archivo del repositorio con
-potestad para decir qué hito está EN PROGRESO** (instrucción explícita
-y repetida de Miguel Ángel, 2026-07-15). Ningún otro archivo —
-`MASTER_DOCUMENT.md`, ningún `ANNEX_H0X.md`, `RESUMPTION_POINT.md` —
-contiene esa información. Editar y commitear como cualquier otro
+*Vive en `DOCS/ANNEX_ROUTER.md`. Editar y commitear como cualquier otro
 archivo del proyecto, vía `newflow-android-edit`.*
 
 ---
 
-## PRINCIPIO FUNDAMENTAL
+## 1. Función
 
-Solo existen **dos** estados posibles para un hito: **EN PROGRESO** y
-**PAUSADO**. Nunca "completado" — ningún hito lo está jamás.
+**Modelo de trabajo vigente desde 2026-11-29, decisión de Miguel Ángel:
+sesiones por tarea, no por hito.** Ya no hay un hito «EN PROGRESO» ni
+«PAUSADO»: todos los hitos están abiertos y cada sesión trabaja en una
+tarea (y sus tareas relacionadas), que puede caer en uno o varios
+hitos. Varias sesiones pueden estar abiertas a la vez (las antiguas
+«invasoras»).
 
-Debe haber **siempre exactamente un** hito EN PROGRESO — nunca cero,
-nunca dos. Todos los demás están PAUSADOS.
+Este archivo es ahora:
 
-`MASTER_DOCUMENT.md` y los anexos (`DOCS/ANNEX_H0X.md`) son
-puramente descriptivos: qué está construido/verificado y qué queda
-abierto, sin mencionar jamás su propio estado.
+1. **El índice de hitos** (tabla de abajo): qué anexo corresponde a
+   cada hito. `DOCS/MASTER_DOCUMENT.md` sigue siendo la descripción de
+   cada hito.
+2. **El puntero a las sesiones abiertas:** las sesiones abiertas son las
+   bitácoras de `DOCS/SESSION/BITACORAS/` (una por sesión, ver su
+   `README.md`). La carpeta es la «bitácora general»: no hay un archivo
+   compartido que editen todas, para que dos sesiones a la vez no
+   choquen en git.
+
+Al arrancar, cada sesión clasifica su tarea en el hito que le toca; cada
+tarea relacionada que surja, en el suyo (existente o nuevo, ver sección
+5), aunque sea distinto del de la tarea inicial.
 
 ---
 
-## TABLA DE ESTADO
+## 2. Tabla de Enrutamiento
 
-| Hito | Anexo | Estado |
+| Hito | Título resumido | Anexo |
 |---|---|---|
-| H01 | `DOCS/ANNEX_H01.md` | PAUSADO |
-| H02 | `DOCS/ANNEX_H02.md` | PAUSADO |
-| H03 | `DOCS/ANNEX_H03.md` | PAUSADO |
-| H04 | `DOCS/ANNEX_H04.md` | PAUSADO |
-| H05 | `DOCS/ANNEX_H05.md` | PAUSADO |
-| H06 | `DOCS/ANNEX_H06.md` | PAUSADO |
-| H07 | `DOCS/ANNEX_H07.md` | PAUSADO |
-| H08 | `DOCS/ANNEX_H08.md` | PAUSADO |
-| H09 | `DOCS/ANNEX_H09.md` | PAUSADO |
-| H10 | `DOCS/ANNEX_H10.md` | PAUSADO |
-| H11 | `DOCS/ANNEX_H11.md` | PAUSADO |
-| H12 | `DOCS/ANNEX_H12.md` | ← **EN PROGRESO** |
-| H13 | `DOCS/ANNEX_H13.md` | PAUSADO |
-| H14 | `DOCS/ANNEX_H14.md` | PAUSADO |
-| H15 | `DOCS/ANNEX_H15.md` | PAUSADO |
-| H16 | `DOCS/ANNEX_H16.md` | PAUSADO |
-| H17 | `DOCS/ANNEX_H17.md` | PAUSADO |
-| H18 | `DOCS/ANNEX_H18.md` | PAUSADO |
+| H01 | Buscar y Escuchar: Streaming de Audio bajo Demanda | `DOCS/ANNEX_H01.md` |
+| H02 | Descarga a Local: yt-dlp + Opus + Queue | `DOCS/ANNEX_H02.md` |
+| H03 | Biblioteca Local: Reproducción Offline, CRUD, Favoritos y Carátulas | `DOCS/ANNEX_H03.md` |
+| H04 | Listas de Reproducción Locales | `DOCS/ANNEX_H04.md` |
+| H05 | Búsqueda de Álbumes Completos vía MusicBrainz | `DOCS/ANNEX_H05.md` |
+| H06 | Exportar/Importar Repositorio de Música vía Google Drive | `DOCS/ANNEX_H06.md` |
+| H07 | Persistencia de Enlaces + Sincronización Automática + Actualizaciones In-App + Controles de Reproducción | `DOCS/ANNEX_H07.md` |
+| H08 | Búsqueda de Listas de Reproducción + Música Relacionada ("Radio") | `DOCS/ANNEX_H08.md` |
+| H09 | Radios Online del Mundo por Género/Tema/Década (Radio-Browser.info) | `DOCS/ANNEX_H09.md` |
+| H10 | Hash de Compartición de Contenido | `DOCS/ANNEX_H10.md` |
+| H11 | Canales — Suscripciones y Descarga Automática | `DOCS/ANNEX_H11.md` |
+| H12 | Directorio de Música (Artista/Álbum/Canción) + Favoritos sin Descarga | `DOCS/ANNEX_H12.md` |
+| H13 | UX del Reproductor (ExoPlayer) — Estado Visual de Controles | `DOCS/ANNEX_H13.md` |
+| H14 | Almacenamiento de la Biblioteca — Carpeta Configurable y Traslado | `DOCS/ANNEX_H14.md` |
+| H15 | miMooutCast — Radio de Ancla a la Carta (Géneros/Décadas) | `DOCS/ANNEX_H15.md` |
+| H16 | Lista Negra ("No me gusta") de Artistas y Temas | `DOCS/ANNEX_H16.md` |
+| H17 | Karaoke & Lyrics | `DOCS/ANNEX_H17.md` |
+| H18 | Play y Ordenación de Listas de Items | `DOCS/ANNEX_H18.md` |
 
 ---
 
-## HISTORIAL DE CAMBIOS DE HITO
+## 3. Histórico del modelo anterior (hito EN PROGRESO, hasta S037)
 
 - **2026-08-17** — PCH explícito de Miguel Ángel a mitad de sesión:
   **H18 pasa a PAUSADO** (sin incidencia nueva propia -- toda la
@@ -314,3 +322,37 @@ abierto, sin mencionar jamás su propio estado.
   fallos reales corregidos, pero con la reconciliación posterior al
   traslado y el traslado en segundo plano todavía abiertos — ver
   `DOCS/ANNEX_H14.md`.
+
+---
+
+## 4. Protocolo de Enrutamiento (desde 2026-11-29)
+
+1. La sesión arranca con la tarea que Miguel Ángel indica; no se
+   pregunta por dónde empezar.
+2. El modelo clasifica la tarea en su hito (tabla de la sección 2) y lo
+   declara en la bitácora de la sesión y en el PAH.
+3. Cada tarea relacionada que surja va a su propio hito, aunque no sea
+   el de la tarea inicial. Se anota en la tabla de tareas de la
+   bitácora.
+4. Al cerrar, `COMPLETADAS EN S{N}` en el anexo de cada hito tocado
+   (cada sesión escribe solo su entrada; hoja de ruta solo en lo
+   trabajado).
+
+---
+
+## 5. Hito nuevo
+
+Si una tarea no encaja en ningún hito, el modelo crea el hito nuevo sin
+preguntar y sin PCH: hace `git pull` antes (por si otra sesión usó el
+número), crea `DOCS/ANNEX_H{nn}.md`, añade la fila a la tabla de la
+sección 2 y a la tabla de `DOCS/MASTER_DOCUMENT.md`, y lo anota en la
+bitácora.
+
+---
+
+## 6. Nota sobre H12
+
+H12 (Directorio de Música + Favoritos sin Descarga) fue el último hito
+marcado EN PROGRESO en el modelo anterior (desde 2026-08-17). Se
+mantiene como un hito más del índice, sin marcador especial; su hoja de
+ruta sigue en `DOCS/ANNEX_H12.md`.
