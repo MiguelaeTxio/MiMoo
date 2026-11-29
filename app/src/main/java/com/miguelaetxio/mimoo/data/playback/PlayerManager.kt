@@ -666,6 +666,21 @@ class PlayerManager @Inject constructor(
                         "(1=usuario/app 2=foco 3=auricular 4=remoto 5=fin 6=salida suprimida) " +
                         "pausedByCallState=$pausedByCallState hilo=${Thread.currentThread().name}",
                 )
+                val sinceResume = android.os.SystemClock.elapsedRealtime() - callResumeAtMs
+                if (!playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST &&
+                    callResumeAtMs > 0L && sinceResume < 4_000L && !pausedByCallState
+                ) {
+                    // Una sola vez por llamada: pausa ajena nada más colgar, se reanuda.
+                    callResumeAtMs = 0L
+                    StreamingDebugLogger.log(
+                        appContext,
+                        "llamada: pausa ajena a ${sinceResume} ms de reanudar -- se vuelve a reanudar",
+                    )
+                    managerScope.launch {
+                        kotlinx.coroutines.delay(500)
+                        kotlinx.coroutines.withContext(Dispatchers.Main) { player.play() }
+                    }
+                }
             }
 
             override fun onPlaybackSuppressionReasonChanged(playbackSuppressionReason: Int) {
@@ -6253,6 +6268,9 @@ class PlayerManager @Inject constructor(
 
     /** Salidas de audio externas (Bluetooth, cable, USB) de antes de la llamada. */
     private var outputsBeforeCall: Set<String> = emptySet()
+    // S037 -- logs 2026-11-28/29: tras reanudar al colgar, algo externo (no nuestro
+    // código) vuelve a pausar a los 1,2-2,5 s y la música no arranca sola.
+    private var callResumeAtMs: Long = 0L
 
     /**
      * Identificadores de las salidas externas conectadas ahora. Los
@@ -6329,6 +6347,7 @@ class PlayerManager @Inject constructor(
                                 )
                             } else {
                                 player.play()
+                                callResumeAtMs = android.os.SystemClock.elapsedRealtime()
                                 StreamingDebugLogger.log(
                                     appContext,
                                     "llamada: reanudado -- isPlaying=${player.isPlaying} playbackState=${player.playbackState}",
