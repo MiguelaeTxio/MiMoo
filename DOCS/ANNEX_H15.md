@@ -1668,6 +1668,13 @@ de debug de 67 minutos.
 todavía.** H15 sigue PAUSADO -- H12 fue el hito EN PROGRESO durante
 toda la sesión, sin PCH.
 
+## COMPLETADAS EN S037 (2026-11-22/29, incidencia real, sesión por tarea)
+
+- **Sin internet** (`b25cfb9`): el bucle espera en vez de avanzar el offset; HTTP 400 de MusicBrainz por offset excesivo vuelve a 0.
+- **Causa real del «solo suena un tema»** (`80e89ce`): log del 22/11 (Clásica/Bach). Con «repetir lista» activo (`repeat=2` en todo el log) `topUpRadioQueueIfNeeded()` salía en silencio y la cola se quedaba con un tema. Al arrancar miMooutCast se apaga la repetición. Se supone que afectaba también a género, década y país (no probado: no había log de esos casos).
+- **Estado real de los datos** (medido): semilla de géneros 22.220 temas (~540 géneros, 21.086 IDs de YouTube distintos); semilla de décadas 2.787 temas; origen sin semilla (siempre MusicBrainz en directo).
+- **Intento descartado** (`de76459`, revertido en `f17822e`): usar emisoras reales de Radio-Browser. Miguel Ángel: lo que quiere es música de artistas del género/década/país, sin anuncios ni presentadores; las emisoras no lo garantizan.
+
 ## Hoja de Ruta para la Siguiente Sesión que retome H15
 
 Sustituye a la hoja de ruta anterior (verificación de S030/S032, ya
@@ -1693,3 +1700,8 @@ superada por el trabajo real de S034 de arriba).
    temas y aviso "Sin más música" en ancla agotada (S032), y que
    `radio_relacionados_debug.txt` no recibe ninguna línea durante una
    sesión de miMooutCast (S032 puntos 14-15).
+
+### Añadido al cierre de S037 (sustituye a lo anterior en lo que se contradiga)
+
+1. Verificar en el móvil (build 793 o posterior) miMooutCast con Clásica, una década y un país. Si falla, leer `mimooutcast_debug.txt` y `streaming_debug.txt` del intento exacto subido a Drive justo después, y corregir con evidencia.
+2. Origen sigue sin semilla propia: no ampliar la base de enlaces hasta ver, con logs, que el fallo está en la semilla y no en la cola.

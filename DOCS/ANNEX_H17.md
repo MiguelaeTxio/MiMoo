@@ -217,6 +217,10 @@ AHORA TAMBIÉN de que la línea activa del teleprompter se ve centrada.
 
 ---
 
+## COMPLETADAS EN S037 (2026-11-22/29, incidencia real, sesión por tarea)
+
+- **Karaoke sin letra en la primera canción** (`6621842`, `20fb6bf`): lrclib devolvía 404 con `Various Artists` y con «Artista - Título»; ahora se separa el crédito, se prueba `/search`, y no se cachean fallos de red. `PlayerBarViewModel` ya no repite la consulta por cada actualización de la fila. Sin verificar en el móvil.
+
 ## Hoja de Ruta para la Siguiente Sesión que retome H17
 
 1. Verificar en dispositivo real, con el fix de `cleanSongTitle()` ya

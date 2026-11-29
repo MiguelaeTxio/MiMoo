@@ -704,3 +704,18 @@ cobertura) mete al player en `Player.STATE_IDLE`, Media3 exige
 - Actualización silenciosa/automática de la app sin confirmación
   explícita de Miguel Ángel.
 - Publicación en Google Play — fuera de alcance del proyecto entero.
+
+## COMPLETADAS EN S037 (2026-11-22/29, incidencias reales, sesión por tarea)
+
+Todo con evidencia de logs reales subidos a Drive.
+
+- **Drive sin cobertura** (`9445b4d`): sin conexión no se muestran diálogos de permiso ni de error (`AutoSyncViewModel.isOffline`).
+- **Registros de diagnóstico** (`49fb216`, `9831471`): transiciones de cola, estado de llamadas, motivo de cada cambio de `playWhenReady` y órdenes de apps externas a la sesión.
+- **Actualizaciones** (`6412462`, `6f32108`): si la última versión ya está descargada se va directo a instalar (confirmado por Miguel Ángel); «Actualizaciones» es ahora la primera sección de Ajustes.
+- **Bluetooth** (`2c2c1d8`, `95f85ba`): pausar solo al quedarse sin NINGUNA salida externa, no al cambiar de dispositivo (pausa por desconexión confirmada en logs del 15/11).
+- **Llamadas** (`d493ee5`): reanudar solo si MiMoo sonaba al empezar la llamada (con la música parada, 3 de 3 llamadas no la arrancaron).
+- **Pausa ajena tras llamada** (`9f59482`, `9b739fb`): en 5 llamadas (24/11 18:19, 25/11 10:55, 28/11 12:00 y 16:07, 29/11 11:56) una pausa que no viene de nuestro código llega 1,2-2,5 s tras reanudar y la música queda parada (hasta 9 min). Origen NO identificado (hipótesis sin probar: auricular o coche al colgar). Mitigación: si llega una pausa en los 4 s posteriores se reanuda una vez más; y se registra el botón multimedia y el hilo de cada pausa.
+
+### Añadido al cierre de S037 (sustituye a lo anterior en lo que se contradiga)
+
+1. Probar una llamada con música sonando en el build 796 o posterior. Si la música vuelve a pararse, leer en el log las líneas `sesión: botón multimedia`, `hilo=` y `pausa ajena` para identificar quién pausa.

@@ -36,6 +36,7 @@ abierto en cada uno.
 | H16 | Lista Negra ("No me gusta") de Artistas y Temas | `DOCS/ANNEX_H16.md` |
 | H17 | Karaoke & Lyrics | `DOCS/ANNEX_H17.md` |
 | H18 | Play y Ordenación de Listas de Items | `DOCS/ANNEX_H18.md` |
+| H19 | Resolución de Problemas (incidencias reales en dispositivo) | `DOCS/ANNEX_H19.md` |
 
 **Resumen de qué hay construido en cada hito (migrado desde la sesión
 skill-based, 2026-07-02; actualizado 2026-07-15):**

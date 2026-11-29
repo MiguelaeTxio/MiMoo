@@ -142,3 +142,7 @@ de verificación.
 - 4 archivos físicos duplicados de prueba en `Canal IMAR/_sin_album`
   (3) y `Canal IMAR/Sencillos` (1) — Miguel Ángel prefiere borrarlos
   desde la app (PASO 5, ya disponible) en vez de a mano.
+
+## COMPLETADAS EN S037 (2026-11-22/29, incidencia real, sesión por tarea)
+
+- **Descargas completadas reproducibles** (`071a268`): tocar una fila completada en `DownloadsScreen` reproduce desde el archivo local (`playCompleted`). Sin verificar en el móvil.

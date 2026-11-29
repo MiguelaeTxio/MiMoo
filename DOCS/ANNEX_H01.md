@@ -105,3 +105,8 @@ bloqueantes pendientes. Mejoras opcionales sin prioridad confirmada:
 manejo de errores más pulido en `SearchScreen`, indicador visual
 diferenciado "resolviendo stream" vs "buscando", lectura de caché de
 búsqueda al reabrir la app.
+
+## COMPLETADAS EN S037 (2026-11-22/29, incidencia real, sesión por tarea)
+
+- **Importar varios enlaces de golpe** (`2830fff`): botón «Añadir otro enlace» en `ImportLinkScreen`; los enlaces resueltos se fusionan sin duplicar por `youtubeId`, cada pista guarda su `sourceUrl`.
+- **Sin «Lista importada»** (`648e4ad`): corrección de un error mío. Importar varios enlaces son sencillos sueltos, no una lista; con `batchMode` no se crea lista. Sin verificar en el móvil.

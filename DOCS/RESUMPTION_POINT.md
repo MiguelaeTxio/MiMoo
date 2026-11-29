@@ -1,6 +1,6 @@
 # PUNTO DE REANUDACIÓN — MiMoo
 
-**Última sesión cerrada:** S036 (2026-09-08/14)
+**Última sesión cerrada:** S037 (2026-09-25 a 2026-11-29)
 **Sesiones abiertas:** las bitácoras de `DOCS/SESSION/BITACORAS/`
 
 > Desde 2026-11-29 (sesiones por tarea) este archivo **no es el punto de
@@ -11,6 +11,14 @@
 ---
 
 ## Qué hacer en la siguiente sesión — EMPEZAR POR AQUÍ
+
+La siguiente sesión (S038) es de **resolución de problemas (H19)**: arranca con la incidencia que Miguel Ángel indique y, si hay logs recientes en la carpeta de Drive de intercambio, los lee primero. Cada arreglo se anota en el anexo del hito al que pertenece el código tocado (modelo por tarea, ver `DOCS/ANNEX_ROUTER.md`).
+
+Pendiente de verificar en el móvil, sin cambios nuevos que hacer antes de ver logs:
+1. miMooutCast con Clásica, una década y un país (build 793 o posterior). Ver `DOCS/ANNEX_H15.md`, «Añadido al cierre de S037».
+2. Llamada con música sonando (build 796 o posterior). Ver `DOCS/ANNEX_H07.md`, «Añadido al cierre de S037».
+
+## Histórico: peticiones al cerrar S036 (todas cerradas en S037, ver más abajo)
 
 Miguel Ángel dio tres peticiones explícitas al cerrar S036, palabras
 suyas, sin diagnosticar ni diseñar todavía en esta sesión. Ninguna
