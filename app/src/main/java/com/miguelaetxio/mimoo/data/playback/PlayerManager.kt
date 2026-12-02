@@ -4627,6 +4627,19 @@ class PlayerManager @Inject constructor(
         // botón "Dejar de buscar").
         radioAnchor = anchor
         manualAnchorActive = true
+        // S038 -- logs reales 2026-12-02 10:38 y 11:33: al abrir la app,
+        // la cola restaurada (pista sin artista) dejaba pendiente el
+        // aviso "¿quién es el artista?"; `topUpRadioQueueIfNeeded()`
+        // sale en silencio mientras está pendiente, y miMooutCast se
+        // quedaba en el primer tema. Una sesión con ancla elegida a mano
+        // ya tiene ancla: el aviso queda obsoleto.
+        // ---
+        // S038 -- a manual anchor makes the pending artist prompt
+        // obsolete; it was silently blocking every top-up.
+        radioArtistPromptPending = false
+        withContext(Dispatchers.Main) {
+            _state.value = _state.value.copy(radioArtistPromptTrackTitle = null)
+        }
         radioAnchorArtist = displayLabel
         radioAnchorArtistFallback = displayLabel
         radioAnchorTrackTitle = displayLabel
