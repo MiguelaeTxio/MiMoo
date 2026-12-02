@@ -780,6 +780,17 @@ class MainActivity : ComponentActivity() {
                                 )
                             }
                             CompactDrawerItem(
+                                label = "Ajustes",
+                                icon = Icons.Filled.Settings,
+                                selected = currentRoute == Screen.Settings.route,
+                                onClick = {
+                                    navController.navigate(
+                                        Screen.Settings.route,
+                                    ) { launchSingleTop = true }
+                                    scope.launch { drawerState.close() }
+                                },
+                            )
+                            CompactDrawerItem(
                                 label = "Búsqueda",
                                 icon = Icons.Filled.Search,
                                 selected = currentRoute == Screen.Search.route,
@@ -929,17 +940,6 @@ class MainActivity : ComponentActivity() {
                                 onClick = {
                                     navController.navigate(
                                         Screen.Stats.route,
-                                    ) { launchSingleTop = true }
-                                    scope.launch { drawerState.close() }
-                                },
-                            )
-                            CompactDrawerItem(
-                                label = "Ajustes",
-                                icon = Icons.Filled.Settings,
-                                selected = currentRoute == Screen.Settings.route,
-                                onClick = {
-                                    navController.navigate(
-                                        Screen.Settings.route,
                                     ) { launchSingleTop = true }
                                     scope.launch { drawerState.close() }
                                 },
