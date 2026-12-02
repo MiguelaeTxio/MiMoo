@@ -1705,3 +1705,10 @@ superada por el trabajo real de S034 de arriba).
 
 1. Verificar en el móvil (build 793 o posterior) miMooutCast con Clásica, una década y un país. Si falla, leer `mimooutcast_debug.txt` y `streaming_debug.txt` del intento exacto subido a Drive justo después, y corregir con evidencia.
 2. Origen sigue sin semilla propia: no ampliar la base de enlaces hasta ver, con logs, que el fallo está en la semilla y no en la cola.
+
+## COMPLETADAS EN S038 (2026-12-02, logs reales, sesión por tarea)
+
+- **Verificado en el build 800** (logs del 02/12): «Años 80» arranca al instante con la semilla validada y suenan temas de los 80; Clásica arranca al instante con los enlaces validados.
+- **Clásica, búsqueda en vivo** (`cdbe061`, build 801): encolaba a The Beatles, Bocelli y Ariana Grande, Wynton Marsalis, Xiu Xiu, まらしぃ… por llevar «classical» entre otras etiquetas de MusicBrainz. Decisión de Miguel Ángel (opción 2): solo se acepta el artista si «classical» es su género con más votos (empate incluido); si no, o si MusicBrainz no responde, se descarta y queda en el log («Clásica: se descarta…»). Los enlaces validados no se tocan.
+- **Origen solo no sonaba nunca** (`eee090a`, build 801): 4 intentos (Anglosajona ×3, Hispanoamérica) mostraban un artista y ningún tema. Sin semilla, el primer tema iba por MusicBrainz + YouTube sin título (hasta 80 s) y el tope de 10 s de la primera búsqueda lo cortaba. Ahora se precarga la semilla validada de décadas (todas) filtrada por el grupo de origen del artista: ~1.100 Hispanoamérica, ~1.050 Anglosajona, ~335 Europea, ~48 Mundial. Al agotarse sigue la búsqueda en vivo.
+- Pendiente: verlo en el móvil (build 801 o posterior).
