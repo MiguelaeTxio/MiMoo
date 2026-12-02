@@ -719,3 +719,8 @@ Todo con evidencia de logs reales subidos a Drive.
 ### Añadido al cierre de S037 (sustituye a lo anterior en lo que se contradiga)
 
 1. Probar una llamada con música sonando en el build 796 o posterior. Si la música vuelve a pararse, leer en el log las líneas `sesión: botón multimedia`, `hilo=` y `pausa ajena` para identificar quién pausa.
+
+## COMPLETADAS EN S038 (2026-11-29/12-02, logs reales, sesión por tarea)
+
+- **Verificación de la pausa ajena tras colgar (build 798, logs del 30/11 al 02/12):** 20 llamadas con música sonando reanudaron bien; ninguna pausa ajena en los 4 s posteriores (cero líneas `pausa ajena`). Las dos pausas posteriores (30/11 14:19:47 y 17:46:58) son nuestras y correctas: se desconectó la última salida Bluetooth y se pausa para no sonar por el altavoz. Los botones multimedia que llegan son de `com.android.bluetooth` (126 play / 127 pausa) y coinciden con pulsaciones reales.
+- **Música sonando en plena llamada** (`e617bb9`, build 799): log del 02/12 08:36. La llamada entró justo con la cola terminada (`playbackState=4`); `topUpRadioQueueIfNeeded()` añadió una pista y hacía `play()` aunque la llamada tuviera la música pausada (`estado=2 isPlaying=true` durante 14 s). Ahora, si la pausa es de la llamada, la pista nueva se deja preparada y la reanuda el colgar.
