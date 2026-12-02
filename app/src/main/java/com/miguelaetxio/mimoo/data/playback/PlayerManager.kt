@@ -2289,7 +2289,15 @@ class PlayerManager @Inject constructor(
                             // Fix del fallo de autoplay -- ver docstring.
                             player.prepare()
                             player.seekTo(insertIndex, 0)
-                            player.play()
+                            // S038 -- log real 2026-12-02 08:36: la
+                            // llamada entró con la cola terminada; la
+                            // pista nueva se ponía a sonar en plena
+                            // llamada. Si la pausa es de la llamada, se
+                            // deja preparada y la reanuda el colgar.
+                            // ---
+                            // S038 -- if paused by a call, leave it
+                            // prepared; hanging up resumes it.
+                            if (!pausedByCallState) player.play()
                         }
                         syncStateFromPlayer()
                     }
