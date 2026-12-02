@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.PlaylistPlay
 import androidx.compose.material.icons.filled.Podcasts
+import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material.icons.filled.QueueMusic
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Search
@@ -328,6 +329,23 @@ class MainActivity : ComponentActivity() {
         handleShareFileIntent(intent)
     }
 
+    /**
+     * S038 -- cierra MiMoo del todo: para la música, detiene el
+     * servicio de reproducción, quita la tarea de recientes y termina
+     * el proceso (la próxima apertura arranca desde cero).
+     * ---
+     * S038 -- fully closes MiMoo: pause, stop the playback service,
+     * remove the task and end the process.
+     */
+    private fun closeAppCompletely() {
+        playerManager.pause()
+        stopService(
+            Intent(this, com.miguelaetxio.mimoo.data.playback.MiMooPlaybackService::class.java),
+        )
+        finishAndRemoveTask()
+        android.os.Process.killProcess(android.os.Process.myPid())
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         handleViewIntent(intent)
@@ -358,6 +376,10 @@ class MainActivity : ComponentActivity() {
             var showStorageExplanation by remember {
                 mutableStateOf(!storageManager.hasRootUri())
             }
+            // S038 -- petición de Miguel Ángel: botón de cerrar la app
+            // con confirmación (quitarla de recientes no la cierra si
+            // está sonando: el servicio de reproducción sigue vivo).
+            var showCloseAppDialog by remember { mutableStateOf(false) }
             val drawerState = rememberDrawerState(
                 initialValue = DrawerValue.Closed,
             )
@@ -497,6 +519,23 @@ class MainActivity : ComponentActivity() {
                         autoSyncViewModel.clearStatsConsentRequired()
                         autoSyncViewModel.retryAuthorization(this@MainActivity)
                     }
+                }
+
+                if (showCloseAppDialog) {
+                    MiMooAlertDialog(
+                        onDismissRequest = { showCloseAppDialog = false },
+                        title = { Text("Cerrar aplicación") },
+                        text = { Text("Se para la música y MiMoo se cierra del todo. ¿Cerrar?") },
+                        confirmButton = {
+                            TextButton(onClick = {
+                                showCloseAppDialog = false
+                                closeAppCompletely()
+                            }) { Text("Cerrar") }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { showCloseAppDialog = false }) { Text("Cancelar") }
+                        },
+                    )
                 }
 
                 // Permiso de Drive denegado: siempre se avisa, con Aceptar
@@ -942,6 +981,15 @@ class MainActivity : ComponentActivity() {
                                         Screen.Stats.route,
                                     ) { launchSingleTop = true }
                                     scope.launch { drawerState.close() }
+                                },
+                            )
+                            CompactDrawerItem(
+                                label = "Cerrar aplicación",
+                                icon = Icons.Filled.PowerSettingsNew,
+                                selected = false,
+                                onClick = {
+                                    scope.launch { drawerState.close() }
+                                    showCloseAppDialog = true
                                 },
                             )
                             }
