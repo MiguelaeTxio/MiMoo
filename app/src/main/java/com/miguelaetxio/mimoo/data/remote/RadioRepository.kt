@@ -204,7 +204,19 @@ class RadioRepository @Inject constructor(
      * para poder comprobar si contiene el género del ancla sin perder
      * información por el camino.
      */
-    data class ArtistProfile(val genres: Set<String>, val country: String?, val decadeBegin: Int?)
+    data class ArtistProfile(
+        val genres: Set<String>,
+        val country: String?,
+        val decadeBegin: Int?,
+        /**
+         * S038 -- géneros con más votos (empates incluidos), en
+         * minúsculas. Lo usa miMooutCast Clásica para aceptar solo
+         * artistas cuyo género principal sea clásica.
+         * ---
+         * S038 -- top-voted genres (ties included), lowercase.
+         */
+        val topGenres: Set<String> = emptySet(),
+    )
 
     /**
      * SOLO se llama una vez, al arrancar una sesión de Radio -- ver
@@ -2163,10 +2175,16 @@ class RadioRepository @Inject constructor(
             val detail = musicBrainzApiService.lookupArtist(mbid)
             noteSuccess()
             val genres = detail.genres.map { it.name }.filter { it.isNotBlank() }.toSet()
+            val maxVotes = detail.genres.maxOfOrNull { it.count }
+            val topGenres = detail.genres
+                .filter { it.name.isNotBlank() && it.count == maxVotes }
+                .map { it.name.lowercase().trim() }
+                .toSet()
             ArtistProfile(
                 genres = genres,
                 country = detail.country?.trim()?.ifBlank { null },
                 decadeBegin = parseDecadeBegin(detail.lifeSpan?.begin),
+                topGenres = topGenres,
             )
         } catch (e: CancellationException) {
             throw e

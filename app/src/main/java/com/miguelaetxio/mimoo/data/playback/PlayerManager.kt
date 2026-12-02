@@ -4905,6 +4905,9 @@ class PlayerManager @Inject constructor(
             // para que `onPlayerError()` sepa bajo qué género anotar
             // el enlace roto si este vídeo ya no existe.
             var candidateSeedGenre: String? = null
+            // S038 -- candidato de Clásica sacado de MusicBrainz en vivo
+            // (no de los enlaces validados): se filtra abajo.
+            var liveClassicalCandidate = false
             // H15 (miMooutCast), S032 -- solo para década sola: año
             // central de la década ±5, propuesta de Miguel Ángel tras
             // ver que el rango de 10 años completo hacía la búsqueda
@@ -5105,6 +5108,7 @@ class PlayerManager @Inject constructor(
                 // artista) y, si es clásica, `suggestWorkForArtist()`
                 // (una obra suya). Mejor lento-pero-fiable de reserva
                 // que rápido-pero-vacío sin ninguna alternativa.
+                liveClassicalCandidate = anchor.isClassical
                 val fast = radioRepository.suggestWorkForGenre(
                     genre = anchor.genre,
                     excludeArtists = windowLower,
@@ -5188,6 +5192,27 @@ class PlayerManager @Inject constructor(
             // kdoc: la Lista Negra necesita contención, no solo
             // igualdad exacta contra `windowLower`.
             if (artistName.lowercase() in windowLower || containsDislikedArtist(artistName, knownTitle)) continue
+            // S038 -- decisión de Miguel Ángel (opción 2), log real
+            // 2026-12-02: la búsqueda en vivo de Clásica encolaba a The
+            // Beatles, Ariana Grande, Wynton Marsalis... porque llevan
+            // la etiqueta "classical" en MusicBrainz entre otras. Solo
+            // se acepta el artista si clásica es su género con MÁS
+            // votos (empate incluido); si no, o si no se puede
+            // consultar, se descarta.
+            // ---
+            // S038 -- live Classical candidates are accepted only if
+            // classical is the artist's top-voted genre.
+            if (liveClassicalCandidate) {
+                val top = radioRepository.lookupArtistProfile(artistName)?.topGenres.orEmpty()
+                if (anchor.genre.lowercase() !in top) {
+                    MimooutcastDebugLogger.log(
+                        appContext, storageManager,
+                        "Clásica: se descarta '$artistName' -- género principal en MusicBrainz=" +
+                            "[${top.joinToString()}]",
+                    )
+                    continue
+                }
+            }
             val item = resolveYoutubeCandidate(
                 anchorLabel, artistName, songTitle = knownTitle,
                 expectedDecadeBegin = if (isDecadeOnly || anchor.isClassical) null else anchor.decadeBegin,
