@@ -664,7 +664,8 @@ class PlayerManager @Inject constructor(
                     appContext,
                     "reproductor: playWhenReady=$playWhenReady motivo=$reason " +
                         "(1=usuario/app 2=foco 3=auricular 4=remoto 5=fin 6=salida suprimida) " +
-                        "pausedByCallState=$pausedByCallState hilo=${Thread.currentThread().name}",
+                        "pausedByCallState=$pausedByCallState hilo=${Thread.currentThread().name} " +
+                        StreamingDebugLogger.audioSnapshot(appContext),
                 )
                 val sinceResume = android.os.SystemClock.elapsedRealtime() - callResumeAtMs
                 if (!playWhenReady && reason == Player.PLAY_WHEN_READY_CHANGE_REASON_USER_REQUEST &&
@@ -4653,16 +4654,37 @@ class PlayerManager @Inject constructor(
         // (éxito, cancelación manual, o tope de tiempo) -- cancelar un
         // `Job` ya terminado es una operación seura y sin efecto, así
         // que no hace falta bifurcar la lógica según el motivo.
+        // S038 -- logs 2026-12-02 10:38: "Anglosajona + Conocido en
+        // España" encontró tema (10:38:28) pero no llegó a sonar, sin
+        // constancia de cuándo empezó la búsqueda ni de si la cortó el
+        // tope. Se registran inicio y resultado.
+        // ---
+        // S038 -- log start and outcome of the first search.
+        MimooutcastDebugLogger.log(
+            appContext, storageManager,
+            "inicio miMooutCast '$displayLabel' conocidoEnEspaña=$requireKnownInSpain " +
+                "semillaDécadas/origen=${decadeSeedOrder.size}",
+        )
+        val searchStartMs = android.os.SystemClock.elapsedRealtime()
         val job = managerScope.async { fetchOneRadioTrack(displayLabel) }
         initialSearchJob = job
+        var timedOut = false
         val first = try {
             withTimeoutOrNull(MIMOOUTCAST_INITIAL_SEARCH_TIMEOUT_MS) { job.await() }
+                .also { if (it == null && !job.isCompleted) timedOut = true }
         } catch (e: CancellationException) {
             null
         } finally {
             job.cancel()
             if (initialSearchJob === job) initialSearchJob = null
         }
+        MimooutcastDebugLogger.log(
+            appContext, storageManager,
+            "primer tema miMooutCast '$displayLabel': " +
+                (first?.let { "'${it.title}'" } ?: if (timedOut) "CORTADO por el tope de " +
+                    "${MIMOOUTCAST_INITIAL_SEARCH_TIMEOUT_MS / 1000} s" else "ninguno") +
+                " en ${android.os.SystemClock.elapsedRealtime() - searchStartMs} ms",
+        )
         if (first == null) {
             // Sin esto, el loop de batería (REPEAT_MODE_ONE) se
             // quedaría sonando en bucle para siempre -- nunca llega a

@@ -259,7 +259,8 @@ class MiMooPlaybackService : MediaSessionService() {
             StreamingDebugLogger.log(
                 this@MiMooPlaybackService,
                 "sesión: botón multimedia keyCode=${key?.keyCode} action=${key?.action} " +
-                    "package=${controllerInfo.packageName}",
+                    "package=${controllerInfo.packageName} " +
+                    StreamingDebugLogger.audioSnapshot(this@MiMooPlaybackService),
             )
             return super.onMediaButtonEvent(session, controllerInfo, intent)
         }
