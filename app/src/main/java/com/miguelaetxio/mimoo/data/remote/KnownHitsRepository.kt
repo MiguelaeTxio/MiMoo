@@ -617,11 +617,24 @@ class KnownHitsRepository @Inject constructor(
     fun originGroupOfKnownArtist(artist: String): OriginGroup? {
         val artistLower = artist.trim().lowercase()
         if (artistLower.isBlank()) return null
-        val hit = byDecade.values
-            .flatMap { it.es + it.intl }
-            .firstOrNull { it.artist.lowercase() == artistLower }
-            ?: return null
-        return OriginGroup.of(hit.country)
+        if (!countryByArtist.containsKey(artistLower)) return null
+        return OriginGroup.of(countryByArtist[artistLower])
+    }
+
+    /**
+     * S038 -- país de la PRIMERA aparición de cada artista (mismo
+     * orden que la búsqueda lineal de antes), precalculado: la semilla
+     * de "origen solo" de miMooutCast consulta ~2.800 artistas seguidos.
+     * ---
+     * S038 -- country of each artist's FIRST entry, precomputed.
+     */
+    private val countryByArtist: Map<String, String?> by lazy {
+        val map = LinkedHashMap<String, String?>()
+        byDecade.values.flatMap { it.es + it.intl }.forEach { hit ->
+            val key = hit.artist.lowercase()
+            if (!map.containsKey(key)) map[key] = hit.country
+        }
+        map
     }
 
     /**

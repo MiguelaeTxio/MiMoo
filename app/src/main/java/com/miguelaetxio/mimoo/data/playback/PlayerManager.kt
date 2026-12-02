@@ -4581,8 +4581,25 @@ class PlayerManager @Inject constructor(
         // `fetchSimpleManualCandidate()` (ver más abajo), así que
         // manda ella primero siempre, arranque instantáneo real, sea
         // cual sea la posición del interruptor.
+        // S038 -- logs reales 2026-12-02 10:09-10:15 (Anglosajona,
+        // Hispanoamérica): "origen solo" no tenía semilla; el primer
+        // tema iba siempre por MusicBrainz + YouTube sin título (hasta
+        // 80 s) y el tope de 10 s de la primera búsqueda lo cortaba:
+        // nunca sonaba nada. Misma semilla validada de las décadas,
+        // todas juntas, filtrada por el país del artista.
+        // ---
+        // S038 -- origin-only now preloads the validated decade seed
+        // (all decades) filtered by the artist's origin group.
+        val anchorIsOriginOnly = !anchor.isClassical && anchor.genre.isBlank() &&
+            anchor.decadeBegin == null && anchor.originGroup != null
         if (anchorIsDecadeOnly) {
             decadeSeedOrder = mimooutcastDecadeSeedRepository.tracksForDecade(anchor.decadeBegin).shuffled()
+            decadeSeedIndex = 0
+        } else if (anchorIsOriginOnly) {
+            decadeSeedOrder = mimooutcastDecadeSeedRepository.allTracks()
+                .filter { knownHitsRepository.originGroupOfKnownArtist(it.artist) == anchor.originGroup }
+                .distinctBy { it.youtubeId }
+                .shuffled()
             decadeSeedIndex = 0
         } else {
             decadeSeedOrder = emptyList()

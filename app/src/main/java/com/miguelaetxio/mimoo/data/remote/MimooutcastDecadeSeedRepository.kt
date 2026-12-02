@@ -62,4 +62,12 @@ class MimooutcastDecadeSeedRepository @Inject constructor(
 
     /** Pistas validadas de la semilla para una década exacta. Vacío si no hay semilla para ella todavía. */
     fun tracksForDecade(decadeBegin: Int): List<SeedTrack> = byDecade[decadeBegin].orEmpty()
+
+    /**
+     * S038 -- todas las décadas juntas, para la semilla de "origen
+     * solo" de miMooutCast (se filtra por país del artista fuera).
+     * ---
+     * S038 -- every decade together, for miMooutCast's origin-only seed.
+     */
+    fun allTracks(): List<SeedTrack> = byDecade.values.flatten()
 }
