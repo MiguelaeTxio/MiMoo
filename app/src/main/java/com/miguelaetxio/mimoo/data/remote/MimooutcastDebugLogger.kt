@@ -33,6 +33,10 @@ object MimooutcastDebugLogger {
     // S038 -- 400 lines lasted ~15 min; 2000 cover ~1 h.
     private const val MAX_LINES = 2000
     private const val LOGCAT_TAG = "MiMoo-miMooutCast"
+    private const val TRIM_EVERY_WRITES = 200
+    @Volatile private var writesSinceTrim = 0
+    @Volatile private var cachedDoc: DocumentFile? = null
+    @Volatile private var cachedRoot: android.net.Uri? = null
 
     // H15, S032 -- bug real de diagnóstico reportado por Miguel Ángel:
     // sin fecha en el timestamp, y con el archivo recortado a las
@@ -50,23 +54,51 @@ object MimooutcastDebugLogger {
         try {
             val rootUri = storageManager.getRootUri()
             if (rootUri != null) {
-                val rootDoc = DocumentFile.fromTreeUri(context, rootUri)
-                val file = rootDoc?.findFile(FILE_NAME)
-                    ?: rootDoc?.createFile("text/plain", FILE_NAME)
+                // S038 -- findFile() lista la carpeta raíz entera por SAF
+                // en cada línea; el documento se cachea por raíz.
+                // ---
+                // S038 -- cache the log document per root.
+                val cached = cachedDoc?.takeIf { cachedRoot == rootUri && it.exists() }
+                val file = cached ?: run {
+                    val rootDoc = DocumentFile.fromTreeUri(context, rootUri)
+                    (rootDoc?.findFile(FILE_NAME) ?: rootDoc?.createFile("text/plain", FILE_NAME))
+                        ?.also {
+                            cachedDoc = it
+                            cachedRoot = rootUri
+                        }
+                }
                 file?.let { doc ->
-                    val existing = try {
-                        context.contentResolver.openInputStream(doc.uri)
-                            ?.bufferedReader()?.use { it.readText() }
-                            ?: ""
-                    } catch (e: Exception) {
-                        ""
-                    }
-                    context.contentResolver.openOutputStream(doc.uri, "wt")?.use { out ->
-                        val combined = (existing + stamped)
-                            .lines()
-                            .takeLast(MAX_LINES)
-                            .joinToString("\n")
-                        out.write(combined.toByteArray())
+                    // S038 -- log real 2026-12-04 10:10: el primer tema de
+                    // Clásica se encontró a los 9,5 s, pero reescribir el
+                    // archivo entero en cada línea (leer + escribir por
+                    // SAF) sumó 1,4 s y el tope de 10 s lo cortó. Ahora
+                    // se añade al final ("wa") y solo cada
+                    // TRIM_EVERY_WRITES escrituras se recorta a las
+                    // últimas MAX_LINES.
+                    // ---
+                    // S038 -- append per line; trim only every
+                    // TRIM_EVERY_WRITES writes.
+                    writesSinceTrim++
+                    if (writesSinceTrim < TRIM_EVERY_WRITES) {
+                        context.contentResolver.openOutputStream(doc.uri, "wa")?.use { out ->
+                            out.write(stamped.toByteArray())
+                        }
+                    } else {
+                        writesSinceTrim = 0
+                        val existing = try {
+                            context.contentResolver.openInputStream(doc.uri)
+                                ?.bufferedReader()?.use { it.readText() }
+                                ?: ""
+                        } catch (e: Exception) {
+                            ""
+                        }
+                        context.contentResolver.openOutputStream(doc.uri, "wt")?.use { out ->
+                            val combined = (existing + stamped)
+                                .lines()
+                                .takeLast(MAX_LINES)
+                                .joinToString("\n")
+                            out.write(combined.toByteArray())
+                        }
                     }
                 }
             } else {
