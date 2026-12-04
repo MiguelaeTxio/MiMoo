@@ -638,7 +638,11 @@ class KnownHitsRepository @Inject constructor(
     private val genresByArtist: Map<String, Set<String>> by lazy {
         val map = HashMap<String, MutableSet<String>>()
         byDecade.values.flatMap { it.es + it.intl }.forEach { hit ->
-            map.getOrPut(hit.artist.lowercase()) { mutableSetOf() }.addAll(hit.genreSet)
+            map.getOrPut(hit.artist.lowercase()) { mutableSetOf() }.addAll(
+                hit.genres.ifEmpty { listOf(hit.genre) }
+                    .map { it.lowercase().trim() }
+                    .filter { it.isNotBlank() },
+            )
         }
         map
     }
