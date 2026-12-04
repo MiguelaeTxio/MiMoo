@@ -8077,3 +8077,11 @@ RESUMEN
   Revisados: 21800
   Conservados: 14778
   Rechazados: 7022
+[13:11:56] Inicio. Modelo=gemini-3.5-flash-lite apply=False
+[13:11:56] Semilla: 22220 enlaces. Ya revisados: 21800.
+[13:11:56] Tandas pendientes: 0 (de 0 enlaces).
+RESUMEN
+  Enlaces en la semilla: 22220
+  Revisados: 21800
+  Conservados: 14778
+  Rechazados: 7022
