@@ -15,7 +15,11 @@ on:
       model:
         description: 'Modelo de Gemini'
         required: false
-        default: 'gemini-3.6-flash'
+        default: 'gemini-3.5-flash-lite'
+      compare:
+        description: 'Prueba: N tandas ya revisadas para comparar (0 = revision normal)'
+        required: false
+        default: '0'
 
 concurrency:
   group: ai-review-genre-seed
@@ -41,7 +45,7 @@ jobs:
         if: ${{ github.event.inputs.apply != 'true' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 tools/ai_review_genre_seed.py --model "${{ github.event.inputs.model }}"
+        run: python3 tools/ai_review_genre_seed.py --model "${{ github.event.inputs.model }}" --compare "${{ github.event.inputs.compare }}"
 
       - name: Aplicar veredictos a la semilla
         if: ${{ github.event.inputs.apply == 'true' }}

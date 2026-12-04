@@ -167,7 +167,11 @@ def main():
     Punto de entrada."""
     global _log_file
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", default="gemini-3.6-flash")
+    parser.add_argument("--model", default="gemini-3.5-flash-lite")
+    parser.add_argument(
+        "--compare", type=int, default=0,
+        help="N tandas de enlaces YA revisados: compara con el veredicto "
+             "guardado sin tocarlo (prueba de un modelo nuevo)")
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--pause", type=float, default=4.0,
                         help="segundos entre llamadas")
@@ -184,6 +188,54 @@ def main():
         review = json.load(open(REVIEW_PATH, encoding="utf-8"))
     _log("Semilla: %d enlaces. Ya revisados: %d." % (
         len(tracks), len(review)))
+
+    if args.compare:
+        # S038 -- prueba de Flash-Lite (decisión de Miguel Ángel): se
+        # repasan N tandas ya revisadas por gemini-3.6-flash y se cuenta
+        # en cuántos enlaces coinciden. No se guarda ningún veredicto.
+        # ---
+        # S038 -- compare a new model against stored verdicts.
+        api_key = os.environ.get("GEMINI_API_KEY", "")
+        if not api_key:
+            _log("ERROR: falta GEMINI_API_KEY.")
+            sys.exit(1)
+        by_genre = defaultdict(list)
+        for t in tracks:
+            if key_of(t) in review:
+                by_genre[t["genre"]].append(t)
+        genres = sorted(by_genre)[:args.compare]
+        same = differ = 0
+        for idx, genre in enumerate(genres):
+            batch = by_genre[genre][:BATCH_SIZE]
+            verdicts = call_gemini(api_key, args.model, genre, batch)
+            if verdicts is None:
+                _log("Tanda %d/%d (%s): sin respuesta." % (
+                    idx + 1, len(genres), genre))
+                continue
+            for i, t in enumerate(batch):
+                new_keep = verdicts.get(i + 1, (None, ""))[0]
+                old = review[key_of(t)]
+                if new_keep is None:
+                    continue
+                if new_keep == old["keep"]:
+                    same += 1
+                else:
+                    differ += 1
+                    _log("  DISTINTO [%s] %s -- %s -- antes=%s ahora=%s %s"
+                         % (genre, t["artist"], t["title"], old["keep"],
+                            new_keep, verdicts[i + 1][1]))
+            _log("Comparación %d/%d (%s): coinciden=%d distintos=%d" % (
+                idx + 1, len(genres), genre, same, differ))
+            time.sleep(args.pause)
+        total = same + differ
+        _log_plain("COMPARACIÓN %s contra el veredicto guardado" %
+                   args.model)
+        _log_plain("  Enlaces comparados: %d" % total)
+        _log_plain("  Coinciden: %d (%d%%)" % (
+            same, 100 * same // total if total else 0))
+        _log_plain("  Distintos: %d" % differ)
+        _log_file.close()
+        return
 
     if not args.apply:
         api_key = os.environ.get("GEMINI_API_KEY", "")
