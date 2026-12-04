@@ -628,6 +628,25 @@ class KnownHitsRepository @Inject constructor(
      * ---
      * S038 -- country of each artist's FIRST entry, precomputed.
      */
+    /**
+     * S038 -- géneros del artista en el diccionario (unión de todas sus
+     * entradas, en minúsculas), precalculados. Lo usa miMooutCast con
+     * género + «Conocido en España» para filtrar la semilla validada.
+     * ---
+     * S038 -- artist genres in the dictionary (union), precomputed.
+     */
+    private val genresByArtist: Map<String, Set<String>> by lazy {
+        val map = HashMap<String, MutableSet<String>>()
+        byDecade.values.flatMap { it.es + it.intl }.forEach { hit ->
+            map.getOrPut(hit.artist.lowercase()) { mutableSetOf() }.addAll(hit.genreSet)
+        }
+        map
+    }
+
+    /** S038 -- géneros del artista en el diccionario; vacío si no está. */
+    fun genresOfKnownArtist(artist: String): Set<String> =
+        genresByArtist[artist.lowercase()].orEmpty()
+
     private val countryByArtist: Map<String, String?> by lazy {
         val map = LinkedHashMap<String, String?>()
         byDecade.values.flatMap { it.es + it.intl }.forEach { hit ->

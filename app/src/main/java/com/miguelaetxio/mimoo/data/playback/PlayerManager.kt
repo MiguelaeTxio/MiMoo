@@ -4613,6 +4613,23 @@ class PlayerManager @Inject constructor(
                 .distinctBy { it.youtubeId }
                 .shuffled()
             decadeSeedIndex = 0
+        } else if (requireKnownInSpain && !anchor.isClassical && anchor.genre.isNotBlank()) {
+            // S038 -- log real 2026-12-04 19:53-19:54 (Pop + «Conocido
+            // en España», build 823): 4 intentos cortados por el tope de
+            // 10 s sin llegar a resolver ningún enlace -- este caso iba
+            // siempre por el diccionario SIN enlace (búsqueda en YouTube
+            // en vivo). Ahora se precarga la semilla validada de décadas
+            // (todas) filtrada por los géneros del artista en el mismo
+            // diccionario: Pop ~1.070 temas con enlace ya comprobado.
+            // ---
+            // S038 -- genre + known-in-Spain preloads the validated
+            // decade seed filtered by the artist's dictionary genres.
+            val genreKey = anchor.genre.lowercase().trim()
+            decadeSeedOrder = mimooutcastDecadeSeedRepository.allTracks()
+                .filter { genreKey in knownHitsRepository.genresOfKnownArtist(it.artist) }
+                .distinctBy { it.youtubeId }
+                .shuffled()
+            decadeSeedIndex = 0
         } else {
             decadeSeedOrder = emptyList()
             decadeSeedIndex = 0
