@@ -67,6 +67,26 @@ class MiMooApp : Application(), Configuration.Provider {
         }
         installCrashLogger()
 
+        // S038 -- log real 2026-12-04 19:24 (miMooutCast Pop, recién
+        // abierta la app): los 4 intentos encontraron un enlace validado
+        // de la semilla, pero el primer `resolveAudioStreamUrl()` tardó
+        // 18,9 s (en caliente tarda 3-6 s) y el tope de 10 s lo cortó.
+        // Se carga `resolver` (que importa yt-dlp) en segundo plano al
+        // arrancar, para que el primer tema no pague esa carga.
+        // ---
+        // S038 -- preload the resolver module (imports yt-dlp) at
+        // startup so the first stream resolution is not cold.
+        appScope.launch {
+            val started = System.currentTimeMillis()
+            runCatching { Python.getInstance().getModule("resolver") }
+                .onSuccess {
+                    com.miguelaetxio.mimoo.data.playback.StreamingDebugLogger.log(
+                        this@MiMooApp,
+                        "yt-dlp precargado en ${System.currentTimeMillis() - started} ms",
+                    )
+                }
+        }
+
         // Reencola al arrancar cualquier descarga QUEUED/DOWNLOADING
         // que se quedó huérfana (proceso muerto o WorkRequest
         // cancelado por el sistema antes de llegar a DONE/ERROR) --
