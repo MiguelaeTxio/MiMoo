@@ -1541,3 +1541,70 @@
   }
 }
 
+[11:58:12] Inicio. Modelo=gemini-3.5-flash-lite apply=False
+[11:58:12] Semilla: 22220 enlaces. Ya revisados: 5468.
+[11:58:15]   DISTINTO [abstract hip hop] Ackryte -- Prof.Logik & Ackryte - RoundOfApplause (BrushStrokes) -- antes=True ahora=False El artista principal del titulo es Prof.Logik, no Ackryte.
+[11:58:15]   DISTINTO [abstract hip hop] Guts -- Guts - You Don't have to worry -- antes=False ahora=True 
+[11:58:15]   DISTINTO [abstract hip hop] FrivolousShara -- FrivolousShara - Me Gusta Queso (Music Video) -- antes=False ahora=True 
+[11:58:15] Comparación 1/10 (abstract hip hop): coinciden=39 distintos=3
+[11:58:23]   DISTINTO [acoustic rock] Magnolia y los No Me Olvides -- Magnolia Y Los No Me Olvides - Matando Memorias (Letra) -- antes=True ahora=False El artista no pertenece al género acoustic rock.
+[11:58:23]   DISTINTO [acoustic rock] Katatonia -- Katatonia - Lethean (from Dethroned & Uncrowned) -- antes=False ahora=True 
+[11:58:23]   DISTINTO [acoustic rock] Evelyne Gallet -- EVELYNE GALLET *Infidèle* (2018) -- antes=True ahora=False El artista no pertenece al género acoustic rock.
+[11:58:23]   DISTINTO [acoustic rock] Renacer del Tiempo -- Renacer del Tiempo - Mi refugio, las palabras (Acústico) [Música de Fonda] -- antes=False ahora=True 
+[11:58:23]   DISTINTO [acoustic rock] Paco Is Desperate! -- Live at the Rack Ep 9 - Ash Nunley of Paco Is Desperate! -- antes=False ahora=True 
+[11:58:23]   DISTINTO [acoustic rock] Donots -- DONOTS - Room With A View acoustic Scala Ludwigsburg 22.09.2025 Schwert aus Holz Tour -- antes=False ahora=True 
+[11:58:23]   DISTINTO [acoustic rock] Lori Amey -- Lori Amey - Big and Bold - Available Now! -- antes=True ahora=False Es un anuncio o promoción de un álbum ('Available Now') y no una actuación musical completa.
+[11:58:23]   DISTINTO [acoustic rock] Taylor Swift -- Taylor Swift - Haunted (Taylor's Version) (Acoustic Version) -- antes=False ahora=True 
+[11:58:23]   DISTINTO [acoustic rock] Hot Mulligan -- Hot Mulligan - "Featuring Mark Hoppus" (Acoustic) -- antes=False ahora=True 
+[11:58:23]   DISTINTO [acoustic rock] Brand New -- Brand New - Jesus Christ (Daisy Session) -- antes=False ahora=True 
+[11:58:23]   DISTINTO [acoustic rock] GRICE -- GRICE - Propeller album (music video) -- antes=True ahora=False El artista es de rock progresivo y art rock.
+[11:58:23]   DISTINTO [acoustic rock] John Mayer -- John Mayer - No Such Thing (Official HD Video) -- antes=True ahora=False John Mayer es principalmente pop-rock y blues, no acoustic rock.
+[11:58:23] Comparación 2/10 (acoustic rock): coinciden=77 distintos=15
+[11:58:28]   DISTINTO [afro rock] Gordon Koang -- Gordon Koang South Sudan Unity 2022 -- antes=False ahora=True 
+[11:58:28]   DISTINTO [afro rock] Geoffrey Oryema -- Geoffrey Oryema -  Exile -- antes=False ahora=True 
+[11:58:28]   DISTINTO [afro rock] The Bolokos -- The Bolokos feat. Fanswa Ladrezeau - Kouté Pou Tann -- antes=False ahora=True 
+[11:58:28]   DISTINTO [afro rock] Goat -- Goat - World Music -- antes=True ahora=False Goat es una banda sueca de rock psicodélico que usa una estética de máscaras pero no pertenece al género afro rock.
+[11:58:28] Comparación 3/10 (afro rock): coinciden=92 distintos=19
+[11:58:33]   DISTINTO [afro trap] Deygo Josy -- DEYGO JOSY FAMILY HEY NIGGER -- antes=True ahora=False El contenido no es una grabación musical propia del género afro trap.
+[11:58:33]   DISTINTO [afro trap] Juste Shani -- Joga Bonito - Juste Shani - Clip Officiel // Hymne Coupe du Monde ⚽️ FIFA Women's Worldcup 2023 -- antes=False ahora=True 
+[11:58:33] Comparación 4/10 (afro trap): coinciden=97 distintos=21
+[11:58:38]   DISTINTO [afroswing] Dave -- Dave  - We're All Alone (Reading Festival 2022) -- antes=False ahora=True 
+[11:58:38]   DISTINTO [afroswing] Ellipopi -- Ellipopi - For You (Official Audio) -- antes=True ahora=False Artista sin relación demostrada con el género afroswing.
+[11:58:38] Comparación 5/10 (afroswing): coinciden=107 distintos=23
+[11:58:45]   DISTINTO [alternative hip hop] The OMT -- The OMT - About The OMT [Brief Biography] (Official Audio) -- antes=True ahora=False El vídeo es una biografía y no una canción.
+[11:58:45]   DISTINTO [alternative hip hop] The Kid LAROI -- The Kid LAROI - Let Her Go (Official Music Video) -- antes=True ahora=False El artista pertenece al pop rap comercial y no al alternative hip hop.
+[11:58:45]   DISTINTO [alternative hip hop] Kutmasta Kurt -- Retrogott / KutMasta Kurt - Retromastas EP Snippets -- antes=False ahora=True 
+[11:58:45]   DISTINTO [alternative hip hop] Badass Wolf Shirt -- badass wolf shirt - phantom warnings -- antes=False ahora=True 
+[11:58:45]   DISTINTO [alternative hip hop] Gym Class Heroes -- Gym Class Heroes - Beautiful Day (For The Kids Album) -- antes=True ahora=False El grupo pertenece al pop rock y rap rock alternativo comercial.
+[11:58:45] Comparación 6/10 (alternative hip hop): coinciden=152 distintos=28
+[11:58:52]   DISTINTO [alternative metal] Within Temptation -- Within Temptation - The Purge (official music video) -- antes=True ahora=False Within Temptation pertenece principalmente al género symphonic metal, no alternative metal.
+[11:58:52]   DISTINTO [alternative metal] Ministry -- Ministry - Burning Inside (Video Version) -- antes=True ahora=False Ministry pertenece principalmente al género industrial metal.
+[11:58:52]   DISTINTO [alternative metal] Cepheid -- Cepheid - Chronos (feat. Un3h) -- antes=True ahora=False Cepheid es un artista de música electrónica y orchestral, no de alternative metal.
+[11:58:52]   DISTINTO [alternative metal] Red Hot Chili Peppers -- Red Hot Chili Peppers - Coffee Shop [Official Music Video] -- antes=True ahora=False Red Hot Chili Peppers pertenece principalmente al género funk rock.
+[11:58:52]   DISTINTO [alternative metal] Pantera -- Pantera - Revolution Is My Name (Official Music Video) [4K Remaster] -- antes=True ahora=False Pantera pertenece principalmente al género groove metal.
+[11:58:52]   DISTINTO [alternative metal] Katatonia -- Katatonia - My Twin -- antes=True ahora=False Katatonia pertenece principalmente al género doom metal y rock gótico.
+[11:58:52]   DISTINTO [alternative metal] All the Damn Vampires -- All The Damn Vampires feat Pensacola Mist, and Andy James - Carolina Lies -- antes=False ahora=True 
+[11:58:52] Comparación 7/10 (alternative metal): coinciden=195 distintos=35
+[11:58:59]   DISTINTO [alternative rock] フジファブリック -- フジファブリック - TEENAGER (Live at 両国国技館) -- antes=True ahora=False El artista principal es rock japonés/indie rock, no alternative rock occidental típico.
+[11:58:59]   DISTINTO [alternative rock] ガゼット -- 03 幸せな日々/the GazettE ガゼット\COCKAYNE SOUP -- antes=True ahora=False El grupo the GazettE pertenece al visual kei y rock japonés, no al alternative rock.
+[11:58:59]   DISTINTO [alternative rock] The Click Five -- The Click Five - Empty (Official Video) -- antes=False ahora=True 
+[11:58:59]   DISTINTO [alternative rock] Smash Into Pieces -- Smash Into Pieces - Cut You Off (Official Music Video) -- antes=True ahora=False Smash Into Pieces pertenece al rock alternativo moderno/electronic rock con fuerte enfoque comercial, no es alternative rock puro.
+[11:58:59]   DISTINTO [alternative rock] Daughtry -- Daughtry - Start of Something Good (Official Video) -- antes=True ahora=False Daughtry es una banda de post-grunge y hard rock comercial, no alternative rock.
+[11:58:59]   DISTINTO [alternative rock] Kings Kaleidoscope -- Kings Kaleidoscope - The Beauty Between ft. Andy Mineo -- antes=True ahora=False Kings Kaleidoscope hace rock cristiano experimental y hip hop alternativo.
+[11:58:59]   DISTINTO [alternative rock] Sheila on 7 -- Sheila On 7 - Jalan Terus (lirik) -- antes=True ahora=False Sheila on 7 es una banda de pop rock de Indonesia.
+[11:58:59]   DISTINTO [alternative rock] L’Arc〜en〜Ciel -- 『TWENITY 1997-1999』PV風に繋げてみた【L'Arc～en～Ciel ラルク】 -- antes=True ahora=False El vídeo es un popurrí o edición de PVs hecha por un fan, no la obra oficial del artista.
+[11:58:59]   DISTINTO [alternative rock] Ногу свело! -- Ногу Свело! - Чёрная рыжая (Live). Концерт "Потерянный поезд" (2005) -- antes=True ahora=False Nogu Svelo! es una banda de rock ruso independiente con diversos estilos experimentales, no alternative rock occidental clásico.
+[11:58:59] Comparación 8/10 (alternative rock): coinciden=236 distintos=44
+[11:59:06]   DISTINTO [anatolian rock] maNga -- Manga - Her Aşk Ölümü Tadacak (Şehr-i Hüzün) 2009 İNDİR -- antes=False ahora=True 
+[11:59:06]   DISTINTO [anatolian rock] Graham Mushnik -- Derya Yildirim & Graham Mushnik - Hey Dostum Cak (Album Teaser) -- antes=False ahora=True 
+[11:59:06]   DISTINTO [anatolian rock] Mustafa Kaya -- MUSTAFA KAYA - YORGUN YILLAR (Official Music) -- antes=False ahora=True 
+[11:59:06]   DISTINTO [anatolian rock] Kıraç -- Kıraç - Razıysan Gel (Ai Psychedelic Anatolian Rock Cover) -- antes=False ahora=True 
+[11:59:06] Comparación 9/10 (anatolian rock): coinciden=275 distintos=48
+[11:59:13]   DISTINTO [aor] Richard Clapton -- Dark Spaces - Richard Clapton -- antes=True ahora=False El artista es de rock/folk australiano, no pertenece al género AOR.
+[11:59:13]   DISTINTO [aor] Leviticus -- Leviticus - Stå Och Titta På -- antes=True ahora=False El artista pertenece al género heavy metal / white metal, no al AOR.
+[11:59:13]   DISTINTO [aor] Lady Pank -- █▓▒ Lady Pank - Symfonicznie CD1 - 9. Dobra konstelacja  ▒▓█ -- antes=True ahora=False El artista es de rock polaco, no pertenece al estilo AOR.
+[11:59:13] Comparación 10/10 (aor): coinciden=322 distintos=51
+COMPARACIÓN gemini-3.5-flash-lite contra el veredicto guardado
+  Enlaces comparados: 373
+  Coinciden: 322 (86%)
+  Distintos: 51
