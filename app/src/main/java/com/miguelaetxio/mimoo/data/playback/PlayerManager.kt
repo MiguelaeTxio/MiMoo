@@ -5265,6 +5265,20 @@ class PlayerManager @Inject constructor(
             // ---
             // S038 -- live Classical candidates are accepted only if
             // classical is the artist's top-voted genre.
+            // S038 -- ver `isArtistRejectedForGenre()`: un artista cuyos
+            // enlaces Gemini rechazó todos para este género no se busca
+            // (homónimos como Harissa o Holy Moses).
+            // ---
+            // S038 -- skip artists Gemini rejected entirely for the genre.
+            if (anchor.genre.isNotBlank() && knownYoutubeId == null &&
+                mimooutcastSeedRepository.isArtistRejectedForGenre(anchor.genre, artistName)
+            ) {
+                MimooutcastDebugLogger.log(
+                    appContext, storageManager,
+                    "descartado artista '$artistName' -- Gemini rechazó todos sus enlaces para '${anchor.genre}'",
+                )
+                continue
+            }
             if (liveClassicalCandidate) {
                 // S038 -- log real 2026-12-04 07:45-07:58: de 38
                 // descartes, la mayoría eran 503 de MusicBrainz al

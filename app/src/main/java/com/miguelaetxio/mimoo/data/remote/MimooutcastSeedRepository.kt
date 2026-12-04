@@ -78,18 +78,43 @@ class MimooutcastSeedRepository @Inject constructor(
      * S038 -- videos Gemini rejected per genre; the live search must
      * not bring them back.
      */
-    private val rejectedByGenre: Map<String, Set<String>> by lazy {
+    private data class RawRejected(
+        val videos: Map<String, List<String>> = emptyMap(),
+        val artists: Map<String, List<String>> = emptyMap(),
+    )
+
+    private val rejected: RawRejected by lazy {
         try {
             val json = context.assets.open("mimooutcast_gemini_rejected.json")
                 .bufferedReader()
                 .use { it.readText() }
-            val type = object : TypeToken<Map<String, List<String>>>() {}.type
-            val raw: Map<String, List<String>> = Gson().fromJson(json, type)
-            raw.mapValues { (_, ids) -> ids.toSet() }
+            Gson().fromJson(json, RawRejected::class.java) ?: RawRejected()
         } catch (e: Exception) {
-            emptyMap()
+            RawRejected()
         }
     }
+
+    private val rejectedByGenre: Map<String, Set<String>> by lazy {
+        rejected.videos.mapValues { (_, ids) -> ids.toSet() }
+    }
+
+    /**
+     * S038 -- artistas buscados cuyos enlaces Gemini rechazó TODOS en
+     * ese género (Harissa, Holy Moses, Shut Up and Dance, Saturn...).
+     * Log real 04/12 18:10-18:33 (build 820): vetar solo los vídeos no
+     * bastaba; la búsqueda en vivo encontraba otro vídeo del mismo
+     * homónimo («How to make Harissa paste | Simply Delicious») o
+     * volvía a buscar el mismo (Holy Moses, 8 veces).
+     * ---
+     * S038 -- searched artists whose links Gemini rejected entirely.
+     */
+    private val rejectedArtistsByGenre: Map<String, Set<String>> by lazy {
+        rejected.artists.mapValues { (_, names) -> names.toSet() }
+    }
+
+    /** S038 -- true si Gemini rechazó todos los enlaces de este artista en este género. */
+    fun isArtistRejectedForGenre(genre: String, artist: String): Boolean =
+        artist.lowercase().trim() in rejectedArtistsByGenre[genre.lowercase().trim()].orEmpty()
 
     /** S038 -- true si Gemini rechazó este vídeo para este género. */
     fun isRejectedForGenre(genre: String, youtubeId: String): Boolean =
