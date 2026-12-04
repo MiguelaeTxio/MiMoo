@@ -5292,10 +5292,22 @@ class PlayerManager @Inject constructor(
                     )
                     continue
                 }
+                // S038 -- log 2026-12-04 08:30: entró «Andrea Bocelli,
+                // Ariana Grande - E Più Ti Penso»; "classical crossover"
+                // lleva "classical" pero es pop con orquesta: no cuenta.
+                // ---
+                // S038 -- "crossover" genres do not count as classical.
                 val isClassicalTop = top.any { genre ->
-                    genre.contains(anchor.genre.lowercase()) || genre in CLASSICAL_FAMILY_GENRES
+                    !genre.contains("crossover") &&
+                        (genre.contains(anchor.genre.lowercase()) || genre in CLASSICAL_FAMILY_GENRES)
                 }
-                if (!isClassicalTop) {
+                if (isClassicalTop) {
+                    MimooutcastDebugLogger.log(
+                        appContext, storageManager,
+                        "Clásica: se acepta '$artistName' -- género principal en MusicBrainz=" +
+                            "[${top.joinToString()}]",
+                    )
+                } else {
                     MimooutcastDebugLogger.log(
                         appContext, storageManager,
                         "Clásica: se descarta '$artistName' -- género principal en MusicBrainz=" +
