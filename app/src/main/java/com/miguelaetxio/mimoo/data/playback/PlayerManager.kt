@@ -1120,6 +1120,7 @@ class PlayerManager @Inject constructor(
                     radioUnknownOffset = 0
                     miMooutCastOffset = 0
                     miMooutCastTracksServed = 0
+                    classicalTopGenreCache.clear()
                     classicalValidatedOrder = emptyList()
                     classicalValidatedIndex = 0
                     miMooutCastQueueTarget = RADIO_QUEUE_SIZE
@@ -2027,6 +2028,16 @@ class PlayerManager @Inject constructor(
      * `miMooutCastOffset` -- los dos límites de sesión.
      */
     private var miMooutCastTracksServed = 0
+
+    /**
+     * S038 -- géneros principales de MusicBrainz por artista (en
+     * minúsculas) ya consultados en esta sesión de Clásica; solo se
+     * guardan las consultas que respondieron. Se vacía en los mismos
+     * puntos que `miMooutCastTracksServed`.
+     * ---
+     * S038 -- per-session cache of MusicBrainz top genres.
+     */
+    private val classicalTopGenreCache = java.util.concurrent.ConcurrentHashMap<String, Set<String>>()
 
     /** H15 (miMooutCast), S032 -- ventana del tema `miMooutCastTracksServed + 1`: 5, 10, 15, 20... ver el kdoc de `miMooutCastTracksServed`. */
     private fun currentMiMooutCastWindow(): Int = (miMooutCastTracksServed + 1) * 5
@@ -5255,8 +5266,36 @@ class PlayerManager @Inject constructor(
             // S038 -- live Classical candidates are accepted only if
             // classical is the artist's top-voted genre.
             if (liveClassicalCandidate) {
-                val top = radioRepository.lookupArtistProfile(artistName)?.topGenres.orEmpty()
-                if (anchor.genre.lowercase() !in top) {
+                // S038 -- log real 2026-12-04 07:45-07:58: de 38
+                // descartes, la mayoría eran 503 de MusicBrainz al
+                // consultar el perfil (Massenet, Smetana, Schubert,
+                // Sibelius...) y otros eran clásica con subgénero como
+                // principal (Verdi "opera", Czerny "classical period").
+                // Se cachea por sesión, se reintenta una vez a los 2 s
+                // y cuenta como clásica cualquier género principal que
+                // contenga "classical" o sea de la familia clásica.
+                // ---
+                // S038 -- cache per session, retry once, accept
+                // classical subgenres as the top genre.
+                val key = artistName.lowercase()
+                val top = classicalTopGenreCache[key] ?: run {
+                    val profile = radioRepository.lookupArtistProfile(artistName) ?: run {
+                        kotlinx.coroutines.delay(2_000)
+                        radioRepository.lookupArtistProfile(artistName)
+                    }
+                    profile?.topGenres?.also { classicalTopGenreCache[key] = it }
+                }
+                if (top == null) {
+                    MimooutcastDebugLogger.log(
+                        appContext, storageManager,
+                        "Clásica: se descarta '$artistName' -- MusicBrainz no responde (2 intentos)",
+                    )
+                    continue
+                }
+                val isClassicalTop = top.any { genre ->
+                    genre.contains(anchor.genre.lowercase()) || genre in CLASSICAL_FAMILY_GENRES
+                }
+                if (!isClassicalTop) {
                     MimooutcastDebugLogger.log(
                         appContext, storageManager,
                         "Clásica: se descarta '$artistName' -- género principal en MusicBrainz=" +
@@ -6128,6 +6167,7 @@ class PlayerManager @Inject constructor(
         radioUnknownOffset = 0
         miMooutCastOffset = 0
         miMooutCastTracksServed = 0
+        classicalTopGenreCache.clear()
         classicalValidatedOrder = emptyList()
         classicalValidatedIndex = 0
         mimooutcastSeedOrder = emptyList()
@@ -6664,6 +6704,17 @@ class PlayerManager @Inject constructor(
          * adding tracks up to 10 more... always keeping 10 more".
          */
         const val RADIO_QUEUE_SIZE = 10
+
+        /**
+         * S038 -- géneros de MusicBrainz de la familia clásica que no
+         * llevan "classical" en el nombre (además vale cualquiera que
+         * lo lleve: "romantic classical", "classical period"...).
+         * ---
+         * S038 -- classical-family genres without "classical" in name.
+         */
+        private val CLASSICAL_FAMILY_GENRES = setOf(
+            "opera", "baroque", "renaissance", "medieval", "early music", "choral",
+        )
 
         /**
          * H08 -- por encima de esto, un resultado de búsqueda se
