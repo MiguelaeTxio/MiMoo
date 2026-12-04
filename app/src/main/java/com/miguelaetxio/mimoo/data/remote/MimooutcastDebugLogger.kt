@@ -25,7 +25,13 @@ object MimooutcastDebugLogger {
     private const val FILE_NAME = "mimooutcast_debug.txt"
     // Mismo límite que RadioDebugLogger (S027): suficiente para varias
     // sesiones de miMooutCast sin volverse inmanejable.
-    private const val MAX_LINES = 400
+    // S038 -- subido de 400 a 2000: con el relleno continuo de
+    // miMooutCast, 400 líneas eran ~15 min y el arranque de la sesión
+    // (justo donde falló el 04/12 a las 08:52) ya se había perdido al
+    // subir los logs. 2000 líneas cubren ~1 h.
+    // ---
+    // S038 -- 400 lines lasted ~15 min; 2000 cover ~1 h.
+    private const val MAX_LINES = 2000
     private const val LOGCAT_TAG = "MiMoo-miMooutCast"
 
     // H15, S032 -- bug real de diagnóstico reportado por Miguel Ángel:
