@@ -67,4 +67,31 @@ class MimooutcastSeedRepository @Inject constructor(
 
     /** Pistas de la semilla para un género exacto (case-insensitive). Vacío si no hay semilla para él. */
     fun tracksForGenre(genre: String): List<SeedTrack> = byGenre[genre.lowercase().trim()].orEmpty()
+
+    /**
+     * S038 -- vídeos que Gemini rechazó para cada género al revisar la
+     * semilla (receta «How to make Harissa», WALK THE MOON en Big
+     * Beat...). Log real del 04/12 17:44-17:55: la búsqueda en vivo,
+     * al agotarse la semilla limpia, volvía a encontrar esos mismos
+     * vídeos. Asset generado desde tools/ai_genre_seed_review.json.
+     * ---
+     * S038 -- videos Gemini rejected per genre; the live search must
+     * not bring them back.
+     */
+    private val rejectedByGenre: Map<String, Set<String>> by lazy {
+        try {
+            val json = context.assets.open("mimooutcast_gemini_rejected.json")
+                .bufferedReader()
+                .use { it.readText() }
+            val type = object : TypeToken<Map<String, List<String>>>() {}.type
+            val raw: Map<String, List<String>> = Gson().fromJson(json, type)
+            raw.mapValues { (_, ids) -> ids.toSet() }
+        } catch (e: Exception) {
+            emptyMap()
+        }
+    }
+
+    /** S038 -- true si Gemini rechazó este vídeo para este género. */
+    fun isRejectedForGenre(genre: String, youtubeId: String): Boolean =
+        youtubeId in rejectedByGenre[genre.lowercase().trim()].orEmpty()
 }

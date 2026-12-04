@@ -5335,6 +5335,23 @@ class PlayerManager @Inject constructor(
                 )
                 continue
             }
+            // S038 -- log real 2026-12-04 17:44-17:55 (Big Beat, build
+            // 819): agotada la semilla limpia, la búsqueda en vivo
+            // volvía a traer vídeos que Gemini había rechazado para ese
+            // género (WALK THE MOON «Shut Up and Dance», Jenna Nicholls
+            // «Holy Moses»). Se descartan aquí.
+            // ---
+            // S038 -- skip videos Gemini rejected for this genre.
+            val itemYoutubeId = item?.youtubeId
+            if (anchor.genre.isNotBlank() && itemYoutubeId != null &&
+                mimooutcastSeedRepository.isRejectedForGenre(anchor.genre, itemYoutubeId)
+            ) {
+                MimooutcastDebugLogger.log(
+                    appContext, storageManager,
+                    "descartado: '${item?.title}' -- Gemini lo rechazó para '${anchor.genre}'",
+                )
+                continue
+            }
             // S034 -- el candidato de la semilla no resolvió (vídeo
             // caído/retirado, `resolveAudioStreamUrl()` falló dentro
             // de `resolveYoutubeCandidate()`) -- se anota como roto
