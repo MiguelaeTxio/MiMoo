@@ -6518,6 +6518,30 @@ class PlayerManager @Inject constructor(
         }
     }
 
+    /**
+     * S038 -- cierre TOTAL (botón "Cerrar aplicación"). Petición de
+     * Miguel Ángel: "para que cuando abra esté virgen" -- sin cola ni
+     * tema. Para la búsqueda, vacía la cola (también el tema actual) y
+     * borra la cola guardada en disco, para que el siguiente arranque
+     * no la restaure. El cierre "a medias" (quitarla de recientes) no
+     * pasa por aquí y conserva la cola como siempre.
+     * ---
+     * S038 -- full close: stop searching, empty the whole queue and
+     * delete the saved queue so the next start is clean.
+     */
+    fun resetForFullClose() {
+        queueSaveJob?.cancel()
+        initialSearchJob?.cancel()
+        topUpJob?.cancel()
+        isRadioTopUpRunning = false
+        manualAnchorActive = false
+        player.pause()
+        queueItems.clear()
+        player.clearMediaItems()
+        player.stop()
+        queueStateStore.clear()
+    }
+
     private fun restoreSavedQueue() {
         managerScope.launch {
             val saved = queueStateStore.load()

@@ -330,15 +330,16 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * S038 -- cierra MiMoo del todo: para la música, detiene el
-     * servicio de reproducción, quita la tarea de recientes y termina
-     * el proceso (la próxima apertura arranca desde cero).
+     * S038 -- cierre TOTAL: vacía la cola (también el tema actual) y la
+     * cola guardada, detiene el servicio de reproducción, quita la
+     * tarea de recientes y termina el proceso. La próxima apertura
+     * arranca virgen. El cierre "a medias" es quitarla de recientes.
      * ---
-     * S038 -- fully closes MiMoo: pause, stop the playback service,
-     * remove the task and end the process.
+     * S038 -- full close: clear queue and saved queue, stop the
+     * playback service, remove the task and end the process.
      */
     private fun closeAppCompletely() {
-        playerManager.pause()
+        playerManager.resetForFullClose()
         stopService(
             Intent(this, com.miguelaetxio.mimoo.data.playback.MiMooPlaybackService::class.java),
         )
@@ -525,7 +526,12 @@ class MainActivity : ComponentActivity() {
                     MiMooAlertDialog(
                         onDismissRequest = { showCloseAppDialog = false },
                         title = { Text("Cerrar aplicación") },
-                        text = { Text("Se para la música y MiMoo se cierra del todo. ¿Cerrar?") },
+                        text = {
+                            Text(
+                                "Se vacía la cola y MiMoo se cierra del todo: al abrirla " +
+                                    "empezará sin cola ni tema. ¿Cerrar?",
+                            )
+                        },
                         confirmButton = {
                             TextButton(onClick = {
                                 showCloseAppDialog = false
