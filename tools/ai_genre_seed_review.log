@@ -8085,3 +8085,11 @@ RESUMEN
   Revisados: 21800
   Conservados: 14778
   Rechazados: 7022
+[14:01:23] Inicio. Modelo=gemini-3.5-flash-lite apply=True
+[14:01:23] Semilla: 22220 enlaces. Ya revisados: 21800.
+[14:01:23] Aplicado: 14947 de 22220 enlaces conservados.
+RESUMEN
+  Enlaces en la semilla: 22220
+  Revisados: 21800
+  Conservados: 14778
+  Rechazados: 7022
