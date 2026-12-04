@@ -1,0 +1,74 @@
+name: Revisar semilla de generos con Gemini
+
+# H15, S038. Disparo MANUAL. Revisa mimooutcast_seed.json por tandas con
+# Gemini y guarda los veredictos en tools/ai_genre_seed_review.json (se
+# puede relanzar: continua donde lo dejo). Con apply=true reescribe la
+# semilla quitando los enlaces rechazados. Necesita el secreto
+# GEMINI_API_KEY en el repositorio.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Aplicar los veredictos a la semilla (true/false)'
+        required: false
+        default: 'false'
+      model:
+        description: 'Modelo de Gemini'
+        required: false
+        default: 'gemini-3.6-flash'
+
+concurrency:
+  group: ai-review-genre-seed
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout codigo
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Revisar con Gemini
+        if: ${{ github.event.inputs.apply != 'true' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/ai_review_genre_seed.py --model "${{ github.event.inputs.model }}"
+
+      - name: Aplicar veredictos a la semilla
+        if: ${{ github.event.inputs.apply == 'true' }}
+        run: python3 tools/ai_review_genre_seed.py --apply
+
+      - name: Salvar los resultados como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-genre-seed-review
+          path: |
+            tools/ai_genre_seed_review.json
+            tools/ai_genre_seed_review.log
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commitear si ha cambiado
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tools/ai_genre_seed_review.json tools/ai_genre_seed_review.log \
+                  app/src/main/assets/mimooutcast_seed.json || true
+          if git diff --cached --quiet; then
+            echo "Nada que commitear."
+            exit 0
+          fi
+          git commit -m "data: revision con Gemini de la semilla de generos de miMooutCast"
+          git pull --rebase origin main
+          git push
