@@ -1,6 +1,6 @@
 # PUNTO DE REANUDACIÓN — MiMoo
 
-**Última sesión cerrada:** S037 (2026-09-25 a 2026-11-29)
+**Última sesión cerrada:** S038 (2026-11-29 a 2026-12-05)
 **Sesiones abiertas:** las bitácoras de `DOCS/SESSION/BITACORAS/`
 
 > Desde 2026-11-29 (sesiones por tarea) este archivo **no es el punto de
@@ -12,11 +12,13 @@
 
 ## Qué hacer en la siguiente sesión — EMPEZAR POR AQUÍ
 
-La siguiente sesión (S038) es de **resolución de problemas (H19)**: arranca con la incidencia que Miguel Ángel indique y, si hay logs recientes en la carpeta de Drive de intercambio, los lee primero. Cada arreglo se anota en el anexo del hito al que pertenece el código tocado (modelo por tarea, ver `DOCS/ANNEX_ROUTER.md`).
+La siguiente sesión (S039) es el **arreglo integral de miMooutCast (H15)**, decidido por Miguel Ángel al cerrar S038: todo funcionando en todos los géneros, décadas y orígenes, con y sin «Conocido en España», sin que él tenga que instalar y probar género a género. Se trabaja con datos verificables fuera del móvil (simulación, CI, Gemini) y se le entregan informes; se cierran y abren sesiones las que hagan falta.
 
-Pendiente de verificar en el móvil, sin cambios nuevos que hacer antes de ver logs:
-1. miMooutCast con Clásica, una década y un país (build 793 o posterior). Ver `DOCS/ANNEX_H15.md`, «Añadido al cierre de S037».
-2. Llamada con música sonando (build 796 o posterior). Ver `DOCS/ANNEX_H07.md`, «Añadido al cierre de S037».
+Seguir la hoja de ruta de `DOCS/ANNEX_H15.md` («Hoja de Ruta… S039, arreglo integral») en su orden. El punto 1 va primero: el 05/12 YouTube limitó la sesión de yt-dlp del móvil tras 458 resoluciones en 27 min (el relleno resuelve el audio de cada tema al encolarlo) y desde entonces nada arrancaba.
+
+Fijo: el tope de 10 s del primer tema no se toca; la cola sigue creciendo sin parar; la clave de Gemini solo en el secreto `GEMINI_API_KEY` de GitHub (compartida con miA2F, mismo saldo prepagado de AI Studio).
+
+Otros pendientes, fuera de esta tarea: dictado con M80 + TWS (H07, solo con log de una repetición).
 
 ## Histórico: peticiones al cerrar S036 (todas cerradas en S037, ver más abajo)
 

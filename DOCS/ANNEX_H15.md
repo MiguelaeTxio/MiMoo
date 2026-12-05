@@ -1675,37 +1675,6 @@ toda la sesión, sin PCH.
 - **Estado real de los datos** (medido): semilla de géneros 22.220 temas (~540 géneros, 21.086 IDs de YouTube distintos); semilla de décadas 2.787 temas; origen sin semilla (siempre MusicBrainz en directo).
 - **Intento descartado** (`de76459`, revertido en `f17822e`): usar emisoras reales de Radio-Browser. Miguel Ángel: lo que quiere es música de artistas del género/década/país, sin anuncios ni presentadores; las emisoras no lo garantizan.
 
-## Hoja de Ruta para la Siguiente Sesión que retome H15
-
-Sustituye a la hoja de ruta anterior (verificación de S030/S032, ya
-superada por el trabajo real de S034 de arriba).
-
-1. **Verificar en dispositivo real, en orden**: (a) que los 41
-   géneros descartados ya no aparecen en el desplegable de subgéneros
-   de miMooutCast ni se intentan nunca en la Radio automática; (b) que
-   elegir un género en miMooutCast encola de golpe pistas de la
-   semilla en vez de esperar a ninguna búsqueda; (c) que la búsqueda
-   en vivo sigue encolando de fondo mientras suena; (d) que un enlace
-   de la semilla roto de verdad (probar con uno manipulado si hace
-   falta) se salta solo y queda anotado en Ajustes → "Compartir
-   enlaces rotos"; (e) que el aviso rojo de "restaurar instalación"
-   aparece de verdad al llegar un género a 10 rotos.
-2. **Cuando Miguel Ángel comparta un `mimooutcast_broken_links.json`
-   real**: sustituir cada enlace roto por su sustituto dentro de
-   `mimooutcast_seed.json` antes de la siguiente build -- el ciclo de
-   curación completo que cierra el diseño de este hito.
-3. Puntos de verificación heredados de S030/S032, todavía sin
-   confirmar en dispositivo: ancla fija toda la sesión sin drift de
-   género (S030 punto 10), ventana de no-repetición de artista a 10
-   temas y aviso "Sin más música" en ancla agotada (S032), y que
-   `radio_relacionados_debug.txt` no recibe ninguna línea durante una
-   sesión de miMooutCast (S032 puntos 14-15).
-
-### Añadido al cierre de S037 (sustituye a lo anterior en lo que se contradiga)
-
-1. Verificar en el móvil (build 793 o posterior) miMooutCast con Clásica, una década y un país. Si falla, leer `mimooutcast_debug.txt` y `streaming_debug.txt` del intento exacto subido a Drive justo después, y corregir con evidencia.
-2. Origen sigue sin semilla propia: no ampliar la base de enlaces hasta ver, con logs, que el fallo está en la semilla y no en la cola.
-
 ## COMPLETADAS EN S038 (2026-12-02, logs reales, sesión por tarea)
 
 - **Verificado en el build 800** (logs del 02/12): «Años 80» arranca al instante con la semilla validada y suenan temas de los 80; Clásica arranca al instante con los enlaces validados.
@@ -1720,3 +1689,18 @@ superada por el trabajo real de S034 de arriba).
 - **Semilla de géneros revisada con Gemini y aplicada** (`f3e04a5`, `addaee2`, datos `95e9596`): decisión de Miguel Ángel («impulsarlo con IA», Gemini, revisar la semilla existente, sin tratar aparte los géneros minoritarios). `tools/ai_review_genre_seed.py` + workflow manual `ai-review-genre-seed.yml` (secreto `GEMINI_API_KEY`). Un 25 % con gemini-3.6-flash (se agotó el saldo prepagado de 5 €) y el resto con gemini-3.5-flash-lite (86 % de coincidencia en una prueba de 373 enlaces). De 21.800 enlaces únicos se conservan 14.778 y se quitan 7.022 (recetas, partidas de videojuegos, reseñas, homónimos y artistas de otro género). La semilla pasa de 22.220 a 14.947 entradas; 30 de 536 géneros quedan vacíos y 136 con menos de 5 temas (van a la búsqueda en vivo). Veredictos en `tools/ai_genre_seed_review.json`, reversible.
 - **Búsqueda en vivo con los vetos de Gemini** (`2d57c8d` build 820, `6df06ce` build 821): asset `mimooutcast_gemini_rejected.json` con los vídeos rechazados por género (7.022) y los artistas buscados rechazados por completo (6.903, sin los que salen en algún título aceptado); `fetchSimpleManualCandidate()` no los vuelve a buscar ni a encolar. Motivo: logs del 04/12 17:44-18:33, la búsqueda en vivo devolvía WALK THE MOON, Jenna Nicholls y otra receta de Harissa al agotarse la semilla limpia.
 - **Clásica con «Conocido en España», build 807** (04/12 06:54): primer tema en 6,9 s; todo del diccionario de clásica conocida y de los enlaces validados (no pasa por el filtro).
+- **Pop: 4 intentos cortados por el tope** (`a0f986a`, build 823): log del 04/12 19:24. Cada intento tenía enlace validado, pero el primer `resolveAudioStreamUrl()` tardaba 18-27 s en frío y los intentos se solapaban. Ahora el módulo de yt-dlp se precarga al abrir la app (0,7-1,3 s, línea «yt-dlp precargado»). Verificado en el 823: Pop sin Conocido arranca en 3,9 s.
+- **Género + «Conocido en España» no arrancaba nunca** (`876ef72`, `c18c0b5`, build 825): ese caso iba por el diccionario de éxitos, que no lleva enlace, y el tope cortaba sin llegar a YouTube. Ahora se precarga la semilla validada de décadas filtrada por los géneros que el diccionario da a cada artista (Pop ~1.070, Rock ~590, Dance-pop ~260). Verificado en el 825 (05/12 08:53): Pop + Conocido arranca en 3,7 s (Pat Boone) y sigue con Lady Gaga, Marisol, Prefab Sprout, Carlos Vives, Eros Ramazzotti, Shakira, Alejandro Sanz, Maná, Tears for Fears…
+- **Pop sin Conocido (825, 05/12 08:53)**: arranca en 4 s pero mezcla temas poco conocidos y j-pop (André Sardet, Soleima, Sleep Party People, 森高千里…): la semilla de géneros sigue siendo la etiqueta de MusicBrainz, revisada por Gemini solo en «¿es de este género?», no en «¿es conocido?».
+- **Causa del «nada funciona» del 05/12 (logs de las 09:39, build 825)**: a las 09:19:56 YouTube limitó la sesión de yt-dlp del móvil («The current session has been rate-limited by YouTube for up to an hour»). Antes, de 08:53 a 09:20, miMooutCast resolvió 458 enlaces (uno cada ~3,5 s: el relleno continuo resuelve el audio de cada tema al encolarlo). Desde ese momento fallan TODOS los enlaces, validados incluidos (340 fallos): Techno ×3, EDM, Años 90 (463 temas de semilla) y Años 80 (464) cortados por el tope de 10 s. No es un fallo de semillas: es el ritmo de resolución.
+
+## Hoja de Ruta para la Siguiente Sesión que retome H15 (S039, arreglo integral)
+
+Sustituye a todas las hojas de ruta anteriores de este anexo. Objetivo, decidido por Miguel Ángel: miMooutCast funcionando en TODOS los géneros, décadas y orígenes, con y sin «Conocido en España», sin que él tenga que instalar y probar género a género. Se trabaja con datos verificables fuera del móvil (CI, Gemini, simulación) y se le entregan informes; varias sesiones si hace falta. Reglas fijas: el tope de 10 s del primer tema NO se toca; la cola sigue creciendo sin parar; la clave de Gemini solo vive en el secreto `GEMINI_API_KEY` de GitHub, nunca en la app.
+
+1. **Resolución perezosa del audio (primero, bloquea todo lo demás)**: el relleno encola candidatos con su enlace validado y metadatos SIN llamar a `resolveAudioStreamUrl()`; el audio se resuelve solo para el tema que va a sonar y el siguiente. Un enlace que falle al resolverlo se salta y se marca roto, como ya se hace. Si yt-dlp devuelve «rate-limited», se registra una línea propia, se deja de resolver y se avisa en pantalla («YouTube ha limitado las peticiones; vuelve a intentarlo en un rato») en vez de consumir intentos. Criterio de cierre: en el log, un relleno de 30 min hace como mucho ~2 resoluciones por tema escuchado.
+2. **Simulador de la cascada fuera del móvil**: prueba JVM (o script en `tools/`) que recorre todos los géneros de la lista, todas las décadas y los cuatro orígenes, con y sin Conocido, y por cada combinación cuenta los candidatos con enlace validado disponibles para el primer tema y para la primera hora. Informe a Miguel Ángel con las combinaciones que dependen de la búsqueda en vivo para arrancar (esas fallarán contra el tope).
+3. **Semillas para que ninguna combinación dependa de la búsqueda en vivo para arrancar**: completar con el workflow de CI (MusicBrainz + YouTube + revisión Gemini) las combinaciones vacías o con menos de 20 temas del informe del punto 2, hasta que todas arranquen desde semilla.
+4. **Criterio «conocido» en la semilla de géneros**: segunda pasada de Gemini (Flash-Lite) que marque si cada tema es representativo y reconocible del género para un oyente en España; sin Conocido se priorizan los marcados como conocidos y el resto va detrás. Informe con cifras por género antes de aplicar y se aplica.
+5. **Búsqueda en vivo**: solo como relleno tras la semilla; mantener los vetos de Gemini y el limitador de MusicBrainz (1,1 s, reintento a los 2 s en 503).
+6. **Verificación en el móvil al final, una sola ronda**: cuando los puntos 1-5 estén hechos y el simulador dé todas las combinaciones con arranque desde semilla, pedir a Miguel Ángel una sesión de uso normal (no género a género) y subir logs; corregir con evidencia lo que falle.

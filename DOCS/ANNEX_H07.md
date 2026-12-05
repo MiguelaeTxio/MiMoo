@@ -674,17 +674,6 @@ cobertura) mete al player en `Player.STATE_IDLE`, Media3 exige
 `prepare()` + `play()`, mismo patrón defensivo que ya llevaba el botón
 "Siguiente" desde S010.
 
-## Hoja de Ruta para la Siguiente Sesión que retome H07
-
-1. Verificación en dispositivo real de todo el rediseño de
-   sincronización de S036 (diálogo único de discrepancia, "¿Actualizar
-   Drive?" en ambos sentidos, umbral de 5 descargas activas, limpieza
-   de descargas al reconciliar) -- no se ha podido verificar nada de
-   esto en este entorno (sin dispositivo).
-2. Sigue pendiente el PASO 5 de S015 (verificación con dos
-   dispositivos reales) y la confirmación de S011 -- ver historial más
-   arriba, sin novedad esta sesión.
-
 ## Fuera de Alcance de Este Hito
 
 
@@ -716,11 +705,16 @@ Todo con evidencia de logs reales subidos a Drive.
 - **Llamadas** (`d493ee5`): reanudar solo si MiMoo sonaba al empezar la llamada (con la música parada, 3 de 3 llamadas no la arrancaron).
 - **Pausa ajena tras llamada** (`9f59482`, `9b739fb`): en 5 llamadas (24/11 18:19, 25/11 10:55, 28/11 12:00 y 16:07, 29/11 11:56) una pausa que no viene de nuestro código llega 1,2-2,5 s tras reanudar y la música queda parada (hasta 9 min). Origen NO identificado (hipótesis sin probar: auricular o coche al colgar). Mitigación: si llega una pausa en los 4 s posteriores se reanuda una vez más; y se registra el botón multimedia y el hilo de cada pausa.
 
-### Añadido al cierre de S037 (sustituye a lo anterior en lo que se contradiga)
-
-1. Probar una llamada con música sonando en el build 796 o posterior. Si la música vuelve a pararse, leer en el log las líneas `sesión: botón multimedia`, `hilo=` y `pausa ajena` para identificar quién pausa.
-
 ## COMPLETADAS EN S038 (2026-11-29/12-02, logs reales, sesión por tarea)
 
 - **Verificación de la pausa ajena tras colgar (build 798, logs del 30/11 al 02/12):** 20 llamadas con música sonando reanudaron bien; ninguna pausa ajena en los 4 s posteriores (cero líneas `pausa ajena`). Las dos pausas posteriores (30/11 14:19:47 y 17:46:58) son nuestras y correctas: se desconectó la última salida Bluetooth y se pausa para no sonar por el altavoz. Los botones multimedia que llegan son de `com.android.bluetooth` (126 play / 127 pausa) y coinciden con pulsaciones reales.
 - **Música sonando en plena llamada** (`e617bb9`, build 799): log del 02/12 08:36. La llamada entró justo con la cola terminada (`playbackState=4`); `topUpRadioQueueIfNeeded()` añadió una pista y hacía `play()` aunque la llamada tuviera la música pausada (`estado=2 isPlaying=true` durante 14 s). Ahora, si la pausa es de la llamada, la pista nueva se deja preparada y la reanuda el colgar.
+- **Dictado con M80 + TWS** (02/12, Miguel Ángel: al activar el micro la música se pasa al M80, se pausa y no vuelve): en el log de las 10:41:51 la pausa la manda `com.android.bluetooth` (keyCode 127) y no llega ninguna orden de reanudar. Registro añadido (`cba7bec`, build 803): en cada pausa y botón multimedia, modo de audio, grabaciones activas y salida de audio (`StreamingDebugLogger.audioSnapshot`). En los logs posteriores (02/12 al 05/12) no se ha vuelto a reproducir: las pausas son del botón de los TWS con salida TWS y sin micro de otra app.
+- **Llamadas verificadas** (02/12 12:28, 04/12 10:13 y 17:47): pausa y reanudación correctas. 02/12 12:29: al reanudar el modo seguía en llamada (modo=2) con salida SCO; a los pocos minutos volvió a los TWS. 04/12 17:47 en el coche: llegó una pausa del Bluetooth a los 3,4 s de reanudar y la mitigación de la pausa ajena la deshizo; primera vez vista funcionando.
+
+## Hoja de Ruta para la Siguiente Sesión que retome H07
+
+Sustituye a las anteriores.
+
+1. Cuando Miguel Ángel diga que se ha repetido el paso al M80 con el dictado, leer en `streaming_debug.txt` las líneas de pausa/botón de ese momento (modo, grabaciones, salida) y corregir con esa evidencia. Sin una repetición con log no se toca código.
+2. Sigue pendiente la verificación con dos dispositivos reales de la sincronización (S015 PASO 5, S036): se hace cuando Miguel Ángel tenga los dos móviles a mano.
