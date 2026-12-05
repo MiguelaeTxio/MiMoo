@@ -1,6 +1,6 @@
 # Criterio «conocido» en la semilla de géneros (S039, punto 4)
 
-Generado: 2026-12-05 10:15. Enlaces: 14993; conocidos: 5997 (39%).
+Generado: 2026-12-05 11:17. Enlaces: 14993; conocidos: 5997 (39%).
 
 | Género | Enlaces | Conocidos | % | Sin juzgar |
 |---|---|---|---|---|
