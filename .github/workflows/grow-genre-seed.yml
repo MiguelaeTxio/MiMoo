@@ -75,9 +75,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add tools/grow_genre_seed_state.json tools/grow_genre_seed.log \
-                  tools/mimooutcast_sim_report.md tools/mimooutcast_sim_report.json \
-                  app/src/main/assets/mimooutcast_seed.json || true
+          for f in tools/grow_genre_seed_state.json tools/grow_genre_seed.log \
+                   tools/mimooutcast_sim_report.md tools/mimooutcast_sim_report.json \
+                   app/src/main/assets/mimooutcast_seed.json; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
           if git diff --cached --quiet; then
             echo "Nada que commitear."
             exit 0

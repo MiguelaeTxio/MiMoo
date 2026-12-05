@@ -64,9 +64,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add tools/ai_genre_known_review.json tools/ai_genre_known_review.log \
-                  tools/ai_genre_known_report.md \
-                  app/src/main/assets/mimooutcast_genre_known.json || true
+          # S039 -- un `git add` con una ruta que no existe no añade nada
+          # (el asset solo existe tras apply): se añade cada ruta que exista.
+          for f in tools/ai_genre_known_review.json tools/ai_genre_known_review.log \
+                   tools/ai_genre_known_report.md \
+                   app/src/main/assets/mimooutcast_genre_known.json; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
           if git diff --cached --quiet; then
             echo "Nada que commitear."
             exit 0
