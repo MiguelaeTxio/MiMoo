@@ -392,7 +392,8 @@ def linked_sources(assets, kind, value, known, rng):
     if kind == "genre":
         if known:
             linked.extend(_decade_seed_by_genre(assets, value, rng))
-            tail = "BLOQUEO: bucle sin salida (randomHit sin década)"
+            tail = ("diccionario de éxitos sin enlace (búsqueda en YouTube), "
+                    "luego se agota")
         else:
             seed = assets.genre_seed.get(value, [])[:]
             rng.shuffle(seed)
@@ -424,7 +425,8 @@ def linked_sources(assets, kind, value, known, rng):
     rng.shuffle(order)
     linked.extend(order)
     if known:
-        tail = "BLOQUEO: bucle sin salida (randomHit sin década)"
+        tail = ("diccionario de éxitos sin enlace (búsqueda en YouTube), "
+                    "luego se agota")
     else:
         tail = "búsqueda en vivo (MusicBrainz + YouTube)"
     return linked, rejected, tail

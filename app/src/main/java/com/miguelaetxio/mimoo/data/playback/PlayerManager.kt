@@ -5186,9 +5186,25 @@ class PlayerManager @Inject constructor(
                     anchorGenres = anchor.genres,
                     classical = anchor.isClassical,
                     genreMatchThresholdPercent = uiPreferencesManager.radioGenreMatchThresholdPercent.value,
+                    allDecadesWhenNoDecade = true,
                 )
                 artistName = hit?.artist
                 knownTitle = hit?.song
+                // S039 -- simulador de la cascada: con el diccionario de
+                // éxitos agotado para esta ancla, `artistName == null`
+                // hacía `continue` para siempre sin suspender (ni el tope
+                // de 10 s lo cortaba). El ancla no se relaja: se agota y
+                // se avisa («Sin más música»).
+                // ---
+                // S039 -- dictionary exhausted: the anchor is exhausted.
+                if (hit == null) {
+                    MimooutcastDebugLogger.log(
+                        appContext, storageManager,
+                        "fetchSimpleManualCandidate(miMooutCast='$anchorLabel') -- diccionario de " +
+                            "éxitos agotado para esta ancla con «Conocido en España»",
+                    )
+                    return null
+                }
             } else if (mimooutcastSeedGenre != null && mimooutcastSeedIndex < mimooutcastSeedOrder.size) {
                 // S034 -- mismo mecanismo que la rama de clásica de
                 // arriba, generalizado al resto de géneros desde

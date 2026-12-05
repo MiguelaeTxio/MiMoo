@@ -397,6 +397,14 @@ class KnownHitsRepository @Inject constructor(
          * Ajustes -- ver `UiPreferencesManager.radioGenreMatchThresholdPercent`.
          */
         genreMatchThresholdPercent: Int = 40,
+        /**
+         * S039 -- miMooutCast con «Conocido en España» y ancla de
+         * género u origen (sin década): sin esto, la década nula
+         * cortaba siempre en `null` y la cascada daba vueltas sin fin.
+         * `true` usa el diccionario entero (todas las décadas). La
+         * Radio automática no lo pasa: sin cambios para ella.
+         */
+        allDecadesWhenNoDecade: Boolean = false,
     ): KnownHit? {
         val avoidLower = avoidArtists.map { it.lowercase() }.toSet()
         fun pick(candidates: List<KnownHit>): KnownHit? {
@@ -430,7 +438,7 @@ class KnownHitsRepository @Inject constructor(
         // exactamente lo contrario de filtrar. En el log de S023 una
         // copla de Carlos Cano se quedó sin fechar y su radio sirvió
         // Aitana y Dvicio.
-        if (decadeBegin == null) return null
+        if (decadeBegin == null && !allDecadesWhenNoDecade) return null
 
         // S022 -- MODO DEGRADADO. Con MusicBrainz caído, el
         // diccionario es lo único que sostiene la Radio, y filtrar
