@@ -119,4 +119,30 @@ class MimooutcastSeedRepository @Inject constructor(
     /** S038 -- true si Gemini rechazó este vídeo para este género. */
     fun isRejectedForGenre(genre: String, youtubeId: String): Boolean =
         youtubeId in rejectedByGenre[genre.lowercase().trim()].orEmpty()
+
+    /**
+     * S039 (H15, punto 4) -- vídeos de la semilla que Gemini marcó como
+     * conocidos y representativos del género para un oyente en España
+     * (`tools/ai_mark_known_genre_seed.py`). Sin el asset, mapa vacío:
+     * todo sigue como antes.
+     */
+    private val knownByGenre: Map<String, Set<String>> by lazy {
+        try {
+            val json = context.assets.open("mimooutcast_genre_known.json")
+                .bufferedReader()
+                .use { it.readText() }
+            val type = object : TypeToken<Map<String, List<String>>>() {}.type
+            val raw: Map<String, List<String>> = Gson().fromJson(json, type)
+            raw.entries.associate { (genre, ids) -> genre.lowercase().trim() to ids.toSet() }
+        } catch (e: Exception) {
+            emptyMap()
+        }
+    }
+
+    /** S039 -- temas de la semilla de este género marcados como conocidos. */
+    fun knownTracksForGenre(genre: String): List<SeedTrack> {
+        val known = knownByGenre[genre.lowercase().trim()].orEmpty()
+        if (known.isEmpty()) return emptyList()
+        return tracksForGenre(genre).filter { it.youtubeId in known }
+    }
 }

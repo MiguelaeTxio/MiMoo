@@ -4626,7 +4626,14 @@ class PlayerManager @Inject constructor(
         // clásica.
         if (!anchor.isClassical && anchor.genre.isNotBlank()) {
             val seed = mimooutcastSeedRepository.tracksForGenre(anchor.genre)
-            mimooutcastSeedOrder = seed.shuffled().take(100)
+            // S039 (H15, punto 4) -- los temas que Gemini marcó como
+            // conocidos del género van delante; el resto, detrás.
+            // ---
+            // S039 -- known tracks of the genre first, the rest after.
+            val knownIds = mimooutcastSeedRepository.knownTracksForGenre(anchor.genre)
+                .map { it.youtubeId }.toSet()
+            val (knownSeed, otherSeed) = seed.partition { it.youtubeId in knownIds }
+            mimooutcastSeedOrder = (knownSeed.shuffled() + otherSeed.shuffled()).take(100)
             mimooutcastSeedIndex = 0
             mimooutcastSeedGenre = anchor.genre.takeIf { seed.isNotEmpty() }
         } else {
@@ -4701,8 +4708,23 @@ class PlayerManager @Inject constructor(
             // S038 -- genre + known-in-Spain preloads the validated
             // decade seed filtered by the artist's dictionary genres.
             val genreKey = anchor.genre.lowercase().trim()
-            decadeSeedOrder = mimooutcastDecadeSeedRepository.allTracks()
-                .filter { genreKey in knownHitsRepository.genresOfKnownArtist(it.artist) }
+            // S039 (H15, punto 4) -- simulador: 269 géneros + Conocido no
+            // tenían ni un tema con enlace (ningún artista del
+            // diccionario lleva ese género). Se suman los temas de la
+            // semilla del género que Gemini marcó como conocidos.
+            // ---
+            // S039 -- plus the genre-seed tracks marked as known.
+            val knownGenreSeed = mimooutcastSeedRepository.knownTracksForGenre(anchor.genre)
+                .map {
+                    com.miguelaetxio.mimoo.data.remote.MimooutcastDecadeSeedRepository.SeedTrack(
+                        it.artist, it.title, it.youtubeId,
+                    )
+                }
+            decadeSeedOrder = (
+                mimooutcastDecadeSeedRepository.allTracks()
+                    .filter { genreKey in knownHitsRepository.genresOfKnownArtist(it.artist) } +
+                    knownGenreSeed
+                )
                 .distinctBy { it.youtubeId }
                 .shuffled()
             decadeSeedIndex = 0

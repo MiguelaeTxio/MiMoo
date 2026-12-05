@@ -308,6 +308,12 @@ class Assets:
                     g.lower().strip() for g in gs if g.strip())
                 if a not in self.country_by_artist:
                     self.country_by_artist[a] = h.get("country")
+        try:
+            known = _load("mimooutcast_genre_known.json")
+        except FileNotFoundError:
+            known = {}
+        self.known_ids = {g.lower().strip(): set(ids)
+                          for g, ids in known.items()}
         tree = _load("genre_tree.json").get("genres", {})
         self.tree = {k.lower().strip(): v for k, v in tree.items()}
 
@@ -390,14 +396,25 @@ def linked_sources(assets, kind, value, known, rng):
             tail = "búsqueda en vivo (MusicBrainz + YouTube)"
         return linked, rejected, tail
     if kind == "genre":
+        known_ids = assets.known_ids.get(value, set())
         if known:
-            linked.extend(_decade_seed_by_genre(assets, value, rng))
+            pool = _decade_seed_by_genre(assets, value, rng)
+            seen = {t[2] for t in pool}
+            for t in assets.genre_seed.get(value, []):
+                if t[2] in known_ids and t[2] not in seen:
+                    seen.add(t[2])
+                    pool.append(t)
+            rng.shuffle(pool)
+            linked.extend(pool)
             tail = ("diccionario de éxitos sin enlace (búsqueda en YouTube), "
                     "luego se agota")
         else:
-            seed = assets.genre_seed.get(value, [])[:]
-            rng.shuffle(seed)
-            linked.extend(seed[:GENRE_SEED_CAP])
+            seed = assets.genre_seed.get(value, [])
+            first = [t for t in seed if t[2] in known_ids]
+            rest = [t for t in seed if t[2] not in known_ids]
+            rng.shuffle(first)
+            rng.shuffle(rest)
+            linked.extend((first + rest)[:GENRE_SEED_CAP])
             tail = "búsqueda en vivo (MusicBrainz + YouTube)"
         return linked, rejected, tail
     if kind == "decade":
