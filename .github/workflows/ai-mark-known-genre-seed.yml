@@ -1,0 +1,79 @@
+name: Marcar temas conocidos en la semilla de generos (Gemini)
+
+# H15, S039, punto 4 de la hoja de ruta. Disparo MANUAL. Juzga con
+# Gemini si cada tema de mimooutcast_seed.json es conocido y
+# representativo del genero (tools/ai_mark_known_genre_seed.py).
+# mode=review juzga lo pendiente y deja el informe por genero;
+# mode=apply escribe el asset mimooutcast_genre_known.json.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'review o apply'
+        required: false
+        default: 'review'
+      model:
+        description: 'Modelo de Gemini'
+        required: false
+        default: 'gemini-3.5-flash-lite'
+
+concurrency:
+  group: ai-mark-known-genre-seed
+  cancel-in-progress: false
+
+jobs:
+  mark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout codigo
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Juzgar con Gemini
+        if: ${{ github.event.inputs.mode != 'apply' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/ai_mark_known_genre_seed.py --model "${{ github.event.inputs.model }}" --max-minutes 320
+
+      - name: Aplicar (escribir el asset)
+        if: ${{ github.event.inputs.mode == 'apply' }}
+        run: python3 tools/ai_mark_known_genre_seed.py --apply
+
+      - name: Salvar los resultados como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-genre-known
+          path: |
+            tools/ai_genre_known_review.json
+            tools/ai_genre_known_review.log
+            tools/ai_genre_known_report.md
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commitear si ha cambiado
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tools/ai_genre_known_review.json tools/ai_genre_known_review.log \
+                  tools/ai_genre_known_report.md \
+                  app/src/main/assets/mimooutcast_genre_known.json || true
+          if git diff --cached --quiet; then
+            echo "Nada que commitear."
+            exit 0
+          fi
+          git commit -m "data: criterio conocido en la semilla de generos de miMooutCast (Gemini)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 15
+          done
+          exit 1
