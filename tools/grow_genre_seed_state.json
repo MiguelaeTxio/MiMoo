@@ -10,6 +10,36 @@
    "yt_error": 0,
    "yt_sin": 2
   },
+  "african blues": {
+   "aceptados": 13,
+   "gemini_no": 7,
+   "mb_caido": 4,
+   "mb_no": 25,
+   "propuestos": 45,
+   "servidos_antes": 5,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "afro house": {
+   "aceptados": 13,
+   "gemini_no": 6,
+   "mb_caido": 0,
+   "mb_no": 25,
+   "propuestos": 45,
+   "servidos_antes": 11,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "afro rock": {
+   "aceptados": 16,
+   "gemini_no": 17,
+   "mb_caido": 5,
+   "mb_no": 10,
+   "propuestos": 45,
+   "servidos_antes": 15,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
   "afro trap": {
    "aceptados": 7,
    "gemini_no": 21,
@@ -19,6 +49,1736 @@
    "servidos_antes": 4,
    "yt_error": 0,
    "yt_sin": 0
+  },
+  "afro-funk": {
+   "aceptados": 17,
+   "gemini_no": 4,
+   "mb_caido": 9,
+   "mb_no": 22,
+   "propuestos": 45,
+   "servidos_antes": 6,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "afro-jazz": {
+   "aceptados": 24,
+   "gemini_no": 7,
+   "mb_caido": 0,
+   "mb_no": 13,
+   "propuestos": 45,
+   "servidos_antes": 5,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "afroswing": {
+   "aceptados": 28,
+   "gemini_no": 5,
+   "mb_caido": 3,
+   "mb_no": 12,
+   "propuestos": 45,
+   "servidos_antes": 7,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "algorave": {
+   "aceptados": 0,
+   "gemini_no": 0,
+   "mb_caido": 6,
+   "mb_no": 39,
+   "propuestos": 45,
+   "servidos_antes": 4,
+   "yt_error": 0,
+   "yt_sin": 6
+  },
+  "amapiano": {
+   "aceptados": 18,
+   "gemini_no": 1,
+   "mb_caido": 3,
+   "mb_no": 25,
+   "propuestos": 45,
+   "servidos_antes": 9,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "ambient house": {
+   "aceptados": 13,
+   "gemini_no": 14,
+   "mb_caido": 0,
+   "mb_no": 13,
+   "propuestos": 45,
+   "servidos_antes": 7,
+   "yt_error": 0,
+   "yt_sin": 5
+  },
+  "ambient pop": {
+   "aceptados": 19,
+   "gemini_no": 23,
+   "mb_caido": 0,
+   "mb_no": 1,
+   "propuestos": 45,
+   "servidos_antes": 14,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "ambient techno": {
+   "aceptados": 24,
+   "gemini_no": 1,
+   "mb_caido": 5,
+   "mb_no": 17,
+   "propuestos": 45,
+   "servidos_antes": 17,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "appalachian folk": {
+   "aceptados": 25,
+   "gemini_no": 7,
+   "mb_caido": 0,
+   "mb_no": 13,
+   "propuestos": 45,
+   "servidos_antes": 12,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "aquacrunk": {
+   "aceptados": 6,
+   "gemini_no": 20,
+   "mb_caido": 3,
+   "mb_no": 18,
+   "propuestos": 45,
+   "servidos_antes": 1,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "artcore": {
+   "aceptados": 15,
+   "gemini_no": 2,
+   "mb_caido": 10,
+   "mb_no": 26,
+   "propuestos": 45,
+   "servidos_antes": 10,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "avant-garde jazz": {
+   "aceptados": 22,
+   "gemini_no": 5,
+   "mb_caido": 4,
+   "mb_no": 15,
+   "propuestos": 45,
+   "servidos_antes": 17,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "avant-garde pop": {
+   "aceptados": 18,
+   "gemini_no": 22,
+   "mb_caido": 0,
+   "mb_no": 4,
+   "propuestos": 45,
+   "servidos_antes": 11,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "bachatón": {
+   "aceptados": 26,
+   "gemini_no": 0,
+   "mb_caido": 4,
+   "mb_no": 16,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "bakersfield sound": {
+   "aceptados": 13,
+   "gemini_no": 13,
+   "mb_caido": 1,
+   "mb_no": 19,
+   "propuestos": 45,
+   "servidos_antes": 6,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "balearic beat": {
+   "aceptados": 23,
+   "gemini_no": 8,
+   "mb_caido": 6,
+   "mb_no": 13,
+   "propuestos": 45,
+   "servidos_antes": 7,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "ballroom house": {
+   "aceptados": 18,
+   "gemini_no": 18,
+   "mb_caido": 4,
+   "mb_no": 8,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "baltimore club": {
+   "aceptados": 8,
+   "gemini_no": 4,
+   "mb_caido": 8,
+   "mb_no": 29,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 4
+  },
+  "bardcore": {
+   "aceptados": 0,
+   "gemini_no": 18,
+   "mb_caido": 3,
+   "mb_no": 24,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "battle rap": {
+   "aceptados": 15,
+   "gemini_no": 4,
+   "mb_caido": 1,
+   "mb_no": 26,
+   "propuestos": 45,
+   "servidos_antes": 18,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "beach music": {
+   "aceptados": 13,
+   "gemini_no": 12,
+   "mb_caido": 8,
+   "mb_no": 17,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "beat rock": {
+   "aceptados": 37,
+   "gemini_no": 0,
+   "mb_caido": 2,
+   "mb_no": 7,
+   "propuestos": 45,
+   "servidos_antes": 8,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "bebop": {
+   "aceptados": 17,
+   "gemini_no": 20,
+   "mb_caido": 1,
+   "mb_no": 7,
+   "propuestos": 45,
+   "servidos_antes": 15,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "biraha": {
+   "aceptados": 0,
+   "gemini_no": 18,
+   "mb_caido": 9,
+   "mb_no": 25,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "bit music": {
+   "aceptados": 6,
+   "gemini_no": 2,
+   "mb_caido": 2,
+   "mb_no": 36,
+   "propuestos": 45,
+   "servidos_antes": 2,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "black midi": {
+   "aceptados": 5,
+   "gemini_no": 32,
+   "mb_caido": 2,
+   "mb_no": 8,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "bleep techno": {
+   "aceptados": 9,
+   "gemini_no": 18,
+   "mb_caido": 9,
+   "mb_no": 14,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 4
+  },
+  "bongo flava": {
+   "aceptados": 5,
+   "gemini_no": 1,
+   "mb_caido": 5,
+   "mb_no": 38,
+   "propuestos": 45,
+   "servidos_antes": 11,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "boogaloo": {
+   "aceptados": 16,
+   "gemini_no": 8,
+   "mb_caido": 3,
+   "mb_no": 18,
+   "propuestos": 45,
+   "servidos_antes": 11,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "bounce": {
+   "aceptados": 11,
+   "gemini_no": 12,
+   "mb_caido": 13,
+   "mb_no": 16,
+   "propuestos": 45,
+   "servidos_antes": 16,
+   "yt_error": 0,
+   "yt_sin": 6
+  },
+  "brazilian bass": {
+   "aceptados": 12,
+   "gemini_no": 1,
+   "mb_caido": 0,
+   "mb_no": 31,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "brill building": {
+   "aceptados": 39,
+   "gemini_no": 2,
+   "mb_caido": 3,
+   "mb_no": 3,
+   "propuestos": 45,
+   "servidos_antes": 10,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "brit funk": {
+   "aceptados": 33,
+   "gemini_no": 1,
+   "mb_caido": 7,
+   "mb_no": 10,
+   "propuestos": 45,
+   "servidos_antes": 1,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "british blues": {
+   "aceptados": 14,
+   "gemini_no": 19,
+   "mb_caido": 0,
+   "mb_no": 10,
+   "propuestos": 45,
+   "servidos_antes": 19,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "british rhythm & blues": {
+   "aceptados": 25,
+   "gemini_no": 9,
+   "mb_caido": 1,
+   "mb_no": 6,
+   "propuestos": 45,
+   "servidos_antes": 7,
+   "yt_error": 0,
+   "yt_sin": 5
+  },
+  "bubblegum bass": {
+   "aceptados": 18,
+   "gemini_no": 11,
+   "mb_caido": 10,
+   "mb_no": 14,
+   "propuestos": 45,
+   "servidos_antes": 12,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "bubblegum pop": {
+   "aceptados": 37,
+   "gemini_no": 5,
+   "mb_caido": 1,
+   "mb_no": 3,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "bubbling": {
+   "aceptados": 4,
+   "gemini_no": 4,
+   "mb_caido": 2,
+   "mb_no": 33,
+   "propuestos": 45,
+   "servidos_antes": 2,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "bulería": {
+   "aceptados": 6,
+   "gemini_no": 9,
+   "mb_caido": 8,
+   "mb_no": 26,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 4
+  },
+  "c-pop": {
+   "aceptados": 8,
+   "gemini_no": 0,
+   "mb_caido": 0,
+   "mb_no": 37,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "cape jazz": {
+   "aceptados": 12,
+   "gemini_no": 1,
+   "mb_caido": 0,
+   "mb_no": 31,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "celtic electronica": {
+   "aceptados": 13,
+   "gemini_no": 7,
+   "mb_caido": 5,
+   "mb_no": 22,
+   "propuestos": 45,
+   "servidos_antes": 4,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "changa tuki": {
+   "aceptados": 0,
+   "gemini_no": 0,
+   "mb_caido": 0,
+   "mb_no": 45,
+   "propuestos": 45,
+   "servidos_antes": 2,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "chicago soul": {
+   "aceptados": 30,
+   "gemini_no": 2,
+   "mb_caido": 2,
+   "mb_no": 10,
+   "propuestos": 45,
+   "servidos_antes": 11,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "chicano rap": {
+   "aceptados": 12,
+   "gemini_no": 7,
+   "mb_caido": 2,
+   "mb_no": 26,
+   "propuestos": 45,
+   "servidos_antes": 9,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "chillsynth": {
+   "aceptados": 9,
+   "gemini_no": 8,
+   "mb_caido": 2,
+   "mb_no": 26,
+   "propuestos": 45,
+   "servidos_antes": 8,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "chipmunk soul": {
+   "aceptados": 15,
+   "gemini_no": 21,
+   "mb_caido": 3,
+   "mb_no": 8,
+   "propuestos": 45,
+   "servidos_antes": 13,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "chopped and screwed": {
+   "aceptados": 20,
+   "gemini_no": 3,
+   "mb_caido": 5,
+   "mb_no": 18,
+   "propuestos": 45,
+   "servidos_antes": 5,
+   "yt_error": 0,
+   "yt_sin": 4
+  },
+  "city pop": {
+   "aceptados": 8,
+   "gemini_no": 1,
+   "mb_caido": 0,
+   "mb_no": 36,
+   "propuestos": 45,
+   "servidos_antes": 17,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "classic blues": {
+   "aceptados": 38,
+   "gemini_no": 0,
+   "mb_caido": 3,
+   "mb_no": 4,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "classic country": {
+   "aceptados": 44,
+   "gemini_no": 0,
+   "mb_caido": 3,
+   "mb_no": 1,
+   "propuestos": 45,
+   "servidos_antes": 15,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "classic jazz": {
+   "aceptados": 43,
+   "gemini_no": 0,
+   "mb_caido": 1,
+   "mb_no": 1,
+   "propuestos": 45,
+   "servidos_antes": 2,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "classical crossover": {
+   "aceptados": 35,
+   "gemini_no": 4,
+   "mb_caido": 6,
+   "mb_no": 4,
+   "propuestos": 45,
+   "servidos_antes": 14,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "comedy hip hop": {
+   "aceptados": 12,
+   "gemini_no": 29,
+   "mb_caido": 1,
+   "mb_no": 4,
+   "propuestos": 45,
+   "servidos_antes": 14,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "country yodeling": {
+   "aceptados": 30,
+   "gemini_no": 0,
+   "mb_caido": 6,
+   "mb_no": 14,
+   "propuestos": 45,
+   "servidos_antes": 2,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "coupé-décalé": {
+   "aceptados": 1,
+   "gemini_no": 2,
+   "mb_caido": 1,
+   "mb_no": 42,
+   "propuestos": 45,
+   "servidos_antes": 2,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "cowpunk": {
+   "aceptados": 26,
+   "gemini_no": 2,
+   "mb_caido": 3,
+   "mb_no": 17,
+   "propuestos": 45,
+   "servidos_antes": 4,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "crime jazz": {
+   "aceptados": 21,
+   "gemini_no": 11,
+   "mb_caido": 3,
+   "mb_no": 12,
+   "propuestos": 45,
+   "servidos_antes": 1,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "crossover jazz": {
+   "aceptados": 42,
+   "gemini_no": 0,
+   "mb_caido": 4,
+   "mb_no": 2,
+   "propuestos": 45,
+   "servidos_antes": 16,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "cruise": {
+   "aceptados": 41,
+   "gemini_no": 0,
+   "mb_caido": 4,
+   "mb_no": 3,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "crunk": {
+   "aceptados": 21,
+   "gemini_no": 20,
+   "mb_caido": 6,
+   "mb_no": 4,
+   "propuestos": 45,
+   "servidos_antes": 14,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "cubatón": {
+   "aceptados": 8,
+   "gemini_no": 2,
+   "mb_caido": 2,
+   "mb_no": 34,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "cumbiatón": {
+   "aceptados": 4,
+   "gemini_no": 37,
+   "mb_caido": 3,
+   "mb_no": 3,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "dariacore": {
+   "aceptados": 3,
+   "gemini_no": 6,
+   "mb_caido": 0,
+   "mb_no": 36,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "dark disco": {
+   "aceptados": 14,
+   "gemini_no": 9,
+   "mb_caido": 8,
+   "mb_no": 19,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "dark jazz": {
+   "aceptados": 2,
+   "gemini_no": 27,
+   "mb_caido": 5,
+   "mb_no": 12,
+   "propuestos": 45,
+   "servidos_antes": 6,
+   "yt_error": 0,
+   "yt_sin": 4
+  },
+  "deconstructed club": {
+   "aceptados": 11,
+   "gemini_no": 5,
+   "mb_caido": 2,
+   "mb_no": 26,
+   "propuestos": 45,
+   "servidos_antes": 7,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "deejay": {
+   "aceptados": 39,
+   "gemini_no": 2,
+   "mb_caido": 1,
+   "mb_no": 3,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "deep funk": {
+   "aceptados": 20,
+   "gemini_no": 11,
+   "mb_caido": 6,
+   "mb_no": 13,
+   "propuestos": 45,
+   "servidos_antes": 6,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "deep soul": {
+   "aceptados": 30,
+   "gemini_no": 10,
+   "mb_caido": 1,
+   "mb_no": 3,
+   "propuestos": 45,
+   "servidos_antes": 11,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "denpa": {
+   "aceptados": 7,
+   "gemini_no": 4,
+   "mb_caido": 6,
+   "mb_no": 26,
+   "propuestos": 45,
+   "servidos_antes": 11,
+   "yt_error": 0,
+   "yt_sin": 7
+  },
+  "digicore": {
+   "aceptados": 5,
+   "gemini_no": 8,
+   "mb_caido": 2,
+   "mb_no": 32,
+   "propuestos": 45,
+   "servidos_antes": 13,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "digital fusion": {
+   "aceptados": 25,
+   "gemini_no": 2,
+   "mb_caido": 2,
+   "mb_no": 16,
+   "propuestos": 45,
+   "servidos_antes": 6,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "diva house": {
+   "aceptados": 18,
+   "gemini_no": 24,
+   "mb_caido": 1,
+   "mb_no": 2,
+   "propuestos": 45,
+   "servidos_antes": 8,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "drift phonk": {
+   "aceptados": 11,
+   "gemini_no": 1,
+   "mb_caido": 8,
+   "mb_no": 30,
+   "propuestos": 45,
+   "servidos_antes": 11,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "drinking song": {
+   "aceptados": 21,
+   "gemini_no": 15,
+   "mb_caido": 3,
+   "mb_no": 7,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "drumless hip hop": {
+   "aceptados": 17,
+   "gemini_no": 1,
+   "mb_caido": 4,
+   "mb_no": 26,
+   "propuestos": 45,
+   "servidos_antes": 15,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "dunedin sound": {
+   "aceptados": 9,
+   "gemini_no": 2,
+   "mb_caido": 2,
+   "mb_no": 30,
+   "propuestos": 45,
+   "servidos_antes": 17,
+   "yt_error": 0,
+   "yt_sin": 4
+  },
+  "electro hop": {
+   "aceptados": 29,
+   "gemini_no": 16,
+   "mb_caido": 3,
+   "mb_no": 0,
+   "propuestos": 45,
+   "servidos_antes": 14,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "electro latino": {
+   "aceptados": 18,
+   "gemini_no": 20,
+   "mb_caido": 1,
+   "mb_no": 4,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "electro-disco": {
+   "aceptados": 28,
+   "gemini_no": 12,
+   "mb_caido": 4,
+   "mb_no": 2,
+   "propuestos": 45,
+   "servidos_antes": 11,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "electro-funk": {
+   "aceptados": 32,
+   "gemini_no": 4,
+   "mb_caido": 4,
+   "mb_no": 6,
+   "propuestos": 45,
+   "servidos_antes": 6,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "electroclash": {
+   "aceptados": 33,
+   "gemini_no": 1,
+   "mb_caido": 4,
+   "mb_no": 9,
+   "propuestos": 45,
+   "servidos_antes": 8,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "electropunk": {
+   "aceptados": 21,
+   "gemini_no": 16,
+   "mb_caido": 4,
+   "mb_no": 8,
+   "propuestos": 45,
+   "servidos_antes": 14,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "ethio-jazz": {
+   "aceptados": 4,
+   "gemini_no": 2,
+   "mb_caido": 1,
+   "mb_no": 38,
+   "propuestos": 45,
+   "servidos_antes": 6,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "festival progressive house": {
+   "aceptados": 20,
+   "gemini_no": 17,
+   "mb_caido": 2,
+   "mb_no": 6,
+   "propuestos": 45,
+   "servidos_antes": 12,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "fife and drum blues": {
+   "aceptados": 2,
+   "gemini_no": 27,
+   "mb_caido": 1,
+   "mb_no": 16,
+   "propuestos": 45,
+   "servidos_antes": 1,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "flamenco pop": {
+   "aceptados": 20,
+   "gemini_no": 14,
+   "mb_caido": 9,
+   "mb_no": 10,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "flashcore": {
+   "aceptados": 2,
+   "gemini_no": 0,
+   "mb_caido": 0,
+   "mb_no": 43,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "footwork": {
+   "aceptados": 8,
+   "gemini_no": 4,
+   "mb_caido": 3,
+   "mb_no": 31,
+   "propuestos": 45,
+   "servidos_antes": 8,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "footwork jungle": {
+   "aceptados": 9,
+   "gemini_no": 11,
+   "mb_caido": 9,
+   "mb_no": 24,
+   "propuestos": 45,
+   "servidos_antes": 2,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "freakbeat": {
+   "aceptados": 24,
+   "gemini_no": 12,
+   "mb_caido": 6,
+   "mb_no": 7,
+   "propuestos": 45,
+   "servidos_antes": 14,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "free tekno": {
+   "aceptados": 0,
+   "gemini_no": 3,
+   "mb_caido": 0,
+   "mb_no": 42,
+   "propuestos": 45,
+   "servidos_antes": 7,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "freestyle": {
+   "aceptados": 38,
+   "gemini_no": 0,
+   "mb_caido": 3,
+   "mb_no": 6,
+   "propuestos": 45,
+   "servidos_antes": 19,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "funkot": {
+   "aceptados": 0,
+   "gemini_no": 3,
+   "mb_caido": 11,
+   "mb_no": 34,
+   "propuestos": 45,
+   "servidos_antes": 2,
+   "yt_error": 0,
+   "yt_sin": 8
+  },
+  "funktronica": {
+   "aceptados": 19,
+   "gemini_no": 25,
+   "mb_caido": 3,
+   "mb_no": 1,
+   "propuestos": 45,
+   "servidos_antes": 5,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "funky house": {
+   "aceptados": 36,
+   "gemini_no": 7,
+   "mb_caido": 4,
+   "mb_no": 2,
+   "propuestos": 45,
+   "servidos_antes": 13,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "future bounce": {
+   "aceptados": 12,
+   "gemini_no": 27,
+   "mb_caido": 0,
+   "mb_no": 6,
+   "propuestos": 45,
+   "servidos_antes": 19,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "future rave": {
+   "aceptados": 0,
+   "gemini_no": 35,
+   "mb_caido": 2,
+   "mb_no": 9,
+   "propuestos": 45,
+   "servidos_antes": 7,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "g-house": {
+   "aceptados": 15,
+   "gemini_no": 5,
+   "mb_caido": 8,
+   "mb_no": 23,
+   "propuestos": 45,
+   "servidos_antes": 12,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "ghetto house": {
+   "aceptados": 13,
+   "gemini_no": 3,
+   "mb_caido": 5,
+   "mb_no": 26,
+   "propuestos": 45,
+   "servidos_antes": 10,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "ghettotech": {
+   "aceptados": 4,
+   "gemini_no": 16,
+   "mb_caido": 11,
+   "mb_no": 20,
+   "propuestos": 45,
+   "servidos_antes": 4,
+   "yt_error": 0,
+   "yt_sin": 5
+  },
+  "glitch hop edm": {
+   "aceptados": 18,
+   "gemini_no": 17,
+   "mb_caido": 2,
+   "mb_no": 10,
+   "propuestos": 45,
+   "servidos_antes": 7,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "go-go": {
+   "aceptados": 8,
+   "gemini_no": 0,
+   "mb_caido": 4,
+   "mb_no": 33,
+   "propuestos": 45,
+   "servidos_antes": 5,
+   "yt_error": 0,
+   "yt_sin": 4
+  },
+  "gospel reggae": {
+   "aceptados": 6,
+   "gemini_no": 6,
+   "mb_caido": 6,
+   "mb_no": 32,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "gqom": {
+   "aceptados": 6,
+   "gemini_no": 2,
+   "mb_caido": 0,
+   "mb_no": 34,
+   "propuestos": 45,
+   "servidos_antes": 1,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "gypsy jazz": {
+   "aceptados": 14,
+   "gemini_no": 1,
+   "mb_caido": 8,
+   "mb_no": 26,
+   "propuestos": 45,
+   "servidos_antes": 7,
+   "yt_error": 0,
+   "yt_sin": 4
+  },
+  "hamburger schule": {
+   "aceptados": 6,
+   "gemini_no": 0,
+   "mb_caido": 2,
+   "mb_no": 36,
+   "propuestos": 45,
+   "servidos_antes": 9,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "hard drum": {
+   "aceptados": 11,
+   "gemini_no": 4,
+   "mb_caido": 4,
+   "mb_no": 27,
+   "propuestos": 45,
+   "servidos_antes": 4,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "hard nrg": {
+   "aceptados": 7,
+   "gemini_no": 2,
+   "mb_caido": 7,
+   "mb_no": 34,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "hardgroove techno": {
+   "aceptados": 11,
+   "gemini_no": 5,
+   "mb_caido": 4,
+   "mb_no": 26,
+   "propuestos": 45,
+   "servidos_antes": 4,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "hardtekk": {
+   "aceptados": 0,
+   "gemini_no": 11,
+   "mb_caido": 6,
+   "mb_no": 31,
+   "propuestos": 45,
+   "servidos_antes": 4,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "hexd": {
+   "aceptados": 8,
+   "gemini_no": 3,
+   "mb_caido": 6,
+   "mb_no": 30,
+   "propuestos": 45,
+   "servidos_antes": 6,
+   "yt_error": 0,
+   "yt_sin": 4
+  },
+  "hill country blues": {
+   "aceptados": 9,
+   "gemini_no": 4,
+   "mb_caido": 11,
+   "mb_no": 28,
+   "propuestos": 45,
+   "servidos_antes": 12,
+   "yt_error": 0,
+   "yt_sin": 4
+  },
+  "hiplife": {
+   "aceptados": 12,
+   "gemini_no": 0,
+   "mb_caido": 5,
+   "mb_no": 33,
+   "propuestos": 45,
+   "servidos_antes": 5,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "horror synth": {
+   "aceptados": 14,
+   "gemini_no": 21,
+   "mb_caido": 4,
+   "mb_no": 8,
+   "propuestos": 45,
+   "servidos_antes": 11,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "houston sound": {
+   "aceptados": 16,
+   "gemini_no": 3,
+   "mb_caido": 8,
+   "mb_no": 21,
+   "propuestos": 45,
+   "servidos_antes": 4,
+   "yt_error": 0,
+   "yt_sin": 5
+  },
+  "hungarian folk": {
+   "aceptados": 11,
+   "gemini_no": 0,
+   "mb_caido": 8,
+   "mb_no": 32,
+   "propuestos": 45,
+   "servidos_antes": 1,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "hypertechno": {
+   "aceptados": 1,
+   "gemini_no": 30,
+   "mb_caido": 3,
+   "mb_no": 14,
+   "propuestos": 45,
+   "servidos_antes": 2,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "hyphy": {
+   "aceptados": 26,
+   "gemini_no": 3,
+   "mb_caido": 9,
+   "mb_no": 15,
+   "propuestos": 45,
+   "servidos_antes": 10,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "hypnagogic pop": {
+   "aceptados": 18,
+   "gemini_no": 9,
+   "mb_caido": 1,
+   "mb_no": 17,
+   "propuestos": 45,
+   "servidos_antes": 17,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "illbient": {
+   "aceptados": 6,
+   "gemini_no": 5,
+   "mb_caido": 11,
+   "mb_no": 30,
+   "propuestos": 45,
+   "servidos_antes": 14,
+   "yt_error": 0,
+   "yt_sin": 4
+  },
+  "indie surf": {
+   "aceptados": 22,
+   "gemini_no": 12,
+   "mb_caido": 6,
+   "mb_no": 10,
+   "propuestos": 45,
+   "servidos_antes": 6,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "instrumental jazz": {
+   "aceptados": 41,
+   "gemini_no": 3,
+   "mb_caido": 5,
+   "mb_no": 0,
+   "propuestos": 45,
+   "servidos_antes": 12,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "italo house": {
+   "aceptados": 26,
+   "gemini_no": 5,
+   "mb_caido": 8,
+   "mb_no": 10,
+   "propuestos": 45,
+   "servidos_antes": 16,
+   "yt_error": 0,
+   "yt_sin": 4
+  },
+  "jackin house": {
+   "aceptados": 18,
+   "gemini_no": 17,
+   "mb_caido": 0,
+   "mb_no": 10,
+   "propuestos": 45,
+   "servidos_antes": 9,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "jazz house": {
+   "aceptados": 18,
+   "gemini_no": 10,
+   "mb_caido": 2,
+   "mb_no": 16,
+   "propuestos": 45,
+   "servidos_antes": 7,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "jazz pop": {
+   "aceptados": 28,
+   "gemini_no": 12,
+   "mb_caido": 2,
+   "mb_no": 5,
+   "propuestos": 45,
+   "servidos_antes": 13,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "jerk": {
+   "aceptados": 23,
+   "gemini_no": 7,
+   "mb_caido": 3,
+   "mb_no": 14,
+   "propuestos": 45,
+   "servidos_antes": 16,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "jerk rap": {
+   "aceptados": 10,
+   "gemini_no": 18,
+   "mb_caido": 6,
+   "mb_no": 15,
+   "propuestos": 45,
+   "servidos_antes": 2,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "jersey club": {
+   "aceptados": 13,
+   "gemini_no": 6,
+   "mb_caido": 1,
+   "mb_no": 26,
+   "propuestos": 45,
+   "servidos_antes": 19,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "jersey club rap": {
+   "aceptados": 2,
+   "gemini_no": 32,
+   "mb_caido": 2,
+   "mb_no": 9,
+   "propuestos": 45,
+   "servidos_antes": 9,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "jesus music": {
+   "aceptados": 25,
+   "gemini_no": 3,
+   "mb_caido": 2,
+   "mb_no": 17,
+   "propuestos": 45,
+   "servidos_antes": 2,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "jumpstyle": {
+   "aceptados": 5,
+   "gemini_no": 19,
+   "mb_caido": 13,
+   "mb_no": 14,
+   "propuestos": 45,
+   "servidos_antes": 18,
+   "yt_error": 0,
+   "yt_sin": 6
+  },
+  "jungle terror": {
+   "aceptados": 19,
+   "gemini_no": 12,
+   "mb_caido": 1,
+   "mb_no": 13,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "kawaii metal": {
+   "aceptados": 7,
+   "gemini_no": 9,
+   "mb_caido": 8,
+   "mb_no": 24,
+   "propuestos": 45,
+   "servidos_antes": 1,
+   "yt_error": 0,
+   "yt_sin": 5
+  },
+  "krushclub": {
+   "aceptados": 5,
+   "gemini_no": 17,
+   "mb_caido": 3,
+   "mb_no": 19,
+   "propuestos": 45,
+   "servidos_antes": 2,
+   "yt_error": 0,
+   "yt_sin": 4
+  },
+  "kuduro": {
+   "aceptados": 5,
+   "gemini_no": 2,
+   "mb_caido": 6,
+   "mb_no": 33,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 5
+  },
+  "kwaito": {
+   "aceptados": 13,
+   "gemini_no": 4,
+   "mb_caido": 10,
+   "mb_no": 24,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 4
+  },
+  "latin disco": {
+   "aceptados": 9,
+   "gemini_no": 24,
+   "mb_caido": 2,
+   "mb_no": 12,
+   "propuestos": 45,
+   "servidos_antes": 5,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "latin funk": {
+   "aceptados": 11,
+   "gemini_no": 23,
+   "mb_caido": 8,
+   "mb_no": 6,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 5
+  },
+  "latin house": {
+   "aceptados": 11,
+   "gemini_no": 30,
+   "mb_caido": 1,
+   "mb_no": 4,
+   "propuestos": 45,
+   "servidos_antes": 5,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "latin pop": {
+   "aceptados": 38,
+   "gemini_no": 6,
+   "mb_caido": 8,
+   "mb_no": 1,
+   "propuestos": 45,
+   "servidos_antes": 16,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "latin soul": {
+   "aceptados": 21,
+   "gemini_no": 8,
+   "mb_caido": 6,
+   "mb_no": 14,
+   "propuestos": 45,
+   "servidos_antes": 4,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "lento violento": {
+   "aceptados": 30,
+   "gemini_no": 0,
+   "mb_caido": 7,
+   "mb_no": 11,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "louisiana blues": {
+   "aceptados": 15,
+   "gemini_no": 5,
+   "mb_caido": 2,
+   "mb_no": 24,
+   "propuestos": 45,
+   "servidos_antes": 12,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "lowend": {
+   "aceptados": 26,
+   "gemini_no": 1,
+   "mb_caido": 9,
+   "mb_no": 17,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "mangue beat": {
+   "aceptados": 5,
+   "gemini_no": 9,
+   "mb_caido": 0,
+   "mb_no": 29,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "manyao": {
+   "aceptados": 12,
+   "gemini_no": 2,
+   "mb_caido": 8,
+   "mb_no": 29,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "marabi": {
+   "aceptados": 6,
+   "gemini_no": 9,
+   "mb_caido": 6,
+   "mb_no": 23,
+   "propuestos": 45,
+   "servidos_antes": 1,
+   "yt_error": 0,
+   "yt_sin": 7
+  },
+  "melodic bass": {
+   "aceptados": 25,
+   "gemini_no": 7,
+   "mb_caido": 3,
+   "mb_no": 12,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "melodic techno": {
+   "aceptados": 34,
+   "gemini_no": 0,
+   "mb_caido": 3,
+   "mb_no": 11,
+   "propuestos": 45,
+   "servidos_antes": 13,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "miami bass": {
+   "aceptados": 14,
+   "gemini_no": 13,
+   "mb_caido": 7,
+   "mb_no": 14,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 4
+  },
+  "microhouse": {
+   "aceptados": 11,
+   "gemini_no": 0,
+   "mb_caido": 4,
+   "mb_no": 31,
+   "propuestos": 45,
+   "servidos_antes": 16,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "microsound": {
+   "aceptados": 9,
+   "gemini_no": 1,
+   "mb_caido": 5,
+   "mb_no": 28,
+   "propuestos": 45,
+   "servidos_antes": 1,
+   "yt_error": 0,
+   "yt_sin": 7
+  },
+  "minatory": {
+   "aceptados": 13,
+   "gemini_no": 9,
+   "mb_caido": 7,
+   "mb_no": 20,
+   "propuestos": 45,
+   "servidos_antes": 1,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "minimal wave": {
+   "aceptados": 18,
+   "gemini_no": 2,
+   "mb_caido": 5,
+   "mb_no": 24,
+   "propuestos": 45,
+   "servidos_antes": 17,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "mobb music": {
+   "aceptados": 22,
+   "gemini_no": 6,
+   "mb_caido": 6,
+   "mb_no": 14,
+   "propuestos": 45,
+   "servidos_antes": 0,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "modal jazz": {
+   "aceptados": 31,
+   "gemini_no": 9,
+   "mb_caido": 6,
+   "mb_no": 3,
+   "propuestos": 45,
+   "servidos_antes": 7,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "modern blues": {
+   "aceptados": 38,
+   "gemini_no": 2,
+   "mb_caido": 2,
+   "mb_no": 4,
+   "propuestos": 45,
+   "servidos_antes": 5,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "modern creative": {
+   "aceptados": 20,
+   "gemini_no": 2,
+   "mb_caido": 13,
+   "mb_no": 18,
+   "propuestos": 45,
+   "servidos_antes": 1,
+   "yt_error": 0,
+   "yt_sin": 5
+  },
+  "moogsploitation": {
+   "aceptados": 13,
+   "gemini_no": 9,
+   "mb_caido": 6,
+   "mb_no": 18,
+   "propuestos": 45,
+   "servidos_antes": 3,
+   "yt_error": 0,
+   "yt_sin": 5
+  },
+  "moombahcore": {
+   "aceptados": 13,
+   "gemini_no": 9,
+   "mb_caido": 1,
+   "mb_no": 21,
+   "propuestos": 45,
+   "servidos_antes": 5,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "moombahton": {
+   "aceptados": 16,
+   "gemini_no": 9,
+   "mb_caido": 6,
+   "mb_no": 17,
+   "propuestos": 45,
+   "servidos_antes": 11,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "música criolla": {
+   "aceptados": 8,
+   "gemini_no": 0,
+   "mb_caido": 0,
+   "mb_no": 36,
+   "propuestos": 45,
+   "servidos_antes": 6,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "nashville sound": {
+   "aceptados": 36,
+   "gemini_no": 8,
+   "mb_caido": 10,
+   "mb_no": 0,
+   "propuestos": 45,
+   "servidos_antes": 13,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "nederpop": {
+   "aceptados": 26,
+   "gemini_no": 3,
+   "mb_caido": 3,
+   "mb_no": 15,
+   "propuestos": 45,
+   "servidos_antes": 7,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "neo rave": {
+   "aceptados": 18,
+   "gemini_no": 2,
+   "mb_caido": 5,
+   "mb_no": 23,
+   "propuestos": 45,
+   "servidos_antes": 1,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "neo-acoustic": {
+   "aceptados": 28,
+   "gemini_no": 9,
+   "mb_caido": 7,
+   "mb_no": 7,
+   "propuestos": 45,
+   "servidos_antes": 2,
+   "yt_error": 0,
+   "yt_sin": 1
+  },
+  "neo-medieval folk": {
+   "aceptados": 20,
+   "gemini_no": 6,
+   "mb_caido": 1,
+   "mb_no": 19,
+   "propuestos": 45,
+   "servidos_antes": 1,
+   "yt_error": 0,
+   "yt_sin": 0
+  },
+  "neo-rockabilly": {
+   "aceptados": 16,
+   "gemini_no": 3,
+   "mb_caido": 12,
+   "mb_no": 22,
+   "propuestos": 45,
+   "servidos_antes": 14,
+   "yt_error": 0,
+   "yt_sin": 4
+  },
+  "neoclassical metal": {
+   "aceptados": 20,
+   "gemini_no": 12,
+   "mb_caido": 1,
+   "mb_no": 10,
+   "propuestos": 45,
+   "servidos_antes": 6,
+   "yt_error": 0,
+   "yt_sin": 3
+  },
+  "neoperreo": {
+   "aceptados": 6,
+   "gemini_no": 22,
+   "mb_caido": 11,
+   "mb_no": 12,
+   "propuestos": 45,
+   "servidos_antes": 8,
+   "yt_error": 0,
+   "yt_sin": 5
   }
  }
 }
