@@ -66,6 +66,9 @@ TARGET_SERVED = 20
 PROPOSALS_PER_GENRE = 45
 SEARCH_LIMIT = 6
 MB_URL = "https://musicbrainz.org/ws/2/recording/"
+MB_ARTIST_URL = "https://musicbrainz.org/ws/2/artist/"
+MAX_PER_ARTIST = 2
+MAX_ROUNDS = 3
 MB_UA = "MiMoo/1.0 (https://github.com/MiguelaeTxio/MiMoo)"
 MB_SPACING = 1.1
 
@@ -223,6 +226,58 @@ def mb_confirms(artist, title):
     return False
 
 
+def mb_artist_exists(artist):
+    """True if MusicBrainz knows an artist with that name.
+
+    S039 -- MusicBrainz covers niche genres poorly (Changa Tuki: 45 of
+    45 recordings not found). If the exact recording is missing, a real
+    artist is enough: YouTube's artist match and Gemini's review guard
+    the rest. Returns None when MusicBrainz does not answer.
+    ---
+    True si MusicBrainz conoce un artista con ese nombre. None si no
+    responde.
+    """
+    data = _mb_artist_get(artist)
+    if data is None:
+        return None
+    wanted = sim.tight(sim.normalize_artist_name(artist))
+    for art in data.get("artists", []):
+        if int(art.get("score", 0)) < 90:
+            continue
+        names = [art.get("name", "")] + [
+            a.get("name", "") for a in art.get("aliases", []) or []]
+        for name in names:
+            if sim.tight(sim.normalize_artist_name(name)) == wanted:
+                return True
+    return False
+
+
+def _mb_artist_get(artist):
+    url = MB_ARTIST_URL + "?" + urllib.parse.urlencode({
+        "query": 'artist:"%s"' % artist.replace('"', ""),
+        "fmt": "json", "limit": 5})
+    for attempt in (1, 2):
+        pause = MB_SPACING - (time.time() - _last_mb[0])
+        if pause > 0:
+            time.sleep(pause)
+        _last_mb[0] = time.time()
+        req = urllib.request.Request(url, headers={"User-Agent": MB_UA})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code == 503 and attempt == 1:
+                time.sleep(2)
+                continue
+            return None
+        except (urllib.error.URLError, TimeoutError, ValueError):
+            if attempt == 1:
+                time.sleep(2)
+                continue
+            return None
+    return None
+
+
 def youtube_find(ydl, artist, title):
     """Flat YouTube search with the phone's filters.
 
@@ -307,8 +362,13 @@ def main():
     except FileNotFoundError:
         state = {"done": {}}
     only = {g.strip().lower() for g in args.genres.split(",") if g.strip()}
+    # S039 -- un género ya ampliado que sigue sin llegar al objetivo
+    # vuelve a entrar, hasta MAX_ROUNDS rondas.
+    rounds = state.setdefault("rounds", {})
+    for genre in state["done"]:
+        rounds.setdefault(genre, 1)
     pending = [(g, s) for g, s in target_genres(seed["tracks"], only)
-               if g not in state["done"]]
+               if rounds.get(g, 0) < MAX_ROUNDS]
     if args.limit:
         pending = pending[:args.limit]
     total = len(pending)
@@ -328,6 +388,10 @@ def main():
                     if t["genre"].lower().strip() == genre]
         existing_ids = {t["youtube_id"] for t in existing}
         existing_artists = {t["artist"] for t in existing}
+        per_artist = {}
+        for t in existing:
+            k = sim.tight(sim.normalize_artist_name(t["artist"]))
+            per_artist[k] = per_artist.get(k, 0) + 1
         proposals = propose(api_key, args.model, genre, existing_artists)
         stats = {"propuestos": len(proposals), "mb_no": 0, "mb_caido": 0,
                  "yt_sin": 0, "yt_error": 0, "gemini_no": 0,
@@ -343,7 +407,20 @@ def main():
             if key in seen_keys:
                 continue
             seen_keys.add(key)
+            # S039 -- como mucho MAX_PER_ARTIST temas por artista y
+            # género, contando lo que ya había: la ventana de 10
+            # artistas tira el resto (Lento Violento: 30 de Gigi
+            # D'Agostino servían 1).
+            artist_key = sim.tight(sim.normalize_artist_name(artist))
+            if per_artist.get(artist_key, 0) >= MAX_PER_ARTIST:
+                stats["tope_artista"] = stats.get("tope_artista", 0) + 1
+                continue
             confirmed = mb_confirms(artist, title)
+            if confirmed is False:
+                confirmed = mb_artist_exists(artist)
+                if confirmed is True:
+                    stats["mb_solo_artista"] = stats.get(
+                        "mb_solo_artista", 0) + 1
             if confirmed is False:
                 stats["mb_no"] += 1
                 continue
@@ -359,6 +436,7 @@ def main():
                 stats["yt_sin"] += 1
                 continue
             existing_ids.add(vid)
+            per_artist[artist_key] = per_artist.get(artist_key, 0) + 1
             found.append({"genre": genre, "artist": artist,
                           "title": vtitle, "youtube_id": vid})
         verdicts = review.call_gemini(api_key, args.model, genre,
@@ -370,6 +448,8 @@ def main():
                 stats["aceptados"] += 1
             else:
                 stats["gemini_no"] += 1
+        stats["ronda"] = rounds.get(genre, 0) + 1
+        rounds[genre] = stats["ronda"]
         state["done"][genre] = stats
         with open(SEED_PATH, "w", encoding="utf-8") as fh:
             # Mismo formato compacto que ai_review_genre_seed.py.
