@@ -1,0 +1,87 @@
+name: Ampliar semilla de generos (Gemini + MusicBrainz + YouTube)
+
+# H15, S039, punto 3 de la hoja de ruta. Disparo MANUAL. Amplia
+# mimooutcast_seed.json para los generos que no llegan a 20 temas
+# servidos desde semilla (tools/grow_genre_seed.py). Se puede relanzar:
+# continua donde lo dejo (tools/grow_genre_seed_state.json). Necesita
+# el secreto GEMINI_API_KEY.
+on:
+  workflow_dispatch:
+    inputs:
+      genres:
+        description: 'Prueba: generos separados por comas (vacio = todos los que faltan)'
+        required: false
+        default: ''
+      limit:
+        description: 'Maximo de generos en esta ejecucion (0 = sin limite)'
+        required: false
+        default: '0'
+      model:
+        description: 'Modelo de Gemini'
+        required: false
+        default: 'gemini-3.5-flash-lite'
+
+concurrency:
+  group: grow-genre-seed
+  cancel-in-progress: false
+
+jobs:
+  grow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout codigo
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar yt-dlp
+        run: pip install -U yt-dlp
+
+      - name: Ampliar semilla
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 tools/grow_genre_seed.py \
+            --model "${{ github.event.inputs.model }}" \
+            --limit "${{ github.event.inputs.limit }}" \
+            --genres "${{ github.event.inputs.genres }}" \
+            --max-minutes 320
+
+      - name: Simular la cascada con la semilla nueva
+        if: always()
+        run: python3 tools/simulate_mimooutcast.py --trials 5
+
+      - name: Salvar los resultados como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grow-genre-seed
+          path: |
+            tools/grow_genre_seed_state.json
+            tools/grow_genre_seed.log
+            tools/mimooutcast_sim_report.md
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commitear si ha cambiado
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tools/grow_genre_seed_state.json tools/grow_genre_seed.log \
+                  tools/mimooutcast_sim_report.md tools/mimooutcast_sim_report.json \
+                  app/src/main/assets/mimooutcast_seed.json || true
+          if git diff --cached --quiet; then
+            echo "Nada que commitear."
+            exit 0
+          fi
+          git commit -m "data: amplia la semilla de generos de miMooutCast (Gemini + MusicBrainz + YouTube)"
+          git pull --rebase origin main
+          git push
