@@ -1,0 +1,7 @@
+[09:35:56] Inicio: 2 géneros por ampliar (objetivo 20 temas servidos), modelo gemini-3.5-flash-lite
+[09:37:55] Progreso: 1/2 (50%) -- ETA 1m58s (fin aprox. 09:39:54) -- 'acoustic blues': propuestos=45 mb_no=4 yt_sin=2 gemini_no=0 aceptados=39
+[09:39:22] Progreso: 2/2 (100%) -- ETA 0m00s (fin aprox. 09:39:22) -- 'afro trap': propuestos=45 mb_no=17 yt_sin=0 gemini_no=21 aceptados=7
+RESUMEN
+  géneros ampliados en total: 2
+  temas aceptados en total: 46
+  errores de YouTube en esta ejecución: 0

@@ -1,0 +1,24 @@
+{
+ "done": {
+  "acoustic blues": {
+   "aceptados": 39,
+   "gemini_no": 0,
+   "mb_caido": 1,
+   "mb_no": 4,
+   "propuestos": 45,
+   "servidos_antes": 5,
+   "yt_error": 0,
+   "yt_sin": 2
+  },
+  "afro trap": {
+   "aceptados": 7,
+   "gemini_no": 21,
+   "mb_caido": 0,
+   "mb_no": 17,
+   "propuestos": 45,
+   "servidos_antes": 4,
+   "yt_error": 0,
+   "yt_sin": 0
+  }
+ }
+}

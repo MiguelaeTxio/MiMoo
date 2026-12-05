@@ -1,15 +1,15 @@
 # Simulación de la cascada de miMooutCast (S039)
 
-Generado: 2026-12-05 10:33. Combinaciones: 1096.
+Generado: 2026-12-05 09:39. Combinaciones: 1096.
 
 Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo el tope de 10 s) antes de caer en búsqueda en vivo; peor de varios barajados. 1 h = 15 temas.
 
 | Estado | Combinaciones |
 |---|---|
-| ARRANCA, menos de 1 h desde semilla | 419 |
+| ARRANCA, menos de 1 h desde semilla | 418 |
 | DÉBIL (menos de 20 temas) | 42 |
 | NO ARRANCA DESDE SEMILLA | 299 |
-| OK | 336 |
+| OK | 337 |
 
 ## Décadas
 
@@ -107,7 +107,6 @@ Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo 
 | Abstract Hip Hop | sí | 0 | 0 | 0.0 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | NO ARRANCA DESDE SEMILLA |
 | Acid House | sí | 0 | 0 | 0.0 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | NO ARRANCA DESDE SEMILLA |
 | Acid Techno | sí | 0 | 0 | 0.0 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | NO ARRANCA DESDE SEMILLA |
-| Acoustic Blues | no | 5 | 5 | 0.3 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Acoustic Blues | sí | 1 | 1 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Acoustic Rock | sí | 15 | 14 | 0.9 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | African Blues | no | 5 | 5 | 0.3 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
@@ -115,7 +114,7 @@ Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo 
 | Afro House | no | 11 | 11 | 0.7 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Afro House | sí | 9 | 3 | 0.2 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Afro Rock | sí | 0 | 0 | 0.0 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | NO ARRANCA DESDE SEMILLA |
-| Afro Trap | no | 4 | 4 | 0.3 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
+| Afro Trap | no | 11 | 9 | 0.6 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Afro Trap | sí | 1 | 1 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Afro-funk | no | 6 | 6 | 0.4 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Afro-funk | sí | 0 | 0 | 0.0 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | NO ARRANCA DESDE SEMILLA |

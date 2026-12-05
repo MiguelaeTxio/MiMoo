@@ -333,12 +333,12 @@
   "kind": "genre",
   "value": "acoustic blues",
   "known": false,
-  "linked_available": 5,
-  "served_min": 5,
-  "served_median": 5,
-  "hours_min": 0.3,
+  "linked_available": 44,
+  "served_min": 36,
+  "served_median": 37,
+  "hours_min": 2.4,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -443,10 +443,10 @@
   "kind": "genre",
   "value": "afro trap",
   "known": false,
-  "linked_available": 4,
-  "served_min": 4,
-  "served_median": 4,
-  "hours_min": 0.3,
+  "linked_available": 11,
+  "served_min": 9,
+  "served_median": 9,
+  "hours_min": 0.6,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
