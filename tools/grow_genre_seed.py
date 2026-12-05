@@ -372,8 +372,8 @@ def main():
                 stats["gemini_no"] += 1
         state["done"][genre] = stats
         with open(SEED_PATH, "w", encoding="utf-8") as fh:
-            json.dump(seed, fh, ensure_ascii=False, indent=1)
-            fh.write("\n")
+            # Mismo formato compacto que ai_review_genre_seed.py.
+            json.dump(seed, fh, ensure_ascii=False)
         with open(STATE_PATH, "w", encoding="utf-8") as fh:
             json.dump(state, fh, ensure_ascii=False, indent=1,
                       sort_keys=True)
