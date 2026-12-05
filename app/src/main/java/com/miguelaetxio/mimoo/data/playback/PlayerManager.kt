@@ -296,6 +296,13 @@ data class PlaybackState(
      */
     val miMooutCastAnchorExhausted: String? = null,
     /**
+     * S039 -- YouTube limitó la sesión de yt-dlp del móvil
+     * («rate-limited»). Se deja de resolver y se avisa en pantalla en
+     * vez de consumir intentos. Ver
+     * `PlayerManager.dismissYoutubeRateLimited()`.
+     */
+    val youtubeRateLimited: Boolean = false,
+    /**
      * S027 -- no nulo cuando la última pista propia del usuario (la
      * que arrancaría la Radio) no tiene artista identificable, ni por
      * el artista estructurado de H05 ni por el propio título
@@ -513,6 +520,9 @@ class PlayerManager @Inject constructor(
             androidx.media3.common.AudioAttributes.DEFAULT,
             /* handleAudioFocus = */ false,
         )
+        // S039 -- resolución perezosa del audio (H15): las pistas
+        // `mimoo-yt://{id}` se resuelven al abrirlas, no al encolarlas.
+        .setMediaSourceFactory(LazyYoutubeDataSource.mediaSourceFactory(appContext, streamResolver))
         .build()
 
     /**
@@ -1320,6 +1330,39 @@ class PlayerManager @Inject constructor(
                             "refreshAttempted=${failedItem?.refreshAttempted} -- ${error.errorCodeName}$chain",
                     )
                 }
+                // S039 -- YouTube limitó la sesión de yt-dlp: no se salta
+                // la pista (cada siguiente fallaría igual y se vaciaría la
+                // cola en segundos); se queda parada y se avisa.
+                // ---
+                // S039 -- rate-limited: stay on this track and warn.
+                if (generateSequence(error as Throwable) { it.cause }
+                        .any { it is YoutubeRateLimitedException }
+                ) {
+                    reportYoutubeRateLimited("reproducción de '${failedItem?.title}'")
+                    return
+                }
+                // S039 -- pista perezosa con URL caducada (403): se olvida
+                // la URL guardada y se vuelve a abrir una vez; el propio
+                // reproductor la resuelve de nuevo.
+                // ---
+                // S039 -- lazy item with an expired URL: drop the cached
+                // URL and reopen once.
+                if (error.errorCode == PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS &&
+                    failedItem != null && failedItem.youtubeId != null &&
+                    !failedItem.refreshAttempted && failedIndex >= 0 &&
+                    StreamResolver.youtubeIdOfLazyUri(failedItem.uri) != null
+                ) {
+                    streamResolver.invalidate(failedItem.youtubeId)
+                    val refreshed = failedItem.copy(refreshAttempted = true)
+                    queueItems[failedIndex] = refreshed
+                    player.replaceMediaItem(failedIndex, toMediaItem(refreshed))
+                    sharedResolveLog(
+                        "onPlayerError() -- URL perezosa caducada, se vuelve a resolver: '${failedItem.title}'",
+                    )
+                    player.prepare()
+                    player.play()
+                    return
+                }
                 // S038 -- ver el kdoc real de `QueueItem.refreshAttempted`.
                 // ERROR_CODE_IO_BAD_HTTP_STATUS con un youtubeId conocido
                 // es la señal de una URL de streaming caducada (cola
@@ -1389,9 +1432,15 @@ class PlayerManager @Inject constructor(
             )
         }
         if (player.hasNextMediaItem()) {
+            // S039 -- con la resolución perezosa, una cola restaurada en
+            // pausa (app recién abierta) puede fallar al prepararse; saltar
+            // no debe ponerla a sonar sola. Si ya sonaba, sigue sonando.
+            // ---
+            // S039 -- skipping keeps the previous play/pause intent.
+            val wasPlaying = player.playWhenReady
             player.seekToNextMediaItem()
             player.prepare()
-            player.play()
+            if (wasPlaying) player.play()
         }
     }
 
@@ -2161,6 +2210,12 @@ class PlayerManager @Inject constructor(
         topUpJob = managerScope.launch {
             try {
                 while (true) {
+                    // S039 -- YouTube limitó la sesión: se deja de
+                    // rellenar (búsquedas y resoluciones) y se avisa.
+                    if (streamResolver.isRateLimited()) {
+                        reportYoutubeRateLimited("relleno de la cola")
+                        break
+                    }
                     val (shouldContinue, backlogNow) = withContext(Dispatchers.Main) {
                         val backlog = currentRadioBacklog()
                         // H15 (miMooutCast), S032 -- mismo motivo que
@@ -4057,8 +4112,20 @@ class PlayerManager @Inject constructor(
          */
         knownYoutubeId: String? = null,
     ): QueueItem? = try {
+        // S039 -- resolución perezosa (hoja de ruta de H15, punto 1):
+        // log del 05/12, 458 resoluciones en 27 min (el relleno resolvía
+        // el audio de cada tema al encolarlo) y YouTube limitó la sesión.
+        // Solo se resuelve aquí si la corrutina lo pide
+        // (`EagerStreamResolution`: primer tema bajo el tope de 10 s,
+        // generadores de semilla); si no, se encola `mimoo-yt://{id}`
+        // y el reproductor lo resuelve al ir a sonar.
+        // ---
+        // S039 -- lazy resolution unless the coroutine asks for eager.
+        val eager = kotlin.coroutines.coroutineContext[EagerStreamResolution] != null
         if (knownYoutubeId != null) {
-            val streamUrl = try {
+            val streamUrl = if (!eager) {
+                StreamResolver.lazyUri(knownYoutubeId)
+            } else try {
                 streamResolver.resolveAudioStreamUrl("https://youtu.be/$knownYoutubeId")
             } catch (e: CancellationException) {
                 throw e
@@ -4071,7 +4138,7 @@ class PlayerManager @Inject constructor(
             }
             sharedResolveLog(
                 "resolveYoutubeCandidate(ancla='$anchorArtistName', enlace validado='$knownYoutubeId') -> " +
-                    "añadido: '$songTitle'",
+                    "añadido: '$songTitle'" + if (eager) "" else " (audio sin resolver, perezoso)",
             )
             return QueueItem(
                 uri = streamUrl,
@@ -4292,7 +4359,9 @@ class PlayerManager @Inject constructor(
             )
             null
         } else {
-            val streamUrl = try {
+            val streamUrl = if (!eager) {
+                StreamResolver.lazyUri(track.youtubeId)
+            } else try {
                 streamResolver.resolveAudioStreamUrl("https://youtu.be/${track.youtubeId}")
             } catch (e: CancellationException) {
                 throw e
@@ -4304,7 +4373,8 @@ class PlayerManager @Inject constructor(
                 return null
             }
             sharedResolveLog(
-                "resolveYoutubeCandidate(ancla='$anchorArtistName', query='$query') -> añadido: '${track.title}'",
+                "resolveYoutubeCandidate(ancla='$anchorArtistName', query='$query') -> añadido: '${track.title}'" +
+                    if (eager) "" else " (audio sin resolver, perezoso)",
             )
             // Datos del log de Miguel Ángel (2026-10-15): "Wilfred y la Ganga -
             // La abuela" sonó 8 veces en una sesión. El tema se registraba
@@ -4510,6 +4580,12 @@ class PlayerManager @Inject constructor(
          */
         requireKnownInSpain: Boolean = false,
     ): Boolean {
+        // S039 -- con YouTube limitando la sesión no se intenta nada:
+        // cada intento fallaría y solo alargaría el bloqueo.
+        if (streamResolver.isRateLimited()) {
+            reportYoutubeRateLimited("inicio de miMooutCast '$displayLabel'")
+            return false
+        }
         miMooutCastRequireKnownInSpain = requireKnownInSpain
         // H15 (miMooutCast), S032 -- `stayStopped = false` explícito:
         // esta llamada a `clearQueue()` es la preparación de una
@@ -4707,7 +4783,10 @@ class PlayerManager @Inject constructor(
                 "semillaDécadas/origen=${decadeSeedOrder.size}",
         )
         val searchStartMs = android.os.SystemClock.elapsedRealtime()
-        val job = managerScope.async { fetchOneRadioTrack(displayLabel) }
+        // S039 -- el primer tema sí se resuelve en el acto: es el que va
+        // a sonar y el tope de 10 s lo mide entero (ver
+        // `EagerStreamResolution`).
+        val job = managerScope.async(EagerStreamResolution()) { fetchOneRadioTrack(displayLabel) }
         initialSearchJob = job
         var timedOut = false
         val first = try {
@@ -4726,6 +4805,9 @@ class PlayerManager @Inject constructor(
                     "${MIMOOUTCAST_INITIAL_SEARCH_TIMEOUT_MS / 1000} s" else "ninguno") +
                 " en ${android.os.SystemClock.elapsedRealtime() - searchStartMs} ms",
         )
+        if (first == null && streamResolver.isRateLimited()) {
+            reportYoutubeRateLimited("primer tema de miMooutCast '$displayLabel'")
+        }
         if (first == null) {
             // Sin esto, el loop de batería (REPEAT_MODE_ONE) se
             // quedaría sonando en bucle para siempre -- nunca llega a
@@ -4899,12 +4981,15 @@ class PlayerManager @Inject constructor(
             fallbackArtist to null
         }
         if (artistName.lowercase() in excludeArtists) return null
-        val item = resolveYoutubeCandidate(
-            anchorArtistName = "generador-bd: $genre",
-            artist = artistName,
-            songTitle = knownTitle,
-            genreHint = genre,
-        ) ?: return null
+        // S039 -- el generador valida enlaces: necesita resolver de verdad.
+        val item = withContext(EagerStreamResolution()) {
+            resolveYoutubeCandidate(
+                anchorArtistName = "generador-bd: $genre",
+                artist = artistName,
+                songTitle = knownTitle,
+                genreHint = genre,
+            )
+        } ?: return null
         return ValidatedGenreTrack(item.artist ?: artistName, item.title, item.youtubeId ?: return null)
     }
 
@@ -4920,11 +5005,14 @@ class PlayerManager @Inject constructor(
      * ahí mismo).
      */
     suspend fun findValidatedTrackForDecadeHit(artist: String, song: String): ValidatedGenreTrack? {
-        val item = resolveYoutubeCandidate(
-            anchorArtistName = "generador-bd-decada",
-            artist = artist,
-            songTitle = song,
-        ) ?: return null
+        // S039 -- el generador valida enlaces: necesita resolver de verdad.
+        val item = withContext(EagerStreamResolution()) {
+            resolveYoutubeCandidate(
+                anchorArtistName = "generador-bd-decada",
+                artist = artist,
+                songTitle = song,
+            )
+        } ?: return null
         return ValidatedGenreTrack(item.artist ?: artist, item.title, item.youtubeId ?: return null)
     }
 
@@ -6314,6 +6402,38 @@ class PlayerManager @Inject constructor(
     }
 
     /**
+     * S039 -- logs YouTube's limit once in the miMooutCast log and
+     * shows the on-screen notice. Safe from any thread.
+     * ---
+     * S039 -- registra el límite de YouTube en el log de miMooutCast y
+     * muestra el aviso en pantalla. Se puede llamar desde cualquier
+     * hilo.
+     */
+    private fun reportYoutubeRateLimited(where: String) {
+        managerScope.launch {
+            MimooutcastDebugLogger.log(
+                appContext, storageManager,
+                "YOUTUBE HA LIMITADO LAS PETICIONES (rate-limited) -- detectado en " +
+                    "$where: se deja de resolver y se avisa en pantalla",
+            )
+            withContext(Dispatchers.Main) {
+                _state.value = _state.value.copy(youtubeRateLimited = true)
+            }
+        }
+    }
+
+    /**
+     * S039 -- closes the YouTube-limit notice. It does not retry: the
+     * block lasts until YouTube lifts it (see `StreamResolver`).
+     * ---
+     * S039 -- cierra el aviso del límite de YouTube. No reintenta: el
+     * bloqueo dura hasta que YouTube lo levante (ver `StreamResolver`).
+     */
+    fun dismissYoutubeRateLimited() {
+        _state.value = _state.value.copy(youtubeRateLimited = false)
+    }
+
+    /**
      * S027 -- respuesta del modal "¿Quién es el artista?" (ver
      * `PlaybackState.radioArtistPromptTrackTitle`). Solo dos datos
      * entran en juego: artista y título de la canción. El nombre del
@@ -6994,4 +7114,21 @@ class PlayerManager @Inject constructor(
          */
         const val YOUTUBE_VERIFY_BATCH_SIZE = 5
     }
+}
+
+/**
+ * S039 -- marks a coroutine whose YouTube candidates must be resolved
+ * right away (first miMooutCast track under the 10 s cap, on-device
+ * seed builders that validate links). Without it, candidates are
+ * queued lazily (`mimoo-yt://{id}`) and resolved when played.
+ * ---
+ * S039 -- marca una corrutina cuyos candidatos de YouTube se resuelven
+ * en el acto (primer tema de miMooutCast bajo el tope de 10 s,
+ * generadores de semilla en el móvil que validan enlaces). Sin ella,
+ * los candidatos se encolan perezosos (`mimoo-yt://{id}`) y se
+ * resuelven al sonar.
+ */
+internal class EagerStreamResolution :
+    kotlin.coroutines.AbstractCoroutineContextElement(EagerStreamResolution) {
+    companion object Key : kotlin.coroutines.CoroutineContext.Key<EagerStreamResolution>
 }

@@ -476,6 +476,9 @@ class PlayerBarViewModel @Inject constructor(
     /** H15 (miMooutCast), S032 -- ver PlayerManager.dismissMiMooutCastAnchorExhausted(). */
     fun dismissMiMooutCastAnchorExhausted() = playerManager.dismissMiMooutCastAnchorExhausted()
 
+    /** S039 -- ver PlayerManager.dismissYoutubeRateLimited(). */
+    fun dismissYoutubeRateLimited() = playerManager.dismissYoutubeRateLimited()
+
     /** S027 -- respuesta del modal "¿Quién es el artista?" de Radio. */
     fun submitRadioArtist(artist: String, songTitle: String) =
         playerManager.submitRadioArtist(artist, songTitle)

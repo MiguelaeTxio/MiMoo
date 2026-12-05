@@ -224,7 +224,11 @@ class MimooutcastViewModel @Inject constructor(
             )
             _uiState.value = _uiState.value.copy(
                 loadingLabel = null,
-                noResultsFor = if (started || searchCancelledByUser) null else label,
+                // S039 -- con YouTube limitando, el aviso propio ya lo
+                // explica; «no se ha encontrado nada» sería falso.
+                noResultsFor = if (started || searchCancelledByUser ||
+                    playerManager.state.value.youtubeRateLimited
+                ) null else label,
             )
         }
     }

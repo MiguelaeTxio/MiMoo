@@ -3,26 +3,99 @@ package com.miguelaetxio.mimoo.data.playback
 import com.chaquo.python.Python
 import com.miguelaetxio.mimoo.data.download.CookiesManager
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
+import java.io.IOException
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 import javax.inject.Singleton
+
+/**
+ * Raised when a lazy queue item could not get its audio stream URL.
+ * Non-retryable: the player skips the track instead of retrying.
+ * ---
+ * Se lanza cuando una pista perezosa de la cola no consigue su URL de
+ * audio. No se reintenta: el reproductor salta el tema.
+ */
+open class LazyStreamResolutionException(message: String, cause: Throwable? = null) :
+    IOException(message, cause)
+
+/**
+ * YouTube rate-limited the yt-dlp session of this device. Nothing is
+ * resolved until the block expires.
+ * ---
+ * YouTube ha limitado la sesión de yt-dlp del móvil. No se resuelve
+ * nada hasta que caduque el bloqueo.
+ */
+class YoutubeRateLimitedException(message: String) : LazyStreamResolutionException(message)
 
 /**
  * Resolves the direct audio stream URL of a YouTube video using the
  * embedded yt-dlp Python module (via Chaquopy), without downloading
  * the file. Runs on Dispatchers.IO since yt-dlp's extraction call is
  * blocking and network-bound.
+ *
+ * S039 -- lazy resolution: queue items may carry `mimoo-yt://{id}`
+ * instead of a real stream URL; the player resolves them only when it
+ * is about to load them (see `LazyYoutubeDataSource`). Successful
+ * URLs are cached per video. A "rate-limited" answer from YouTube
+ * blocks every resolution for `RATE_LIMIT_BLOCK_MS`.
  * ---
  * Resuelve la URL directa de stream de audio de un video de YouTube
  * usando el módulo Python embebido yt-dlp (vía Chaquopy), sin
  * descargar el archivo. Se ejecuta en Dispatchers.IO porque la
  * llamada de extracción de yt-dlp es bloqueante y depende de red.
+ *
+ * S039 -- resolución perezosa: las pistas de la cola pueden llevar
+ * `mimoo-yt://{id}` en vez de la URL real; el reproductor las resuelve
+ * solo cuando va a cargarlas (ver `LazyYoutubeDataSource`). Las URLs
+ * buenas se guardan por vídeo. Un «rate-limited» de YouTube bloquea
+ * toda resolución durante `RATE_LIMIT_BLOCK_MS`.
  */
 @Singleton
 class StreamResolver @Inject constructor(
     private val cookiesManager: CookiesManager,
     @dagger.hilt.android.qualifiers.ApplicationContext private val context: android.content.Context,
 ) {
+
+    private data class CachedUrl(val url: String, val atMs: Long)
+
+    private val urlCache = ConcurrentHashMap<String, CachedUrl>()
+    private val resolutionCount = AtomicInteger(0)
+
+    @Volatile
+    private var rateLimitedUntilMs = 0L
+
+    private val _rateLimited = MutableStateFlow(false)
+
+    /**
+     * True while YouTube's rate limit is in force.
+     * ---
+     * True mientras dura el límite de YouTube.
+     */
+    val rateLimited: StateFlow<Boolean> = _rateLimited
+
+    /**
+     * Whether resolutions are currently blocked by YouTube's limit.
+     * ---
+     * Si las resoluciones están bloqueadas por el límite de YouTube.
+     */
+    fun isRateLimited(): Boolean {
+        val limited = System.currentTimeMillis() < rateLimitedUntilMs
+        if (!limited && _rateLimited.value) _rateLimited.value = false
+        return limited
+    }
+
+    /**
+     * Forgets the cached URL of a video (expired URL, HTTP 403).
+     * ---
+     * Olvida la URL guardada de un vídeo (URL caducada, HTTP 403).
+     */
+    fun invalidate(youtubeId: String) {
+        urlCache.remove(youtubeId)
+    }
 
     /**
      * S027 -- bug real reportado por Miguel Ángel con captura: "Sign
@@ -33,28 +106,126 @@ class StreamResolver @Inject constructor(
      * YouTube, sin el mismo arreglo aplicado en streaming.
      */
     suspend fun resolveAudioStreamUrl(youtubeUrl: String): String =
-        withContext(Dispatchers.IO) {
-            val started = System.currentTimeMillis()
-            try {
-                val py = Python.getInstance()
-                val resolverModule = py.getModule("resolver")
-                val url = resolverModule
-                    .callAttr("resolve_audio_stream_url", youtubeUrl, cookiesManager.cookiesFilePathOrNull())
-                    .toString()
-                StreamingDebugLogger.log(
-                    context,
-                    "resolveAudioStreamUrl($youtubeUrl) OK en ${System.currentTimeMillis() - started} ms " +
-                        "host=${runCatching { java.net.URI(url).host }.getOrNull()}",
-                )
-                url
-            } catch (e: Exception) {
-                StreamingDebugLogger.log(
-                    context,
-                    "resolveAudioStreamUrl($youtubeUrl) FALLÓ en ${System.currentTimeMillis() - started} ms " +
-                        "cookies=${cookiesManager.cookiesFilePathOrNull() != null} -- " +
-                        "${e.javaClass.simpleName}: ${e.message?.take(400)}",
-                )
-                throw e
-            }
+        withContext(Dispatchers.IO) { resolveBlocking(youtubeUrl, null) }
+
+    /**
+     * S039 -- resolution for a lazy queue item: cached URL if fresh,
+     * otherwise yt-dlp. Blocking; called from the player's loader
+     * thread. Always throws `LazyStreamResolutionException`.
+     * ---
+     * S039 -- resolución de una pista perezosa: URL guardada si sigue
+     * fresca, si no yt-dlp. Bloqueante; la llama el hilo de carga del
+     * reproductor. Siempre lanza `LazyStreamResolutionException`.
+     */
+    fun resolveLazyBlocking(youtubeId: String): String {
+        val cached = urlCache[youtubeId]
+        if (cached != null && System.currentTimeMillis() - cached.atMs < CACHE_TTL_MS) {
+            return cached.url
         }
+        return try {
+            resolveBlocking("https://youtu.be/$youtubeId", youtubeId)
+        } catch (e: LazyStreamResolutionException) {
+            throw e
+        } catch (e: Exception) {
+            throw LazyStreamResolutionException(
+                "resolución perezosa de $youtubeId falló: " +
+                    "${e.javaClass.simpleName}: ${e.message?.take(300)}",
+                e,
+            )
+        }
+    }
+
+    private fun resolveBlocking(youtubeUrl: String, lazyId: String?): String {
+        val mode = if (lazyId != null) "perezosa" else "inmediata"
+        if (isRateLimited()) {
+            StreamingDebugLogger.log(
+                context,
+                "resolveAudioStreamUrl($youtubeUrl) NO SE INTENTA: YouTube " +
+                    "sigue limitando la sesión (resolución $mode)",
+            )
+            throw YoutubeRateLimitedException(RATE_LIMIT_MESSAGE)
+        }
+        val started = System.currentTimeMillis()
+        val count = resolutionCount.incrementAndGet()
+        try {
+            val py = Python.getInstance()
+            val resolverModule = py.getModule("resolver")
+            val url = resolverModule
+                .callAttr(
+                    "resolve_audio_stream_url",
+                    youtubeUrl,
+                    cookiesManager.cookiesFilePathOrNull(),
+                )
+                .toString()
+            val id = lazyId ?: youtubeIdOf(youtubeUrl)
+            if (id != null) urlCache[id] = CachedUrl(url, System.currentTimeMillis())
+            StreamingDebugLogger.log(
+                context,
+                "resolveAudioStreamUrl($youtubeUrl) OK en " +
+                    "${System.currentTimeMillis() - started} ms " +
+                    "host=${runCatching { java.net.URI(url).host }.getOrNull()} " +
+                    "resolución $mode nº $count",
+            )
+            return url
+        } catch (e: Exception) {
+            val msg = e.message.orEmpty()
+            StreamingDebugLogger.log(
+                context,
+                "resolveAudioStreamUrl($youtubeUrl) FALLÓ en " +
+                    "${System.currentTimeMillis() - started} ms " +
+                    "cookies=${cookiesManager.cookiesFilePathOrNull() != null} " +
+                    "resolución $mode nº $count -- " +
+                    "${e.javaClass.simpleName}: ${msg.take(400)}",
+            )
+            if (msg.contains("rate-limited", ignoreCase = true) ||
+                msg.contains("rate limited", ignoreCase = true)
+            ) {
+                rateLimitedUntilMs = System.currentTimeMillis() + RATE_LIMIT_BLOCK_MS
+                _rateLimited.value = true
+                StreamingDebugLogger.log(
+                    context,
+                    "YOUTUBE LIMITÓ LAS PETICIONES (rate-limited) tras $count " +
+                        "resoluciones -- no se resuelve nada durante " +
+                        "${RATE_LIMIT_BLOCK_MS / 60_000} min",
+                )
+                throw YoutubeRateLimitedException(RATE_LIMIT_MESSAGE)
+            }
+            throw e
+        }
+    }
+
+    companion object {
+        /** Esquema de las pistas de la cola pendientes de resolver. */
+        const val LAZY_SCHEME = "mimoo-yt"
+
+        /** Las URLs de googlevideo caducan a las ~6 h; se usan 2 h. */
+        private const val CACHE_TTL_MS = 2L * 60 * 60 * 1000
+
+        /** YouTube dice «up to an hour». */
+        const val RATE_LIMIT_BLOCK_MS = 60L * 60 * 1000
+
+        const val RATE_LIMIT_MESSAGE =
+            "YouTube ha limitado las peticiones; vuelve a intentarlo en un rato."
+
+        /**
+         * Builds the lazy URI of a video.
+         * ---
+         * Construye la URI perezosa de un vídeo.
+         */
+        fun lazyUri(youtubeId: String): String = "$LAZY_SCHEME://$youtubeId"
+
+        /**
+         * Video id of a lazy URI, or null if the URI is not lazy.
+         * ---
+         * Id del vídeo de una URI perezosa, o null si no lo es.
+         */
+        fun youtubeIdOfLazyUri(uri: String?): String? {
+            if (uri == null || !uri.startsWith("$LAZY_SCHEME://")) return null
+            return uri.removePrefix("$LAZY_SCHEME://").ifBlank { null }
+        }
+
+        private fun youtubeIdOf(youtubeUrl: String): String? =
+            youtubeUrl.substringAfter("youtu.be/", "").substringBefore('?')
+                .ifBlank { null }
+    }
 }

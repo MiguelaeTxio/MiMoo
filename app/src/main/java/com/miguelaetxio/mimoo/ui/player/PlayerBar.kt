@@ -219,6 +219,25 @@ fun PlayerBar(
         )
     }
 
+    // S039 -- YouTube limitó la sesión de yt-dlp del móvil: se deja de
+    // resolver y se avisa, en vez de consumir intentos en silencio.
+    if (state.youtubeRateLimited) {
+        MiMooAlertDialog(
+            onDismissRequest = { },
+            title = { Text("YouTube ha limitado las peticiones") },
+            text = {
+                Text(
+                    "YouTube ha limitado las peticiones; vuelve a intentarlo en un rato.",
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = viewModel::dismissYoutubeRateLimited) {
+                    Text("Entendido")
+                }
+            },
+        )
+    }
+
     // S027 -- red de seguridad: si la Radio llega al final de la cola
     // sin ancla (caso residual, p.ej. pista local sin artista), se
     // pregunta igual. El disparo normal es el de más abajo, al
