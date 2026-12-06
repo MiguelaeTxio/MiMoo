@@ -511,3 +511,28 @@ RESUMEN
   géneros ampliados en total: 288
   temas aceptados en total: 5617
   errores de YouTube en esta ejecución: 0
+[05:31:15] Inicio: 20 géneros por ampliar (objetivo 20 temas servidos), modelo gemini-3.5-flash-lite
+[05:34:22] Progreso: 1/20 (5%) -- ETA 59m19s (fin aprox. 06:33:42) -- 'q-pop': propuestos=45 mb_no=10 yt_sin=18 gemini_no=12 aceptados=5
+[05:36:29] Progreso: 2/20 (10%) -- ETA 47m07s (fin aprox. 06:23:37) -- 'rhumba': propuestos=45 mb_no=0 yt_sin=5 gemini_no=34 aceptados=6
+[05:38:56] Progreso: 3/20 (15%) -- ETA 43m34s (fin aprox. 06:22:31) -- 'rkt': propuestos=45 mb_no=4 yt_sin=3 gemini_no=37 aceptados=1
+[05:41:13] Progreso: 4/20 (20%) -- ETA 39m50s (fin aprox. 06:21:04) -- 'salsa choke': propuestos=45 mb_no=15 yt_sin=12 gemini_no=13 aceptados=2
+[05:43:41] Progreso: 5/20 (25%) -- ETA 37m18s (fin aprox. 06:20:59) -- 'scottish country dance music': propuestos=45 mb_no=28 yt_sin=12 gemini_no=1 aceptados=4
+[05:45:57] Progreso: 6/20 (30%) -- ETA 34m17s (fin aprox. 06:20:14) -- 'seapunk': propuestos=45 mb_no=1 yt_sin=14 gemini_no=24 aceptados=6
+[05:48:20] Progreso: 7/20 (35%) -- ETA 31m43s (fin aprox. 06:20:04) -- 'sevdalinka': propuestos=45 mb_no=14 yt_sin=9 gemini_no=10 aceptados=12
+[05:50:41] Progreso: 8/20 (40%) -- ETA 29m08s (fin aprox. 06:19:49) -- 'shangaan electro': propuestos=45 mb_no=38 yt_sin=4 gemini_no=1 aceptados=2
+[05:53:01] Progreso: 9/20 (45%) -- ETA 26m35s (fin aprox. 06:19:36) -- 'singeli': propuestos=45 mb_no=23 yt_sin=6 gemini_no=16 aceptados=0
+[05:55:19] Progreso: 10/20 (50%) -- ETA 24m04s (fin aprox. 06:19:23) -- 'skiffle': propuestos=45 mb_no=33 yt_sin=9 gemini_no=1 aceptados=2
+[05:57:15] Progreso: 11/20 (55%) -- ETA 21m16s (fin aprox. 06:18:32) -- 'slimepunk': propuestos=45 mb_no=2 yt_sin=4 gemini_no=36 aceptados=3
+[05:58:59] Progreso: 12/20 (60%) -- ETA 18m29s (fin aprox. 06:17:28) -- 'snap': propuestos=45 mb_no=0 yt_sin=2 gemini_no=43 aceptados=0
+[06:01:28] Progreso: 13/20 (65%) -- ETA 16m16s (fin aprox. 06:17:45) -- 'stutter house': propuestos=45 mb_no=3 yt_sin=4 gemini_no=31 aceptados=7
+[06:04:06] Progreso: 14/20 (70%) -- ETA 14m04s (fin aprox. 06:18:10) -- 'sundanese pop': propuestos=45 mb_no=12 yt_sin=10 gemini_no=8 aceptados=8
+[06:06:46] Progreso: 15/20 (75%) -- ETA 11m50s (fin aprox. 06:18:37) -- 'tarantella': propuestos=45 mb_no=12 yt_sin=15 gemini_no=8 aceptados=10
+[06:09:24] Progreso: 16/20 (80%) -- ETA 9m32s (fin aprox. 06:18:56) -- 'tribal guarachero': propuestos=45 mb_no=21 yt_sin=7 gemini_no=3 aceptados=13
+[06:12:36] Progreso: 17/20 (85%) -- ETA 7m17s (fin aprox. 06:19:54) -- 'vinahouse': propuestos=45 mb_no=10 yt_sin=5 gemini_no=27 aceptados=3
+[06:15:08] Progreso: 18/20 (90%) -- ETA 4m52s (fin aprox. 06:20:01) -- 'white voice': propuestos=45 mb_no=35 yt_sin=9 gemini_no=0 aceptados=1
+[06:17:09] Progreso: 19/20 (95%) -- ETA 2m24s (fin aprox. 06:19:34) -- 'work song': propuestos=45 mb_no=1 yt_sin=2 gemini_no=15 aceptados=27
+[06:19:34] Progreso: 20/20 (100%) -- ETA 0m00s (fin aprox. 06:19:34) -- 'yodeling': propuestos=45 mb_no=3 yt_sin=9 gemini_no=28 aceptados=5
+RESUMEN
+  géneros ampliados en total: 288
+  temas aceptados en total: 5623
+  errores de YouTube en esta ejecución: 0

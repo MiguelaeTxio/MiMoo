@@ -1,15 +1,15 @@
 # Simulación de la cascada de miMooutCast (S039)
 
-Generado: 2026-12-06 04:46. Combinaciones: 1096.
+Generado: 2026-12-06 06:19. Combinaciones: 1096.
 
 Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo el tope de 10 s) antes de caer en búsqueda en vivo; peor de varios barajados. 1 h = 15 temas.
 
 | Estado | Combinaciones |
 |---|---|
-| ARRANCA, menos de 1 h desde semilla | 308 |
-| DÉBIL (menos de 20 temas) | 64 |
+| ARRANCA, menos de 1 h desde semilla | 306 |
+| DÉBIL (menos de 20 temas) | 61 |
 | NO ARRANCA DESDE SEMILLA | 50 |
-| OK | 674 |
+| OK | 679 |
 
 ## Décadas
 
@@ -371,13 +371,13 @@ Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo 
 | Pub Rock | sí | 15 | 14 | 0.9 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Punk Blues | sí | 6 | 5 | 0.3 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Punk Rap | sí | 1 | 1 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
-| Q-pop | no | 9 | 8 | 0.5 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
+| Q-pop | no | 14 | 13 | 0.9 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Q-pop | sí | 2 | 2 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Ratchet Music | sí | 2 | 2 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Rautalanka | sí | 3 | 3 | 0.2 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Red Dirt | sí | 1 | 1 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Reggae Rock | sí | 6 | 6 | 0.4 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
-| Rhumba | no | 2 | 2 | 0.1 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
+| Rhumba | no | 8 | 7 | 0.5 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Rhumba | sí | 1 | 1 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Rkt | sí | 1 | 1 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Rock Andaluz | sí | 2 | 2 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
@@ -386,28 +386,28 @@ Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo 
 | Rock Urbano | sí | 12 | 7 | 0.5 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Romantic Flow | sí | 0 | 0 | 0.0 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | NO ARRANCA DESDE SEMILLA |
 | Rumba Flamenca | sí | 18 | 6 | 0.4 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
-| Salsa Choke | no | 11 | 9 | 0.6 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
+| Salsa Choke | no | 13 | 10 | 0.7 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Salsa Choke | sí | 2 | 2 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Salsa Dura | sí | 1 | 1 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Salsa Romántica | sí | 7 | 7 | 0.5 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Sampledelia | sí | 2 | 2 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Schranz | sí | 6 | 6 | 0.4 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
-| Scottish Country Dance Music | no | 4 | 4 | 0.3 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
+| Scottish Country Dance Music | no | 8 | 8 | 0.5 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Scottish Country Dance Music | sí | 0 | 0 | 0.0 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | NO ARRANCA DESDE SEMILLA |
 | Seapunk | sí | 1 | 1 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Sevdalinka | sí | 1 | 1 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Sevillanas | sí | 13 | 7 | 0.5 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
-| Shangaan Electro | no | 6 | 6 | 0.4 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
+| Shangaan Electro | no | 8 | 8 | 0.5 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Shangaan Electro | sí | 0 | 0 | 0.0 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | NO ARRANCA DESDE SEMILLA |
 | Shibuya-kei | sí | 2 | 2 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Singeli | no | 5 | 5 | 0.3 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Singeli | sí | 0 | 0 | 0.0 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | NO ARRANCA DESDE SEMILLA |
-| Skiffle | no | 13 | 10 | 0.7 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
+| Skiffle | no | 15 | 12 | 0.8 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Skiffle | sí | 2 | 2 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Skinhead Reggae | sí | 5 | 5 | 0.3 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Slacker Rock | sí | 7 | 7 | 0.5 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Slap House | sí | 4 | 4 | 0.3 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
-| Slimepunk | no | 6 | 5 | 0.3 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
+| Slimepunk | no | 9 | 7 | 0.5 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Slimepunk | sí | 0 | 0 | 0.0 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | NO ARRANCA DESDE SEMILLA |
 | Sludge Metal | sí | 12 | 12 | 0.8 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Snap | sí | 4 | 4 | 0.3 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
@@ -420,7 +420,7 @@ Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo 
 | Stoner Rap | sí | 2 | 2 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Stride | sí | 5 | 5 | 0.3 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Stutter House | sí | 11 | 9 | 0.6 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
-| Sundanese Pop | no | 14 | 11 | 0.7 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
+| Sundanese Pop | no | 22 | 13 | 0.9 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Sundanese Pop | sí | 0 | 0 | 0.0 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | NO ARRANCA DESDE SEMILLA |
 | Swamp Pop | sí | 1 | 1 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Swamp Rock | sí | 6 | 3 | 0.2 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
@@ -436,7 +436,6 @@ Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo 
 | Trampská Hudba | sí | 2 | 2 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Trance Metal | sí | 2 | 2 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Trap Edm | sí | 14 | 14 | 0.9 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
-| Tribal Guarachero | no | 16 | 12 | 0.8 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Tribal Guarachero | sí | 1 | 1 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Truck Driving Country | sí | 2 | 2 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Turkish Folk | sí | 4 | 4 | 0.3 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
@@ -446,7 +445,7 @@ Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo 
 | Uk Jackin | sí | 2 | 2 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Urban Cowboy | sí | 3 | 3 | 0.2 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | V-pop | sí | 1 | 1 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
-| Vinahouse | no | 10 | 9 | 0.6 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
+| Vinahouse | no | 13 | 12 | 0.8 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Vinahouse | sí | 0 | 0 | 0.0 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | NO ARRANCA DESDE SEMILLA |
 | Visa | sí | 11 | 11 | 0.7 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Visual Kei | sí | 4 | 4 | 0.3 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
@@ -454,11 +453,10 @@ Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo 
 | Wave | sí | 14 | 14 | 0.9 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Western | sí | 5 | 5 | 0.3 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Western Swing | sí | 5 | 5 | 0.3 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
-| White Voice | no | 5 | 4 | 0.3 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
+| White Voice | no | 6 | 5 | 0.3 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | White Voice | sí | 1 | 1 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Witch House | sí | 7 | 7 | 0.5 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Wonky Techno | sí | 2 | 2 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Work Song | sí | 0 | 0 | 0.0 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | NO ARRANCA DESDE SEMILLA |
-| Yodeling | no | 17 | 14 | 0.9 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Yodeling | sí | 2 | 2 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Zolo | sí | 6 | 5 | 0.3 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
