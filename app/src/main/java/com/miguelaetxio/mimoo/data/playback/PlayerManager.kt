@@ -2308,7 +2308,23 @@ class PlayerManager @Inject constructor(
                         // más arriba en `fetchOneRadioTrack()`). El
                         // ancla nunca se relaja, así que no hay nada
                         // más que ofrecer -- avisar en vez de silencio.
-                        if (manualAnchorActive && !radioNetworkLost) {
+                        // S039 -- log del móvil del 06/12 (Rock + Conocido):
+                        // el aviso «Sin más música» salió a las 13:15:57,
+                        // en el segundo tema, con 385 temas aún en la
+                        // cola. El relleno sin candidatos no es «sin
+                        // música»: el aviso espera a que la cola se acabe
+                        // de verdad (STATE_ENDED vuelve a llamar aquí).
+                        // ---
+                        // S039 -- notice only when nothing is left to play.
+                        if (manualAnchorActive && !radioNetworkLost && backlogFinal > 0) {
+                            MimooutcastDebugLogger.log(
+                                appContext, storageManager,
+                                "topUpRadioQueueIfNeeded() -- ancla '$anchorArtistName' sin más " +
+                                    "candidatos; quedan $backlogFinal temas en la cola, el aviso " +
+                                    "espera a que se acaben",
+                            )
+                        }
+                        if (manualAnchorActive && !radioNetworkLost && backlogFinal == 0) {
                             MimooutcastDebugLogger.log(
                                 appContext, storageManager,
                                 "topUpRadioQueueIfNeeded() -- AVISO EN PANTALLA: ancla " +
@@ -4603,6 +4619,7 @@ class PlayerManager @Inject constructor(
          */
         requireKnownInSpain: Boolean = false,
     ): Boolean {
+        val startEntryMs = android.os.SystemClock.elapsedRealtime()
         // S039 -- con YouTube limitando la sesión no se intenta nada:
         // cada intento fallaría y solo alargaría el bloqueo.
         if (streamResolver.isRateLimited()) {
@@ -4835,32 +4852,33 @@ class PlayerManager @Inject constructor(
         // sea, en los 2 o 3 minutos que dura el tema."* Los 10 s eran
         // la vara de medir, no un corte. El arranque ya no pasa por
         // `fetchOneRadioTrack()` (búsqueda, conciliación de MusicBrainz,
-        // resolución en el acto): se toman hasta
-        // `MIMOOUTCAST_SEED_START_COUNT` temas de la lista barajada
-        // (sin red), se encolan perezosos y suenan; el reproductor solo
-        // resuelve el audio del primero. Varios y no uno: si el enlace
-        // del primero falla, salta al siguiente sin esperar al relleno.
+        // resolución en el acto): se toma el primer tema de la lista
+        // barajada (sin red), se encola perezoso y suena; el
+        // reproductor resuelve su audio y el relleno sigue detrás.
         // ---
         // S039 -- start straight from the pre-made shuffled list.
-        val seedStartMs = android.os.SystemClock.elapsedRealtime()
-        val seedStart = mutableListOf<QueueItem>()
-        while (seedStart.size < MIMOOUTCAST_SEED_START_COUNT) {
-            val item = fetchSimpleManualCandidate(anchor, displayLabel, seedOnly = true) ?: break
-            rememberMiMooutCastArtist(item.artist)
-            radioUsedSongs.add(knownHitsRepository.songKey(item.artist, item.title))
-            seedStart += item
-        }
-        if (seedStart.isNotEmpty()) {
+        // S039 -- log del 06/12: con 5 temas de golpe, el primero esperó
+        // 2 s a los otros cuatro antes de sonar. Suena en cuanto se
+        // elige; el relleno trae los siguientes de la misma lista en
+        // menos de un segundo, mientras el reproductor resuelve su
+        // audio (3-5 s), así que si su enlace falla ya hay siguiente.
+        // ---
+        // S039 -- play the first pick at once; the fill brings the rest.
+        val seedFirst = fetchSimpleManualCandidate(anchor, displayLabel, seedOnly = true)
+        if (seedFirst != null) {
+            rememberMiMooutCastArtist(seedFirst.artist)
+            radioUsedSongs.add(knownHitsRepository.songKey(seedFirst.artist, seedFirst.title))
+            withContext(Dispatchers.Main) {
+                player.repeatMode = Player.REPEAT_MODE_OFF
+                playQueue(listOf(seedFirst))
+            }
             MimooutcastDebugLogger.log(
                 appContext, storageManager,
                 "primer tema miMooutCast '$displayLabel' desde la lista prehecha: " +
-                    "'${seedStart.first().title}' (${seedStart.size} temas a la cola en " +
-                    "${android.os.SystemClock.elapsedRealtime() - seedStartMs} ms)",
+                    "'${seedFirst.title}' a sonar en " +
+                    "${android.os.SystemClock.elapsedRealtime() - startEntryMs} ms desde el botón " +
+                    "(falta resolver su audio)",
             )
-            withContext(Dispatchers.Main) {
-                player.repeatMode = Player.REPEAT_MODE_OFF
-                playQueue(seedStart)
-            }
             topUpRadioQueueIfNeeded()
             return true
         }
@@ -7231,15 +7249,6 @@ class PlayerManager @Inject constructor(
         /** H15 (miMooutCast), S032 -- mismo tamaño que `UNKNOWN_PAGE_SIZE` de la Radio, ver `miMooutCastOffset`. */
         const val MIMOOUTCAST_PAGE_SIZE = 25
 
-        /**
-         * S039 -- temas de la lista prehecha que se encolan de golpe al
-         * arrancar miMooutCast (ver `startRadioFromManualAnchor()`).
-         * Sustituye al antiguo tope de 10 s, que se había convertido en
-         * un corte: Miguel Ángel aclaró el 06/12 que los 10 s eran la
-         * vara de medir (con listas prehechas un tema tiene que sonar
-         * en menos), nunca un corte.
-         */
-        const val MIMOOUTCAST_SEED_START_COUNT = 5
 
         /**
          * H15/H08, S032 -- tamaño del lote de `verifyTrackExists()` en
