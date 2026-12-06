@@ -1,6 +1,6 @@
 # Criterio «conocido» en la semilla de géneros (S039, punto 4)
 
-Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
+Generado: 2026-12-06 05:37. Enlaces: 22510; conocidos: 11437 (50%).
 
 | Género | Enlaces | Conocidos | % | Sin juzgar |
 |---|---|---|---|---|
@@ -12,11 +12,11 @@ Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
 | african blues | 26 | 16 | 61 | 0 |
 | afro house | 24 | 13 | 54 | 0 |
 | afro rock | 31 | 18 | 58 | 0 |
-| afro trap | 26 | 20 | 76 | 0 |
+| afro trap | 27 | 21 | 77 | 0 |
 | afro-funk | 35 | 23 | 65 | 0 |
 | afro-jazz | 46 | 23 | 50 | 0 |
 | afroswing | 35 | 27 | 77 | 0 |
-| algorave | 4 | 3 | 75 | 0 |
+| algorave | 7 | 6 | 85 | 0 |
 | alternative country | 36 | 19 | 52 | 0 |
 | alternative hip hop | 64 | 16 | 25 | 0 |
 | alternative metal | 80 | 33 | 41 | 0 |
@@ -56,10 +56,11 @@ Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
 | big band | 78 | 21 | 26 | 0 |
 | big beat | 58 | 18 | 31 | 0 |
 | big room house | 47 | 26 | 55 | 0 |
-| bit music | 19 | 13 | 68 | 0 |
+| biraha | 4 | 0 | 0 | 0 |
+| bit music | 25 | 17 | 68 | 0 |
 | black metal | 99 | 10 | 10 | 0 |
 | black midi | 5 | 3 | 60 | 0 |
-| bleep techno | 25 | 22 | 88 | 0 |
+| bleep techno | 30 | 27 | 90 | 0 |
 | blue-eyed soul | 32 | 16 | 50 | 0 |
 | bluegrass | 41 | 17 | 41 | 0 |
 | blues | 66 | 31 | 46 | 0 |
@@ -79,14 +80,14 @@ Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
 | broken beat | 32 | 12 | 37 | 0 |
 | bubblegum bass | 30 | 18 | 60 | 0 |
 | bubblegum pop | 40 | 29 | 72 | 0 |
-| bubbling | 11 | 7 | 63 | 0 |
-| bulería | 26 | 15 | 57 | 0 |
+| bubbling | 19 | 11 | 57 | 0 |
+| bulería | 44 | 28 | 63 | 0 |
 | c-pop | 32 | 25 | 78 | 0 |
 | canción melódica | 20 | 16 | 80 | 0 |
 | cape jazz | 29 | 17 | 58 | 0 |
 | celtic | 67 | 32 | 47 | 0 |
-| celtic electronica | 19 | 13 | 68 | 0 |
-| changa tuki | 5 | 3 | 60 | 0 |
+| celtic electronica | 27 | 18 | 66 | 0 |
+| changa tuki | 7 | 3 | 42 | 0 |
 | chicago blues | 39 | 15 | 38 | 0 |
 | chicago house | 21 | 18 | 85 | 0 |
 | chicago soul | 41 | 28 | 68 | 0 |
@@ -119,9 +120,9 @@ Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
 | country | 80 | 36 | 45 | 0 |
 | country blues | 42 | 16 | 38 | 0 |
 | country yodeling | 32 | 17 | 53 | 0 |
-| coupé-décalé | 17 | 15 | 88 | 0 |
+| coupé-décalé | 30 | 24 | 80 | 0 |
 | cowpunk | 30 | 20 | 66 | 0 |
-| crime jazz | 23 | 18 | 78 | 0 |
+| crime jazz | 32 | 24 | 75 | 0 |
 | crossover jazz | 58 | 36 | 62 | 0 |
 | cruise | 41 | 41 | 100 | 0 |
 | crunk | 35 | 25 | 71 | 0 |
@@ -133,9 +134,9 @@ Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
 | dancehall | 20 | 13 | 65 | 0 |
 | dansband | 32 | 25 | 78 | 0 |
 | dansktop | 25 | 10 | 40 | 0 |
-| dariacore | 25 | 18 | 72 | 0 |
+| dariacore | 28 | 20 | 71 | 0 |
 | dark disco | 29 | 24 | 82 | 0 |
-| dark jazz | 8 | 4 | 50 | 0 |
+| dark jazz | 23 | 13 | 56 | 0 |
 | death metal | 92 | 19 | 20 | 0 |
 | deconstructed club | 28 | 16 | 57 | 0 |
 | deejay | 39 | 39 | 100 | 0 |
@@ -144,7 +145,7 @@ Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
 | deep soul | 41 | 29 | 70 | 0 |
 | deep techno | 24 | 4 | 16 | 0 |
 | delta blues | 21 | 11 | 52 | 0 |
-| denpa | 19 | 15 | 78 | 0 |
+| denpa | 23 | 19 | 82 | 0 |
 | detroit techno | 27 | 20 | 74 | 0 |
 | digicore | 32 | 17 | 53 | 0 |
 | digital fusion | 31 | 22 | 70 | 0 |
@@ -185,31 +186,31 @@ Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
 | experimental hip hop | 40 | 16 | 40 | 0 |
 | experimental rock | 72 | 29 | 40 | 0 |
 | festival progressive house | 32 | 21 | 65 | 0 |
-| fife and drum blues | 6 | 4 | 66 | 0 |
+| fife and drum blues | 11 | 8 | 72 | 0 |
 | flamenco | 36 | 32 | 88 | 0 |
 | flamenco pop | 42 | 39 | 92 | 0 |
-| flashcore | 11 | 3 | 27 | 0 |
+| flashcore | 19 | 9 | 47 | 0 |
 | folk | 75 | 18 | 24 | 0 |
 | folk metal | 70 | 29 | 41 | 0 |
 | folk punk | 58 | 17 | 29 | 0 |
 | folk rock | 94 | 19 | 20 | 0 |
 | folktronica | 26 | 12 | 46 | 0 |
-| footwork | 28 | 20 | 71 | 0 |
+| footwork | 33 | 23 | 69 | 0 |
 | footwork jungle | 30 | 20 | 66 | 0 |
 | freakbeat | 38 | 26 | 68 | 0 |
 | free jazz | 25 | 10 | 40 | 0 |
-| free tekno | 17 | 10 | 58 | 0 |
+| free tekno | 30 | 17 | 56 | 0 |
 | freestyle | 57 | 48 | 84 | 0 |
 | french house | 38 | 27 | 71 | 0 |
 | funk | 64 | 16 | 25 | 0 |
-| funkot | 3 | 0 | 0 | 0 |
-| funktronica | 28 | 23 | 82 | 0 |
+| funkot | 8 | 0 | 0 | 0 |
+| funktronica | 29 | 24 | 82 | 0 |
 | funky house | 49 | 41 | 83 | 0 |
 | future bass | 57 | 18 | 31 | 0 |
 | future bounce | 31 | 15 | 48 | 0 |
 | future funk | 67 | 12 | 17 | 0 |
 | future house | 36 | 10 | 27 | 0 |
-| future rave | 7 | 5 | 71 | 0 |
+| future rave | 9 | 7 | 77 | 0 |
 | futurepop | 22 | 4 | 18 | 0 |
 | g-funk | 38 | 8 | 21 | 0 |
 | g-house | 27 | 20 | 74 | 0 |
@@ -217,24 +218,24 @@ Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
 | garage house | 57 | 35 | 61 | 0 |
 | garage rock | 86 | 16 | 18 | 0 |
 | ghetto house | 32 | 28 | 87 | 0 |
-| ghettotech | 17 | 11 | 64 | 0 |
+| ghettotech | 18 | 12 | 66 | 0 |
 | glam rock | 42 | 11 | 26 | 0 |
 | glitch | 40 | 13 | 32 | 0 |
 | glitch hop edm | 36 | 27 | 75 | 0 |
-| go-go | 30 | 16 | 53 | 0 |
+| go-go | 40 | 21 | 52 | 0 |
 | gospel reggae | 31 | 18 | 58 | 0 |
 | gothic metal | 78 | 30 | 38 | 0 |
 | gothic rock | 78 | 26 | 33 | 0 |
-| gqom | 13 | 6 | 46 | 0 |
+| gqom | 21 | 9 | 42 | 0 |
 | grime | 37 | 21 | 56 | 0 |
 | groove metal | 34 | 13 | 38 | 0 |
 | gypsy jazz | 46 | 18 | 39 | 0 |
 | hamburger schule | 24 | 10 | 41 | 0 |
 | hands up | 45 | 33 | 73 | 0 |
 | hard bop | 35 | 13 | 37 | 0 |
-| hard drum | 21 | 17 | 80 | 0 |
+| hard drum | 31 | 24 | 77 | 0 |
 | hard house | 75 | 19 | 25 | 0 |
-| hard nrg | 25 | 18 | 72 | 0 |
+| hard nrg | 39 | 30 | 76 | 0 |
 | hard rock | 80 | 22 | 27 | 0 |
 | hard techno | 55 | 7 | 12 | 0 |
 | hardcore hip hop | 72 | 21 | 29 | 0 |
@@ -254,7 +255,7 @@ Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
 | horrorcore | 45 | 22 | 48 | 0 |
 | house | 74 | 19 | 25 | 0 |
 | houston sound | 36 | 17 | 47 | 0 |
-| hungarian folk | 24 | 10 | 41 | 0 |
+| hungarian folk | 33 | 15 | 45 | 0 |
 | hyperpop | 38 | 11 | 28 | 0 |
 | hypertechno | 3 | 1 | 33 | 0 |
 | hyphy | 36 | 21 | 58 | 0 |
@@ -282,7 +283,7 @@ Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
 | jazz rock | 73 | 19 | 26 | 0 |
 | jazz-funk | 73 | 36 | 49 | 0 |
 | jerk | 39 | 17 | 43 | 0 |
-| jerk rap | 18 | 7 | 38 | 0 |
+| jerk rap | 30 | 12 | 40 | 0 |
 | jersey club | 32 | 16 | 50 | 0 |
 | jersey club rap | 26 | 21 | 80 | 0 |
 | jesus music | 56 | 31 | 55 | 0 |
@@ -290,11 +291,11 @@ Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
 | jumpstyle | 23 | 19 | 82 | 0 |
 | jungle terror | 33 | 16 | 48 | 0 |
 | k-pop | 83 | 28 | 33 | 0 |
-| kawaii metal | 15 | 11 | 73 | 0 |
+| kawaii metal | 18 | 13 | 72 | 0 |
 | kayōkyoku | 49 | 31 | 63 | 0 |
 | korean ballad | 30 | 20 | 66 | 0 |
 | krushclub | 32 | 28 | 87 | 0 |
-| kuduro | 11 | 6 | 54 | 0 |
+| kuduro | 14 | 8 | 57 | 0 |
 | kwaito | 39 | 24 | 61 | 0 |
 | latin | 69 | 29 | 42 | 0 |
 | latin disco | 14 | 12 | 85 | 0 |
@@ -305,16 +306,16 @@ Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
 | latin rock | 71 | 30 | 42 | 0 |
 | latin soul | 40 | 21 | 52 | 0 |
 | leftfield | 78 | 27 | 34 | 0 |
-| lento violento | 36 | 22 | 61 | 0 |
+| lento violento | 40 | 25 | 62 | 0 |
 | levenslied | 41 | 32 | 78 | 0 |
 | louisiana blues | 27 | 14 | 51 | 0 |
 | lovers rock | 39 | 22 | 56 | 0 |
 | lowend | 29 | 20 | 68 | 0 |
 | mainstream rock | 21 | 8 | 38 | 0 |
 | makina | 26 | 20 | 76 | 0 |
-| mangue beat | 17 | 6 | 35 | 0 |
+| mangue beat | 20 | 8 | 40 | 0 |
 | manyao | 31 | 21 | 67 | 0 |
-| marabi | 18 | 13 | 72 | 0 |
+| marabi | 30 | 19 | 63 | 0 |
 | math rock | 75 | 16 | 21 | 0 |
 | melodic bass | 28 | 17 | 60 | 0 |
 | melodic house | 20 | 5 | 25 | 0 |
@@ -322,7 +323,7 @@ Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
 | metal | 87 | 12 | 13 | 0 |
 | miami bass | 27 | 21 | 77 | 0 |
 | microhouse | 27 | 15 | 55 | 0 |
-| microsound | 21 | 10 | 47 | 0 |
+| microsound | 31 | 17 | 54 | 0 |
 | midtempo bass | 21 | 11 | 52 | 0 |
 | minatory | 40 | 27 | 67 | 0 |
 | minimal techno | 51 | 23 | 45 | 0 |
@@ -344,23 +345,23 @@ Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
 | neo-medieval folk | 34 | 28 | 82 | 0 |
 | neo-rockabilly | 30 | 21 | 70 | 0 |
 | neoclassical metal | 26 | 19 | 73 | 0 |
-| neoperreo | 18 | 16 | 88 | 0 |
+| neoperreo | 26 | 22 | 84 | 0 |
 | nerdcore | 26 | 10 | 38 | 0 |
-| nerdcore techno | 15 | 13 | 86 | 0 |
-| new mexico music | 3 | 1 | 33 | 0 |
+| nerdcore techno | 31 | 22 | 70 | 0 |
+| new mexico music | 10 | 5 | 50 | 0 |
 | new orleans blues | 37 | 23 | 62 | 0 |
 | new orleans r&b | 50 | 36 | 72 | 0 |
 | new wave | 93 | 22 | 23 | 0 |
 | nightcore | 29 | 27 | 93 | 0 |
 | noise pop | 34 | 10 | 29 | 0 |
 | noise rock | 76 | 13 | 17 | 0 |
-| nortec | 6 | 5 | 83 | 0 |
+| nortec | 19 | 14 | 73 | 0 |
 | northern soul | 20 | 11 | 55 | 0 |
 | nu disco | 58 | 13 | 22 | 0 |
 | nu jazz | 41 | 22 | 53 | 0 |
 | nuevo flamenco | 43 | 25 | 58 | 0 |
-| nyū myūjikku | 15 | 15 | 100 | 0 |
-| néo-trad | 12 | 8 | 66 | 0 |
+| nyū myūjikku | 35 | 33 | 94 | 0 |
+| néo-trad | 22 | 10 | 45 | 0 |
 | occult rock | 35 | 12 | 34 | 0 |
 | old school hip hop | 44 | 43 | 97 | 0 |
 | old-time | 27 | 18 | 66 | 0 |
@@ -368,16 +369,16 @@ Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
 | opm | 51 | 43 | 84 | 0 |
 | orchestral jazz | 46 | 34 | 73 | 0 |
 | organic house | 34 | 18 | 52 | 0 |
-| orthodox pop | 25 | 20 | 80 | 0 |
-| outsider house | 10 | 9 | 90 | 0 |
-| p-funk | 26 | 12 | 46 | 0 |
+| orthodox pop | 33 | 26 | 78 | 0 |
+| outsider house | 32 | 26 | 81 | 0 |
+| p-funk | 62 | 40 | 64 | 0 |
 | pacific reggae | 31 | 22 | 70 | 0 |
 | pagan folk | 20 | 6 | 30 | 0 |
-| palingsound | 21 | 14 | 66 | 0 |
+| palingsound | 37 | 24 | 64 | 0 |
 | peak time techno | 32 | 26 | 81 | 0 |
 | persian pop | 42 | 37 | 88 | 0 |
-| philly club | 14 | 1 | 7 | 0 |
-| philly club rap | 17 | 1 | 5 | 0 |
+| philly club | 21 | 5 | 23 | 0 |
+| philly club rap | 29 | 7 | 24 | 0 |
 | philly soul | 42 | 28 | 66 | 0 |
 | phonk | 48 | 22 | 45 | 0 |
 | phonk house | 29 | 15 | 51 | 0 |
@@ -385,11 +386,11 @@ Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
 | piano rock | 40 | 15 | 37 | 0 |
 | political hip hop | 43 | 25 | 58 | 0 |
 | pop | 90 | 22 | 24 | 0 |
-| pop ghazal | 15 | 13 | 86 | 0 |
+| pop ghazal | 44 | 30 | 68 | 0 |
 | pop metal | 57 | 30 | 52 | 0 |
 | pop rap | 47 | 14 | 29 | 0 |
-| pop yeh-yeh | 28 | 18 | 64 | 0 |
-| porn groove | 4 | 4 | 100 | 0 |
+| pop yeh-yeh | 41 | 27 | 65 | 0 |
+| porn groove | 7 | 6 | 85 | 0 |
 | post-bop | 42 | 31 | 73 | 0 |
 | post-dubstep | 39 | 16 | 41 | 0 |
 | post-hardcore | 57 | 15 | 26 | 0 |
@@ -404,131 +405,138 @@ Generado: 2026-12-05 21:02. Enlaces: 20033; conocidos: 9674 (48%).
 | progressive metal | 68 | 16 | 23 | 0 |
 | progressive pop | 47 | 31 | 65 | 0 |
 | progressive rock | 75 | 15 | 20 | 0 |
-| progressive soul | 4 | 3 | 75 | 0 |
-| proto-punk | 10 | 4 | 40 | 0 |
+| progressive soul | 35 | 32 | 91 | 0 |
+| proto-punk | 47 | 26 | 55 | 0 |
 | psybient | 50 | 14 | 28 | 0 |
 | psychedelic pop | 32 | 9 | 28 | 0 |
 | psychedelic rock | 86 | 25 | 29 | 0 |
 | psychedelic soul | 23 | 14 | 60 | 0 |
 | pub rock | 38 | 12 | 31 | 0 |
 | punk | 68 | 14 | 20 | 0 |
-| punk blues | 6 | 3 | 50 | 0 |
-| punk rap | 4 | 2 | 50 | 0 |
+| punk blues | 30 | 15 | 50 | 0 |
+| punk rap | 29 | 19 | 65 | 0 |
 | punk rock | 75 | 18 | 24 | 0 |
-| q-pop | 3 | 2 | 66 | 0 |
+| q-pop | 9 | 4 | 44 | 0 |
 | quiet storm | 22 | 14 | 63 | 0 |
 | r&b | 63 | 36 | 57 | 0 |
-| ratchet music | 4 | 2 | 50 | 0 |
-| rautalanka | 4 | 3 | 75 | 0 |
+| ratchet music | 43 | 23 | 53 | 0 |
+| rautalanka | 24 | 20 | 83 | 0 |
 | rave | 68 | 17 | 25 | 0 |
-| red dirt | 1 | 1 | 100 | 0 |
+| red dirt | 52 | 37 | 71 | 0 |
 | reggae | 78 | 36 | 46 | 0 |
-| reggae rock | 14 | 2 | 14 | 0 |
+| reggae rock | 56 | 28 | 50 | 0 |
 | reggae-pop | 26 | 11 | 42 | 0 |
 | reggaeton | 53 | 41 | 77 | 0 |
-| rhumba | 1 | 1 | 100 | 0 |
-| rkt | 1 | 1 | 100 | 0 |
+| rhumba | 2 | 1 | 50 | 0 |
+| rkt | 27 | 21 | 77 | 0 |
 | rock | 78 | 21 | 26 | 0 |
 | rock and roll | 78 | 27 | 34 | 0 |
-| rock andaluz | 2 | 2 | 100 | 0 |
-| rock andino | 6 | 4 | 66 | 0 |
-| rock opera | 2 | 1 | 50 | 0 |
-| rock urbano | 6 | 5 | 83 | 0 |
+| rock andaluz | 28 | 21 | 75 | 0 |
+| rock andino | 33 | 14 | 42 | 0 |
+| rock opera | 49 | 35 | 71 | 0 |
+| rock urbano | 42 | 31 | 73 | 0 |
+| romantic flow | 54 | 51 | 94 | 0 |
 | roots reggae | 90 | 48 | 53 | 0 |
 | roots rock | 31 | 11 | 35 | 0 |
-| rumba flamenca | 6 | 4 | 66 | 0 |
+| rumba flamenca | 28 | 26 | 92 | 0 |
 | russian chanson | 25 | 20 | 80 | 0 |
 | salsa | 53 | 37 | 69 | 0 |
-| salsa choke | 4 | 2 | 50 | 0 |
-| salsa dura | 2 | 1 | 50 | 0 |
-| salsa romántica | 7 | 7 | 100 | 0 |
-| sampledelia | 1 | 1 | 100 | 0 |
+| salsa choke | 11 | 6 | 54 | 0 |
+| salsa dura | 28 | 25 | 89 | 0 |
+| salsa romántica | 28 | 16 | 57 | 0 |
+| sampledelia | 39 | 23 | 58 | 0 |
 | schlager | 96 | 47 | 48 | 0 |
-| schranz | 11 | 6 | 54 | 0 |
-| scottish country dance music | 1 | 0 | 0 | 0 |
-| seapunk | 8 | 1 | 12 | 0 |
-| sevdalinka | 1 | 1 | 100 | 0 |
-| sevillanas | 6 | 5 | 83 | 0 |
-| shibuya-kei | 7 | 2 | 28 | 0 |
-| skiffle | 4 | 1 | 25 | 0 |
-| skinhead reggae | 6 | 5 | 83 | 0 |
-| slacker rock | 4 | 3 | 75 | 0 |
-| slap house | 13 | 6 | 46 | 0 |
+| schranz | 26 | 15 | 57 | 0 |
+| scottish country dance music | 4 | 1 | 25 | 0 |
+| seapunk | 22 | 10 | 45 | 0 |
+| sevdalinka | 29 | 21 | 72 | 0 |
+| sevillanas | 27 | 20 | 74 | 0 |
+| shangaan electro | 6 | 3 | 50 | 0 |
+| shibuya-kei | 29 | 19 | 65 | 0 |
+| singeli | 5 | 5 | 100 | 0 |
+| skiffle | 13 | 9 | 69 | 0 |
+| skinhead reggae | 39 | 32 | 82 | 0 |
+| slacker rock | 39 | 25 | 64 | 0 |
+| slap house | 35 | 27 | 77 | 0 |
+| slimepunk | 6 | 1 | 16 | 0 |
 | slowcore | 43 | 15 | 34 | 0 |
 | sludge metal | 66 | 9 | 13 | 0 |
 | smooth jazz | 40 | 24 | 60 | 0 |
-| smooth soul | 15 | 9 | 60 | 0 |
-| snap | 5 | 4 | 80 | 0 |
+| smooth soul | 60 | 52 | 86 | 0 |
+| snap | 29 | 22 | 75 | 0 |
 | soft rock | 49 | 26 | 53 | 0 |
 | sophisti-pop | 23 | 13 | 56 | 0 |
 | soul | 69 | 19 | 27 | 0 |
 | soul blues | 29 | 11 | 37 | 0 |
 | soul jazz | 45 | 16 | 35 | 0 |
 | southern hip hop | 44 | 26 | 59 | 0 |
-| southern metal | 1 | 1 | 100 | 0 |
+| southern metal | 35 | 24 | 68 | 0 |
 | southern rock | 42 | 20 | 47 | 0 |
-| southern soul | 4 | 2 | 50 | 0 |
-| spacesynth | 2 | 2 | 100 | 0 |
-| speed house | 3 | 0 | 0 | 0 |
+| southern soul | 47 | 38 | 80 | 0 |
+| spacesynth | 27 | 19 | 70 | 0 |
+| speed house | 35 | 23 | 65 | 0 |
 | spiritual jazz | 20 | 9 | 45 | 0 |
 | stoner metal | 84 | 14 | 16 | 0 |
-| stoner rap | 4 | 4 | 100 | 0 |
-| stride | 9 | 5 | 55 | 0 |
-| stutter house | 16 | 13 | 81 | 0 |
-| sunshine pop | 12 | 7 | 58 | 0 |
+| stoner rap | 42 | 33 | 78 | 0 |
+| stride | 32 | 18 | 56 | 0 |
+| stutter house | 22 | 18 | 81 | 0 |
+| sundanese pop | 14 | 10 | 71 | 0 |
+| sunshine pop | 36 | 22 | 61 | 0 |
 | surf | 35 | 16 | 45 | 0 |
-| swamp pop | 1 | 1 | 100 | 0 |
-| swamp rock | 6 | 2 | 33 | 0 |
+| swamp pop | 33 | 25 | 75 | 0 |
+| swamp rock | 28 | 16 | 57 | 0 |
 | swing | 72 | 31 | 43 | 0 |
 | symphonic metal | 54 | 15 | 27 | 0 |
 | symphonic rock | 37 | 27 | 72 | 0 |
 | synth funk | 23 | 14 | 60 | 0 |
 | synth-pop | 61 | 12 | 19 | 0 |
 | synthwave | 87 | 19 | 21 | 0 |
-| t-pop | 8 | 6 | 75 | 0 |
-| talking blues | 1 | 1 | 100 | 0 |
-| tarantella | 1 | 1 | 100 | 0 |
+| t-pop | 41 | 29 | 70 | 0 |
+| talking blues | 55 | 36 | 65 | 0 |
+| tarantella | 29 | 17 | 58 | 0 |
 | tech house | 65 | 29 | 44 | 0 |
 | techno | 50 | 9 | 18 | 0 |
-| teen pop | 2 | 1 | 50 | 0 |
+| teen pop | 40 | 37 | 92 | 0 |
 | texas blues | 20 | 5 | 25 | 0 |
-| texas country | 18 | 10 | 55 | 0 |
+| texas country | 58 | 29 | 50 | 0 |
 | thrash metal | 70 | 8 | 11 | 0 |
-| timba | 11 | 8 | 72 | 0 |
-| toytown pop | 1 | 0 | 0 | 0 |
+| timba | 36 | 27 | 75 | 0 |
+| toytown pop | 37 | 26 | 70 | 0 |
 | traditional country | 20 | 11 | 55 | 0 |
 | traditional pop | 37 | 25 | 67 | 0 |
-| trampská hudba | 2 | 2 | 100 | 0 |
+| trampská hudba | 32 | 21 | 65 | 0 |
 | trance | 93 | 43 | 46 | 0 |
-| trance metal | 6 | 2 | 33 | 0 |
+| trance metal | 35 | 22 | 62 | 0 |
 | trap | 77 | 28 | 36 | 0 |
 | trap edm | 25 | 18 | 72 | 0 |
-| tribal guarachero | 1 | 1 | 100 | 0 |
+| tribal guarachero | 16 | 10 | 62 | 0 |
 | tribal house | 35 | 22 | 62 | 0 |
 | tropical house | 32 | 23 | 71 | 0 |
-| truck driving country | 3 | 2 | 66 | 0 |
-| turkish folk | 6 | 4 | 66 | 0 |
+| truck driving country | 30 | 27 | 90 | 0 |
+| turkish folk | 49 | 46 | 93 | 0 |
 | turkish pop | 22 | 12 | 54 | 0 |
-| turntablism | 15 | 10 | 66 | 0 |
-| uk funky | 14 | 4 | 28 | 0 |
+| turntablism | 39 | 26 | 66 | 0 |
+| uk funky | 31 | 16 | 51 | 0 |
 | uk garage | 49 | 24 | 48 | 0 |
-| uk jackin | 5 | 3 | 60 | 0 |
+| uk jackin | 28 | 20 | 71 | 0 |
 | underground hip hop | 64 | 16 | 25 | 0 |
-| urban cowboy | 6 | 5 | 83 | 0 |
-| v-pop | 4 | 1 | 25 | 0 |
+| urban cowboy | 32 | 22 | 68 | 0 |
+| v-pop | 41 | 34 | 82 | 0 |
 | vaporwave | 77 | 17 | 22 | 0 |
 | viking metal | 47 | 18 | 38 | 0 |
-| visa | 17 | 11 | 64 | 0 |
-| visual kei | 11 | 4 | 36 | 0 |
-| vocal house | 4 | 2 | 50 | 0 |
+| vinahouse | 10 | 7 | 70 | 0 |
+| visa | 33 | 22 | 66 | 0 |
+| visual kei | 46 | 23 | 50 | 0 |
+| vocal house | 44 | 40 | 90 | 0 |
 | vocal jazz | 39 | 24 | 61 | 0 |
 | wave | 59 | 14 | 23 | 0 |
 | west coast hip hop | 48 | 27 | 56 | 0 |
-| western | 15 | 4 | 26 | 0 |
-| western swing | 8 | 5 | 62 | 0 |
-| white voice | 1 | 1 | 100 | 0 |
+| western | 59 | 41 | 69 | 0 |
+| western swing | 34 | 23 | 67 | 0 |
+| white voice | 5 | 4 | 80 | 0 |
 | witch house | 49 | 7 | 14 | 0 |
-| wonky techno | 3 | 2 | 66 | 0 |
-| yodeling | 2 | 2 | 100 | 0 |
+| wonky techno | 57 | 47 | 82 | 0 |
+| work song | 23 | 14 | 60 | 0 |
+| yodeling | 17 | 13 | 76 | 0 |
 | yé-yé | 21 | 7 | 33 | 0 |
-| zolo | 9 | 3 | 33 | 0 |
+| zolo | 50 | 33 | 66 | 0 |
