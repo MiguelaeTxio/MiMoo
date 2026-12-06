@@ -1,0 +1,84 @@
+name: Vetos de Gemini para los pares Conocido + genero
+
+# H15, S039. Disparo MANUAL. Revisa con Gemini los pares que usa
+# «Conocido en España» + genero (videos de la semilla de decadas y
+# artistas del diccionario cuya etiqueta de MusicBrainz lleva ese
+# genero): tools/ai_review_conocido_pairs.py. mode=review juzga lo
+# pendiente; mode=apply suma los rechazos a
+# mimooutcast_gemini_rejected.json.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'review o apply'
+        required: false
+        default: 'review'
+      model:
+        description: 'Modelo de Gemini'
+        required: false
+        default: 'gemini-3.5-flash-lite'
+
+concurrency:
+  group: ai-review-conocido-pairs
+  cancel-in-progress: false
+
+jobs:
+  mark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout codigo
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Juzgar con Gemini
+        if: ${{ github.event.inputs.mode != 'apply' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/ai_review_conocido_pairs.py --model "${{ github.event.inputs.model }}" --max-minutes 320
+
+      - name: Aplicar (escribir el asset)
+        if: ${{ github.event.inputs.mode == 'apply' }}
+        run: python3 tools/ai_review_conocido_pairs.py --apply
+
+      - name: Salvar los resultados como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-conocido-pairs
+          path: |
+            tools/ai_conocido_pairs_review.json
+            tools/ai_conocido_pairs_review.log
+            tools/ai_conocido_pairs_review.log
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commitear si ha cambiado
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # S039 -- un `git add` con una ruta que no existe no añade nada
+          # (el asset solo existe tras apply): se añade cada ruta que exista.
+          for f in tools/ai_conocido_pairs_review.json tools/ai_conocido_pairs_review.log \
+                   tools/ai_conocido_pairs_review.log \
+                   app/src/main/assets/mimooutcast_gemini_rejected.json; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "Nada que commitear."
+            exit 0
+          fi
+          git commit -m "data: vetos de Gemini para Conocido + genero en miMooutCast"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 15
+          done
+          exit 1

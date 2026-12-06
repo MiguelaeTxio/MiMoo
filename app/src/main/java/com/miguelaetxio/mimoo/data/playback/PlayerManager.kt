@@ -1622,6 +1622,29 @@ class PlayerManager @Inject constructor(
      * Orden explícita y repetida de Miguel Ángel: el debug de Radio no
      * debe tocarse en absoluto mientras se usa miMooutCast.
      */
+    /**
+     * S039 -- inicio de la búsqueda del primer tema de miMooutCast
+     * (`elapsedRealtime`), para `logFirstTrackStep()`.
+     */
+    @Volatile
+    private var miMooutCastFirstSearchStartMs = 0L
+
+    /**
+     * S039 -- log del móvil del 06/12: el primer tema de Años 80 tardó
+     * 9.396 ms (tope 10 s) y 4,7 s pasaron antes de resolver el audio
+     * sin ninguna línea que diga en qué. Marca cada paso del primer
+     * tema con los ms desde el inicio; solo en la búsqueda del primer
+     * tema (`EagerStreamResolution`), no en el relleno.
+     * ---
+     * S039 -- timing of each step of the first miMooutCast track.
+     */
+    private suspend fun logFirstTrackStep(step: String) {
+        if (!manualAnchorActive) return
+        if (kotlin.coroutines.coroutineContext[EagerStreamResolution] == null) return
+        val ms = android.os.SystemClock.elapsedRealtime() - miMooutCastFirstSearchStartMs
+        MimooutcastDebugLogger.log(appContext, storageManager, "primer tema, +$ms ms: $step")
+    }
+
     private fun sharedResolveLog(line: String) {
         if (manualAnchorActive) {
             MimooutcastDebugLogger.log(appContext, storageManager, line)
@@ -2682,6 +2705,7 @@ class PlayerManager @Inject constructor(
                 // no teníamos red."* No influye en lo que suena; solo
                 // engorda el diccionario de la tarjeta.
                 radioRepository.reconcilePending()
+                logFirstTrackStep("ancla lista y conciliación hecha")
                 // H15 (miMooutCast) -- sesión de ancla manual: SIN
                 // CUPOS, ver el kdoc de `manualAnchorActive` y de
                 // `fetchSimpleManualCandidate()`.
@@ -4805,6 +4829,7 @@ class PlayerManager @Inject constructor(
                 "semillaDécadas/origen=${decadeSeedOrder.size}",
         )
         val searchStartMs = android.os.SystemClock.elapsedRealtime()
+        miMooutCastFirstSearchStartMs = searchStartMs
         // S039 -- el primer tema sí se resuelve en el acto: es el que va
         // a sonar y el tope de 10 s lo mide entero (ver
         // `EagerStreamResolution`).
@@ -5227,6 +5252,23 @@ class PlayerManager @Inject constructor(
                     )
                     return null
                 }
+                // S039 -- log del móvil del 06/12 (Rock + Conocido): con
+                // el diccionario casi agotado, `randomHit()` devuelve un
+                // artista de la ventana cuando no queda otro; el
+                // `continue` de más abajo volvía a pedir lo mismo sin
+                // suspender y el relleno se quedó girando 26 min sin
+                // escribir nada. Si solo quedan artistas de los últimos
+                // 10 temas, el ancla está agotada.
+                // ---
+                // S039 -- only window artists left: anchor exhausted.
+                if (hit.artist.lowercase() in windowLower) {
+                    MimooutcastDebugLogger.log(
+                        appContext, storageManager,
+                        "fetchSimpleManualCandidate(miMooutCast='$anchorLabel') -- en el diccionario " +
+                            "solo quedan artistas de los últimos 10 temas ('${hit.artist}'): ancla agotada",
+                    )
+                    return null
+                }
             } else if (mimooutcastSeedGenre != null && mimooutcastSeedIndex < mimooutcastSeedOrder.size) {
                 // S034 -- mismo mecanismo que la rama de clásica de
                 // arriba, generalizado al resto de géneros desde
@@ -5473,6 +5515,7 @@ class PlayerManager @Inject constructor(
                     continue
                 }
             }
+            logFirstTrackStep("candidato elegido: '$artistName' (enlace validado: ${knownYoutubeId != null})")
             val item = resolveYoutubeCandidate(
                 anchorLabel, artistName, songTitle = knownTitle,
                 expectedDecadeBegin = if (isDecadeOnly || anchor.isClassical) null else anchor.decadeBegin,

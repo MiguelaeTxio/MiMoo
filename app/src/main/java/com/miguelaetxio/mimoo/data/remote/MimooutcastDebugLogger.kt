@@ -31,7 +31,13 @@ object MimooutcastDebugLogger {
     // subir los logs. 2000 líneas cubren ~1 h.
     // ---
     // S038 -- 400 lines lasted ~15 min; 2000 cover ~1 h.
-    private const val MAX_LINES = 2000
+    // S039 -- con la resolución perezosa el relleno ya no espera a
+    // yt-dlp y escribe cientos de líneas por minuto: el log del 06/12
+    // (2.000 líneas) empezaba a las 08:41:19 y había perdido el
+    // arranque de Rock y su primer tema. 10.000 líneas (~2 MB).
+    // ---
+    // S039 -- lazy fill writes hundreds of lines a minute; 10000.
+    private const val MAX_LINES = 10_000
     private const val LOGCAT_TAG = "MiMoo-miMooutCast"
     private const val TRIM_EVERY_WRITES = 200
     @Volatile private var writesSinceTrim = 0
