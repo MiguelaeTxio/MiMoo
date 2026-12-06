@@ -324,3 +324,137 @@ RESUMEN
   géneros ampliados en total: 213
   temas aceptados en total: 4129
   errores de YouTube en esta ejecución: 0
+[20:51:03] Inicio: 130 géneros por ampliar (objetivo 20 temas servidos), modelo gemini-3.5-flash-lite
+[20:53:28] Progreso: 1/130 (0%) -- ETA 311m49s (fin aprox. 02:05:17) -- 'afro trap': propuestos=45 mb_no=0 yt_sin=0 gemini_no=44 aceptados=1
+[20:56:16] Progreso: 2/130 (1%) -- ETA 333m52s (fin aprox. 02:30:09) -- 'algorave': propuestos=45 mb_no=8 yt_sin=26 gemini_no=8 aceptados=3
+[20:58:40] Progreso: 3/130 (2%) -- ETA 322m12s (fin aprox. 02:20:52) -- 'bardcore': propuestos=45 mb_no=4 yt_sin=8 gemini_no=33 aceptados=0
+[21:01:34] Progreso: 4/130 (3%) -- ETA 331m05s (fin aprox. 02:32:39) -- 'biraha': propuestos=45 mb_no=16 yt_sin=20 gemini_no=5 aceptados=4
+[21:04:41] Progreso: 5/130 (3%) -- ETA 340m57s (fin aprox. 02:45:39) -- 'bit music': propuestos=45 mb_no=4 yt_sin=26 gemini_no=9 aceptados=6
+[21:06:57] Progreso: 6/130 (4%) -- ETA 328m38s (fin aprox. 02:35:35) -- 'black midi': propuestos=45 mb_no=0 yt_sin=2 gemini_no=43 aceptados=0
+[21:09:26] Progreso: 7/130 (5%) -- ETA 322m58s (fin aprox. 02:32:24) -- 'bleep techno': propuestos=45 mb_no=0 yt_sin=6 gemini_no=34 aceptados=5
+[21:12:16] Progreso: 8/130 (6%) -- ETA 323m38s (fin aprox. 02:35:55) -- 'bubbling': propuestos=45 mb_no=9 yt_sin=15 gemini_no=13 aceptados=8
+[21:15:11] Progreso: 9/130 (6%) -- ETA 324m21s (fin aprox. 02:39:32) -- 'bulería': propuestos=45 mb_no=4 yt_sin=16 gemini_no=7 aceptados=18
+[21:18:01] Progreso: 10/130 (7%) -- ETA 323m36s (fin aprox. 02:41:37) -- 'celtic electronica': propuestos=45 mb_no=1 yt_sin=20 gemini_no=16 aceptados=8
+[21:20:53] Progreso: 11/130 (8%) -- ETA 322m41s (fin aprox. 02:43:34) -- 'changa tuki': propuestos=45 mb_no=6 yt_sin=25 gemini_no=12 aceptados=2
+[21:23:22] Progreso: 12/130 (9%) -- ETA 317m47s (fin aprox. 02:41:10) -- 'coupé-décalé': propuestos=45 mb_no=6 yt_sin=13 gemini_no=7 aceptados=13
+[21:25:10] Progreso: 13/130 (10%) -- ETA 307m05s (fin aprox. 02:32:16) -- 'crime jazz': propuestos=45 mb_no=2 yt_sin=17 gemini_no=7 aceptados=9
+[21:26:12] Progreso: 14/130 (10%) -- ETA 291m17s (fin aprox. 02:17:30) -- 'dariacore': propuestos=45 mb_no=2 yt_sin=9 gemini_no=5 aceptados=3
+[21:28:54] Progreso: 15/130 (11%) -- ETA 290m08s (fin aprox. 02:19:02) -- 'dark jazz': propuestos=45 mb_no=0 yt_sin=18 gemini_no=12 aceptados=15
+[21:31:51] Progreso: 16/130 (12%) -- ETA 290m41s (fin aprox. 02:22:32) -- 'denpa': propuestos=45 mb_no=13 yt_sin=16 gemini_no=11 aceptados=4
+[21:34:32] Progreso: 17/130 (13%) -- ETA 289m02s (fin aprox. 02:23:35) -- 'fife and drum blues': propuestos=45 mb_no=3 yt_sin=19 gemini_no=18 aceptados=5
+[21:37:22] Progreso: 18/130 (13%) -- ETA 288m11s (fin aprox. 02:25:34) -- 'flashcore': propuestos=45 mb_no=6 yt_sin=21 gemini_no=10 aceptados=8
+[21:39:04] Progreso: 19/130 (14%) -- ETA 280m30s (fin aprox. 02:19:35) -- 'footwork': propuestos=45 mb_no=0 yt_sin=14 gemini_no=6 aceptados=5
+[21:42:09] Progreso: 20/130 (15%) -- ETA 281m02s (fin aprox. 02:23:12) -- 'free tekno': propuestos=45 mb_no=6 yt_sin=14 gemini_no=12 aceptados=13
+[21:45:00] Progreso: 21/130 (16%) -- ETA 280m00s (fin aprox. 02:25:01) -- 'funkot': propuestos=45 mb_no=11 yt_sin=19 gemini_no=9 aceptados=5
+[21:47:16] Progreso: 22/130 (16%) -- ETA 276m00s (fin aprox. 02:23:16) -- 'funktronica': propuestos=45 mb_no=0 yt_sin=3 gemini_no=41 aceptados=1
+[21:49:21] Progreso: 23/130 (17%) -- ETA 271m14s (fin aprox. 02:20:36) -- 'future rave': propuestos=45 mb_no=0 yt_sin=0 gemini_no=42 aceptados=2
+[21:52:06] Progreso: 24/130 (18%) -- ETA 269m39s (fin aprox. 02:21:45) -- 'ghettotech': propuestos=45 mb_no=1 yt_sin=14 gemini_no=29 aceptados=1
+[21:54:57] Progreso: 25/130 (19%) -- ETA 268m21s (fin aprox. 02:23:18) -- 'go-go': propuestos=45 mb_no=9 yt_sin=12 gemini_no=13 aceptados=10
+[21:57:49] Progreso: 26/130 (20%) -- ETA 267m05s (fin aprox. 02:24:54) -- 'gqom': propuestos=45 mb_no=15 yt_sin=14 gemini_no=8 aceptados=8
+[22:00:51] Progreso: 27/130 (20%) -- ETA 266m15s (fin aprox. 02:27:07) -- 'hard drum': propuestos=45 mb_no=1 yt_sin=17 gemini_no=17 aceptados=10
+[22:03:42] Progreso: 28/130 (21%) -- ETA 264m39s (fin aprox. 02:28:22) -- 'hard nrg': propuestos=45 mb_no=3 yt_sin=14 gemini_no=14 aceptados=14
+[22:06:38] Progreso: 29/130 (22%) -- ETA 263m14s (fin aprox. 02:29:52) -- 'hardtekk': propuestos=45 mb_no=7 yt_sin=25 gemini_no=13 aceptados=0
+[22:09:00] Progreso: 30/130 (23%) -- ETA 259m49s (fin aprox. 02:28:50) -- 'hungarian folk': propuestos=45 mb_no=4 yt_sin=18 gemini_no=3 aceptados=9
+[22:11:25] Progreso: 31/130 (23%) -- ETA 256m38s (fin aprox. 02:28:03) -- 'hypertechno': propuestos=45 mb_no=0 yt_sin=1 gemini_no=44 aceptados=0
+[22:13:57] Progreso: 32/130 (24%) -- ETA 253m51s (fin aprox. 02:27:48) -- 'jerk rap': propuestos=45 mb_no=2 yt_sin=6 gemini_no=25 aceptados=12
+[22:16:43] Progreso: 33/130 (25%) -- ETA 251m48s (fin aprox. 02:28:32) -- 'kawaii metal': propuestos=45 mb_no=11 yt_sin=12 gemini_no=19 aceptados=3
+[22:19:44] Progreso: 34/130 (26%) -- ETA 250m24s (fin aprox. 02:30:08) -- 'kuduro': propuestos=45 mb_no=13 yt_sin=13 gemini_no=16 aceptados=3
+[22:22:05] Progreso: 35/130 (26%) -- ETA 247m05s (fin aprox. 02:29:11) -- 'latin disco': propuestos=45 mb_no=0 yt_sin=2 gemini_no=43 aceptados=0
+[22:24:05] Progreso: 36/130 (27%) -- ETA 242m56s (fin aprox. 02:27:01) -- 'latin funk': propuestos=45 mb_no=2 yt_sin=2 gemini_no=41 aceptados=0
+[22:27:11] Progreso: 37/130 (28%) -- ETA 241m37s (fin aprox. 02:28:48) -- 'lento violento': propuestos=45 mb_no=15 yt_sin=16 gemini_no=10 aceptados=4
+[22:29:33] Progreso: 38/130 (29%) -- ETA 238m27s (fin aprox. 02:28:01) -- 'mangue beat': propuestos=45 mb_no=2 yt_sin=8 gemini_no=32 aceptados=3
+[22:32:14] Progreso: 39/130 (30%) -- ETA 236m05s (fin aprox. 02:28:20) -- 'marabi': propuestos=45 mb_no=4 yt_sin=20 gemini_no=9 aceptados=12
+[22:35:22] Progreso: 40/130 (30%) -- ETA 234m42s (fin aprox. 02:30:05) -- 'microsound': propuestos=45 mb_no=2 yt_sin=28 gemini_no=5 aceptados=10
+[22:37:35] Progreso: 41/130 (31%) -- ETA 231m14s (fin aprox. 02:28:49) -- 'neoperreo': propuestos=45 mb_no=0 yt_sin=12 gemini_no=14 aceptados=8
+[22:40:11] Progreso: 42/130 (32%) -- ETA 228m39s (fin aprox. 02:28:50) -- 'nerdcore techno': propuestos=45 mb_no=5 yt_sin=19 gemini_no=5 aceptados=16
+[22:43:19] Progreso: 43/130 (33%) -- ETA 227m07s (fin aprox. 02:30:26) -- 'new mexico music': propuestos=45 mb_no=12 yt_sin=19 gemini_no=9 aceptados=5
+[22:45:54] Progreso: 44/130 (33%) -- ETA 224m27s (fin aprox. 02:30:22) -- 'nortec': propuestos=45 mb_no=2 yt_sin=15 gemini_no=19 aceptados=6
+[22:48:26] Progreso: 45/130 (34%) -- ETA 221m43s (fin aprox. 02:30:10) -- 'nyū myūjikku': propuestos=45 mb_no=15 yt_sin=11 gemini_no=1 aceptados=10
+[22:51:14] Progreso: 46/130 (35%) -- ETA 219m27s (fin aprox. 02:30:42) -- 'néo-trad': propuestos=45 mb_no=13 yt_sin=25 gemini_no=2 aceptados=4
+[22:52:47] Progreso: 47/130 (36%) -- ETA 214m58s (fin aprox. 02:27:45) -- 'orthodox pop': propuestos=45 mb_no=7 yt_sin=12 gemini_no=2 aceptados=8
+[22:55:05] Progreso: 48/130 (36%) -- ETA 211m53s (fin aprox. 02:26:58) -- 'outsider house': propuestos=45 mb_no=1 yt_sin=11 gemini_no=29 aceptados=4
+[22:57:05] Progreso: 49/130 (37%) -- ETA 208m20s (fin aprox. 02:25:26) -- 'p-funk': propuestos=45 mb_no=0 yt_sin=1 gemini_no=8 aceptados=36
+[22:59:34] Progreso: 50/130 (38%) -- ETA 205m37s (fin aprox. 02:25:11) -- 'palingsound': propuestos=45 mb_no=1 yt_sin=7 gemini_no=32 aceptados=5
+[23:02:24] Progreso: 51/130 (39%) -- ETA 203m28s (fin aprox. 02:25:52) -- 'philly club': propuestos=45 mb_no=5 yt_sin=19 gemini_no=21 aceptados=0
+[23:05:12] Progreso: 52/130 (40%) -- ETA 201m12s (fin aprox. 02:26:25) -- 'philly club rap': propuestos=45 mb_no=8 yt_sin=7 gemini_no=18 aceptados=12
+[23:08:01] Progreso: 53/130 (40%) -- ETA 198m59s (fin aprox. 02:27:00) -- 'pop ghazal': propuestos=45 mb_no=6 yt_sin=6 gemini_no=4 aceptados=29
+[23:10:51] Progreso: 54/130 (41%) -- ETA 196m45s (fin aprox. 02:27:37) -- 'pop yeh-yeh': propuestos=45 mb_no=3 yt_sin=20 gemini_no=9 aceptados=13
+[23:13:03] Progreso: 55/130 (42%) -- ETA 193m37s (fin aprox. 02:26:40) -- 'porn groove': propuestos=45 mb_no=3 yt_sin=2 gemini_no=37 aceptados=3
+[23:15:02] Progreso: 56/130 (43%) -- ETA 190m15s (fin aprox. 02:25:17) -- 'progressive soul': propuestos=45 mb_no=0 yt_sin=2 gemini_no=12 aceptados=31
+[23:17:04] Progreso: 57/130 (43%) -- ETA 187m00s (fin aprox. 02:24:05) -- 'proto-punk': propuestos=45 mb_no=0 yt_sin=0 gemini_no=5 aceptados=37
+[23:19:50] Progreso: 58/130 (44%) -- ETA 184m41s (fin aprox. 02:24:32) -- 'punk blues': propuestos=45 mb_no=1 yt_sin=18 gemini_no=2 aceptados=24
+[23:22:15] Progreso: 59/130 (45%) -- ETA 181m57s (fin aprox. 02:24:12) -- 'punk rap': propuestos=45 mb_no=1 yt_sin=3 gemini_no=16 aceptados=25
+[23:25:15] Progreso: 60/130 (46%) -- ETA 179m54s (fin aprox. 02:25:10) -- 'q-pop': propuestos=45 mb_no=12 yt_sin=25 gemini_no=5 aceptados=2
+[23:27:34] Progreso: 61/130 (46%) -- ETA 177m02s (fin aprox. 02:24:36) -- 'ratchet music': propuestos=45 mb_no=1 yt_sin=2 gemini_no=3 aceptados=39
+[23:30:31] Progreso: 62/130 (47%) -- ETA 174m53s (fin aprox. 02:25:25) -- 'rautalanka': propuestos=45 mb_no=8 yt_sin=23 gemini_no=7 aceptados=7
+[23:32:47] Progreso: 63/130 (48%) -- ETA 171m59s (fin aprox. 02:24:47) -- 'red dirt': propuestos=45 mb_no=1 yt_sin=4 gemini_no=11 aceptados=29
+[23:34:48] Progreso: 64/130 (49%) -- ETA 168m51s (fin aprox. 02:23:39) -- 'reggae rock': propuestos=45 mb_no=0 yt_sin=2 gemini_no=1 aceptados=42
+[23:37:26] Progreso: 65/130 (50%) -- ETA 166m23s (fin aprox. 02:23:50) -- 'rhumba': propuestos=45 mb_no=3 yt_sin=3 gemini_no=38 aceptados=1
+[23:40:22] Progreso: 66/130 (50%) -- ETA 164m11s (fin aprox. 02:24:33) -- 'rkt': propuestos=45 mb_no=1 yt_sin=4 gemini_no=20 aceptados=20
+[23:43:06] Progreso: 67/130 (51%) -- ETA 161m46s (fin aprox. 02:24:52) -- 'rock andaluz': propuestos=45 mb_no=2 yt_sin=10 gemini_no=13 aceptados=20
+[23:45:28] Progreso: 68/130 (52%) -- ETA 159m01s (fin aprox. 02:24:30) -- 'rock andino': propuestos=45 mb_no=8 yt_sin=10 gemini_no=7 aceptados=20
+[23:47:30] Progreso: 69/130 (53%) -- ETA 155m59s (fin aprox. 02:23:29) -- 'rock opera': propuestos=45 mb_no=0 yt_sin=1 gemini_no=19 aceptados=25
+[23:50:03] Progreso: 70/130 (53%) -- ETA 153m25s (fin aprox. 02:23:29) -- 'rock urbano': propuestos=45 mb_no=2 yt_sin=3 gemini_no=4 aceptados=36
+[23:52:24] Progreso: 71/130 (54%) -- ETA 150m41s (fin aprox. 02:23:06) -- 'romantic flow': propuestos=45 mb_no=0 yt_sin=4 gemini_no=15 aceptados=26
+[23:54:35] Progreso: 72/130 (55%) -- ETA 147m50s (fin aprox. 02:22:26) -- 'rumba flamenca': propuestos=45 mb_no=0 yt_sin=2 gemini_no=21 aceptados=22
+[23:57:02] Progreso: 73/130 (56%) -- ETA 145m13s (fin aprox. 02:22:15) -- 'salsa choke': propuestos=45 mb_no=3 yt_sin=8 gemini_no=33 aceptados=1
+[23:59:11] Progreso: 74/130 (56%) -- ETA 142m22s (fin aprox. 02:21:34) -- 'salsa dura': propuestos=45 mb_no=3 yt_sin=4 gemini_no=12 aceptados=26
+[00:01:34] Progreso: 75/130 (57%) -- ETA 139m42s (fin aprox. 02:21:17) -- 'salsa romántica': propuestos=45 mb_no=0 yt_sin=2 gemini_no=22 aceptados=21
+[00:03:54] Progreso: 76/130 (58%) -- ETA 137m01s (fin aprox. 02:20:56) -- 'sampledelia': propuestos=45 mb_no=0 yt_sin=4 gemini_no=2 aceptados=38
+[00:06:56] Progreso: 77/130 (59%) -- ETA 134m49s (fin aprox. 02:21:46) -- 'schranz': propuestos=45 mb_no=2 yt_sin=24 gemini_no=4 aceptados=15
+[00:09:57] Progreso: 78/130 (60%) -- ETA 132m36s (fin aprox. 02:22:33) -- 'scottish country dance music': propuestos=45 mb_no=14 yt_sin=29 gemini_no=0 aceptados=2
+[00:13:00] Progreso: 79/130 (60%) -- ETA 130m22s (fin aprox. 02:23:22) -- 'seapunk': propuestos=45 mb_no=0 yt_sin=23 gemini_no=15 aceptados=7
+[00:15:41] Progreso: 80/130 (61%) -- ETA 127m53s (fin aprox. 02:23:35) -- 'sevdalinka': propuestos=45 mb_no=1 yt_sin=13 gemini_no=17 aceptados=14
+[00:18:29] Progreso: 81/130 (62%) -- ETA 125m29s (fin aprox. 02:23:58) -- 'sevillanas': propuestos=45 mb_no=8 yt_sin=14 gemini_no=9 aceptados=14
+[00:21:27] Progreso: 82/130 (63%) -- ETA 123m09s (fin aprox. 02:24:36) -- 'shangaan electro': propuestos=45 mb_no=14 yt_sin=20 gemini_no=6 aceptados=5
+[00:24:16] Progreso: 83/130 (63%) -- ETA 120m44s (fin aprox. 02:25:00) -- 'shibuya-kei': propuestos=45 mb_no=6 yt_sin=10 gemini_no=7 aceptados=22
+[00:27:01] Progreso: 84/130 (64%) -- ETA 118m16s (fin aprox. 02:25:18) -- 'singeli': propuestos=45 mb_no=11 yt_sin=4 gemini_no=26 aceptados=4
+[00:29:31] Progreso: 85/130 (65%) -- ETA 115m39s (fin aprox. 02:25:11) -- 'skiffle': propuestos=45 mb_no=7 yt_sin=12 gemini_no=20 aceptados=6
+[00:31:48] Progreso: 86/130 (66%) -- ETA 112m56s (fin aprox. 02:24:44) -- 'skinhead reggae': propuestos=45 mb_no=0 yt_sin=7 gemini_no=5 aceptados=33
+[00:34:08] Progreso: 87/130 (66%) -- ETA 110m15s (fin aprox. 02:24:23) -- 'slacker rock': propuestos=45 mb_no=0 yt_sin=1 gemini_no=9 aceptados=35
+[00:36:32] Progreso: 88/130 (67%) -- ETA 107m37s (fin aprox. 02:24:09) -- 'slap house': propuestos=45 mb_no=0 yt_sin=2 gemini_no=21 aceptados=22
+[00:39:37] Progreso: 89/130 (68%) -- ETA 105m17s (fin aprox. 02:24:54) -- 'slimepunk': propuestos=45 mb_no=14 yt_sin=11 gemini_no=16 aceptados=4
+[00:41:48] Progreso: 90/130 (69%) -- ETA 102m33s (fin aprox. 02:24:22) -- 'smooth soul': propuestos=45 mb_no=0 yt_sin=0 gemini_no=0 aceptados=45
+[00:43:42] Progreso: 91/130 (70%) -- ETA 99m42s (fin aprox. 02:23:24) -- 'snap': propuestos=45 mb_no=1 yt_sin=2 gemini_no=31 aceptados=10
+[00:46:03] Progreso: 92/130 (70%) -- ETA 97m03s (fin aprox. 02:23:07) -- 'southern metal': propuestos=45 mb_no=0 yt_sin=6 gemini_no=11 aceptados=28
+[00:48:40] Progreso: 93/130 (71%) -- ETA 94m32s (fin aprox. 02:23:12) -- 'southern soul': propuestos=45 mb_no=0 yt_sin=1 gemini_no=1 aceptados=43
+[00:51:16] Progreso: 94/130 (72%) -- ETA 91m59s (fin aprox. 02:23:16) -- 'spacesynth': propuestos=45 mb_no=1 yt_sin=9 gemini_no=17 aceptados=15
+[00:53:42] Progreso: 95/130 (73%) -- ETA 89m23s (fin aprox. 02:23:05) -- 'speed house': propuestos=45 mb_no=0 yt_sin=6 gemini_no=7 aceptados=32
+[00:55:46] Progreso: 96/130 (73%) -- ETA 86m40s (fin aprox. 02:22:26) -- 'stoner rap': propuestos=45 mb_no=0 yt_sin=4 gemini_no=3 aceptados=38
+[00:57:53] Progreso: 97/130 (74%) -- ETA 83m58s (fin aprox. 02:21:52) -- 'stride': propuestos=45 mb_no=0 yt_sin=8 gemini_no=24 aceptados=13
+[01:00:18] Progreso: 98/130 (75%) -- ETA 81m23s (fin aprox. 02:21:41) -- 'stutter house': propuestos=45 mb_no=0 yt_sin=5 gemini_no=38 aceptados=2
+[01:03:03] Progreso: 99/130 (76%) -- ETA 78m54s (fin aprox. 02:21:57) -- 'sundanese pop': propuestos=45 mb_no=14 yt_sin=11 gemini_no=10 aceptados=10
+[01:05:19] Progreso: 100/130 (76%) -- ETA 76m16s (fin aprox. 02:21:35) -- 'sunshine pop': propuestos=45 mb_no=2 yt_sin=4 gemini_no=15 aceptados=24
+[01:07:44] Progreso: 101/130 (77%) -- ETA 73m42s (fin aprox. 02:21:26) -- 'swamp pop': propuestos=45 mb_no=2 yt_sin=12 gemini_no=10 aceptados=21
+[01:10:00] Progreso: 102/130 (78%) -- ETA 71m05s (fin aprox. 02:21:05) -- 'swamp rock': propuestos=45 mb_no=0 yt_sin=2 gemini_no=21 aceptados=22
+[01:11:25] Progreso: 103/130 (79%) -- ETA 68m15s (fin aprox. 02:19:40) -- 't-pop': propuestos=19 mb_no=1 yt_sin=3 gemini_no=6 aceptados=9
+[01:13:39] Progreso: 104/130 (80%) -- ETA 65m39s (fin aprox. 02:19:19) -- 'talking blues': propuestos=45 mb_no=0 yt_sin=4 gemini_no=20 aceptados=21
+[01:16:26] Progreso: 105/130 (80%) -- ETA 63m11s (fin aprox. 02:19:37) -- 'tarantella': propuestos=45 mb_no=12 yt_sin=11 gemini_no=7 aceptados=15
+[01:18:40] Progreso: 106/130 (81%) -- ETA 60m35s (fin aprox. 02:19:16) -- 'teen pop': propuestos=45 mb_no=0 yt_sin=0 gemini_no=7 aceptados=38
+[01:20:45] Progreso: 107/130 (82%) -- ETA 57m58s (fin aprox. 02:18:44) -- 'texas country': propuestos=45 mb_no=2 yt_sin=2 gemini_no=1 aceptados=40
+[01:23:35] Progreso: 108/130 (83%) -- ETA 55m30s (fin aprox. 02:19:06) -- 'timba': propuestos=45 mb_no=4 yt_sin=9 gemini_no=7 aceptados=25
+[01:25:40] Progreso: 109/130 (83%) -- ETA 52m54s (fin aprox. 02:18:34) -- 'toytown pop': propuestos=45 mb_no=0 yt_sin=2 gemini_no=25 aceptados=18
+[01:28:19] Progreso: 110/130 (84%) -- ETA 50m24s (fin aprox. 02:18:43) -- 'trampská hudba': propuestos=45 mb_no=12 yt_sin=15 gemini_no=3 aceptados=15
+[01:30:30] Progreso: 111/130 (85%) -- ETA 47m49s (fin aprox. 02:18:20) -- 'trance metal': propuestos=45 mb_no=1 yt_sin=8 gemini_no=22 aceptados=14
+[01:33:22] Progreso: 112/130 (86%) -- ETA 45m22s (fin aprox. 02:18:44) -- 'tribal guarachero': propuestos=45 mb_no=17 yt_sin=14 gemini_no=5 aceptados=9
+[01:35:33] Progreso: 113/130 (86%) -- ETA 42m48s (fin aprox. 02:18:22) -- 'truck driving country': propuestos=45 mb_no=0 yt_sin=7 gemini_no=11 aceptados=27
+[01:38:15] Progreso: 114/130 (87%) -- ETA 40m18s (fin aprox. 02:18:33) -- 'turkish folk': propuestos=45 mb_no=2 yt_sin=5 gemini_no=18 aceptados=20
+[01:40:52] Progreso: 115/130 (88%) -- ETA 37m48s (fin aprox. 02:18:40) -- 'turntablism': propuestos=45 mb_no=6 yt_sin=8 gemini_no=7 aceptados=24
+[01:43:33] Progreso: 116/130 (89%) -- ETA 35m18s (fin aprox. 02:18:52) -- 'uk funky': propuestos=45 mb_no=5 yt_sin=12 gemini_no=11 aceptados=17
+[01:45:57] Progreso: 117/130 (90%) -- ETA 32m45s (fin aprox. 02:18:43) -- 'uk jackin': propuestos=45 mb_no=1 yt_sin=8 gemini_no=13 aceptados=23
+[01:47:58] Progreso: 118/130 (90%) -- ETA 30m11s (fin aprox. 02:18:10) -- 'urban cowboy': propuestos=45 mb_no=1 yt_sin=0 gemini_no=18 aceptados=26
+[01:50:19] Progreso: 119/130 (91%) -- ETA 27m39s (fin aprox. 02:17:59) -- 'v-pop': propuestos=45 mb_no=5 yt_sin=3 gemini_no=0 aceptados=37
+[01:53:31] Progreso: 120/130 (92%) -- ETA 25m12s (fin aprox. 02:18:43) -- 'vinahouse': propuestos=45 mb_no=15 yt_sin=7 gemini_no=13 aceptados=10
+[01:56:03] Progreso: 121/130 (93%) -- ETA 22m41s (fin aprox. 02:18:44) -- 'visa': propuestos=45 mb_no=1 yt_sin=12 gemini_no=16 aceptados=16
+[01:58:26] Progreso: 122/130 (93%) -- ETA 20m09s (fin aprox. 02:18:36) -- 'visual kei': propuestos=45 mb_no=4 yt_sin=3 gemini_no=2 aceptados=35
+[02:00:21] Progreso: 123/130 (94%) -- ETA 17m36s (fin aprox. 02:17:57) -- 'vocal house': propuestos=45 mb_no=1 yt_sin=1 gemini_no=3 aceptados=40
+[02:02:12] Progreso: 124/130 (95%) -- ETA 15m03s (fin aprox. 02:17:15) -- 'western': propuestos=45 mb_no=0 yt_sin=1 gemini_no=0 aceptados=44
+[02:04:36] Progreso: 125/130 (96%) -- ETA 12m32s (fin aprox. 02:17:08) -- 'western swing': propuestos=45 mb_no=5 yt_sin=7 gemini_no=16 aceptados=17
+[02:07:45] Progreso: 126/130 (96%) -- ETA 10m03s (fin aprox. 02:17:48) -- 'white voice': propuestos=45 mb_no=23 yt_sin=18 gemini_no=1 aceptados=3
+[02:10:15] Progreso: 127/130 (97%) -- ETA 7m32s (fin aprox. 02:17:48) -- 'wonky techno': propuestos=45 mb_no=0 yt_sin=13 gemini_no=7 aceptados=25
+[02:12:09] Progreso: 128/130 (98%) -- ETA 5m01s (fin aprox. 02:17:10) -- 'work song': propuestos=45 mb_no=1 yt_sin=0 gemini_no=30 aceptados=14
+[02:12:09] Tope de tiempo alcanzado: se para y se guarda.
+RESUMEN
+  géneros ampliados en total: 286
+  temas aceptados en total: 5629
+  errores de YouTube en esta ejecución: 0

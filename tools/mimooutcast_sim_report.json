@@ -443,12 +443,12 @@
   "kind": "genre",
   "value": "afro trap",
   "known": false,
-  "linked_available": 26,
-  "served_min": 19,
-  "served_median": 19,
+  "linked_available": 27,
+  "served_min": 20,
+  "served_median": 21,
   "hours_min": 1.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -531,10 +531,10 @@
   "kind": "genre",
   "value": "algorave",
   "known": false,
-  "linked_available": 4,
-  "served_min": 4,
-  "served_median": 4,
-  "hours_min": 0.3,
+  "linked_available": 7,
+  "served_min": 7,
+  "served_median": 7,
+  "hours_min": 0.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -1411,12 +1411,12 @@
   "kind": "genre",
   "value": "biraha",
   "known": false,
-  "linked_available": 0,
-  "served_min": 0,
-  "served_median": 0,
-  "hours_min": 0.0,
+  "linked_available": 4,
+  "served_min": 4,
+  "served_median": 4,
+  "hours_min": 0.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "NO ARRANCA DESDE SEMILLA"
+  "status": "ARRANCA, menos de 1 h desde semilla"
  },
  {
   "kind": "genre",
@@ -1433,12 +1433,12 @@
   "kind": "genre",
   "value": "bit music",
   "known": false,
-  "linked_available": 19,
-  "served_min": 14,
-  "served_median": 14,
-  "hours_min": 0.9,
+  "linked_available": 25,
+  "served_min": 21,
+  "served_median": 21,
+  "hours_min": 1.4,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -1499,12 +1499,12 @@
   "kind": "genre",
   "value": "bleep techno",
   "known": false,
-  "linked_available": 25,
-  "served_min": 17,
-  "served_median": 18,
-  "hours_min": 1.1,
+  "linked_available": 30,
+  "served_min": 22,
+  "served_median": 23,
+  "hours_min": 1.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -1939,12 +1939,12 @@
   "kind": "genre",
   "value": "bubbling",
   "known": false,
-  "linked_available": 11,
-  "served_min": 11,
-  "served_median": 11,
-  "hours_min": 0.7,
+  "linked_available": 19,
+  "served_min": 18,
+  "served_median": 18,
+  "hours_min": 1.2,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -1961,12 +1961,12 @@
   "kind": "genre",
   "value": "bulería",
   "known": false,
-  "linked_available": 26,
-  "served_min": 19,
-  "served_median": 22,
-  "hours_min": 1.3,
+  "linked_available": 44,
+  "served_min": 37,
+  "served_median": 39,
+  "hours_min": 2.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -2071,12 +2071,12 @@
   "kind": "genre",
   "value": "celtic electronica",
   "known": false,
-  "linked_available": 19,
-  "served_min": 16,
-  "served_median": 16,
-  "hours_min": 1.1,
+  "linked_available": 27,
+  "served_min": 23,
+  "served_median": 24,
+  "hours_min": 1.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -2093,10 +2093,10 @@
   "kind": "genre",
   "value": "changa tuki",
   "known": false,
-  "linked_available": 5,
-  "served_min": 5,
-  "served_median": 5,
-  "hours_min": 0.3,
+  "linked_available": 7,
+  "served_min": 7,
+  "served_median": 7,
+  "hours_min": 0.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -2819,12 +2819,12 @@
   "kind": "genre",
   "value": "coupé-décalé",
   "known": false,
-  "linked_available": 17,
-  "served_min": 15,
-  "served_median": 15,
-  "hours_min": 1.0,
+  "linked_available": 30,
+  "served_min": 23,
+  "served_median": 26,
+  "hours_min": 1.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -2863,12 +2863,12 @@
   "kind": "genre",
   "value": "crime jazz",
   "known": false,
-  "linked_available": 23,
-  "served_min": 19,
-  "served_median": 19,
-  "hours_min": 1.3,
+  "linked_available": 32,
+  "served_min": 24,
+  "served_median": 26,
+  "hours_min": 1.6,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -3127,12 +3127,12 @@
   "kind": "genre",
   "value": "dariacore",
   "known": false,
-  "linked_available": 25,
-  "served_min": 19,
-  "served_median": 20,
+  "linked_available": 28,
+  "served_min": 20,
+  "served_median": 22,
   "hours_min": 1.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -3171,12 +3171,12 @@
   "kind": "genre",
   "value": "dark jazz",
   "known": false,
-  "linked_available": 8,
-  "served_min": 7,
-  "served_median": 7,
-  "hours_min": 0.5,
+  "linked_available": 23,
+  "served_min": 17,
+  "served_median": 17,
+  "hours_min": 1.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -3369,12 +3369,12 @@
   "kind": "genre",
   "value": "denpa",
   "known": false,
-  "linked_available": 19,
-  "served_min": 17,
-  "served_median": 17,
-  "hours_min": 1.1,
+  "linked_available": 23,
+  "served_min": 20,
+  "served_median": 20,
+  "hours_min": 1.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -4271,10 +4271,10 @@
   "kind": "genre",
   "value": "fife and drum blues",
   "known": false,
-  "linked_available": 6,
-  "served_min": 4,
-  "served_median": 4,
-  "hours_min": 0.3,
+  "linked_available": 11,
+  "served_min": 8,
+  "served_median": 8,
+  "hours_min": 0.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -4337,12 +4337,12 @@
   "kind": "genre",
   "value": "flashcore",
   "known": false,
-  "linked_available": 11,
-  "served_min": 9,
-  "served_median": 9,
-  "hours_min": 0.6,
+  "linked_available": 19,
+  "served_min": 15,
+  "served_median": 15,
+  "hours_min": 1.0,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -4469,12 +4469,12 @@
   "kind": "genre",
   "value": "footwork",
   "known": false,
-  "linked_available": 28,
-  "served_min": 18,
-  "served_median": 20,
-  "hours_min": 1.2,
+  "linked_available": 33,
+  "served_min": 22,
+  "served_median": 24,
+  "hours_min": 1.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -4557,12 +4557,12 @@
   "kind": "genre",
   "value": "free tekno",
   "known": false,
-  "linked_available": 17,
-  "served_min": 16,
-  "served_median": 16,
-  "hours_min": 1.1,
+  "linked_available": 30,
+  "served_min": 26,
+  "served_median": 27,
+  "hours_min": 1.7,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -4645,10 +4645,10 @@
   "kind": "genre",
   "value": "funkot",
   "known": false,
-  "linked_available": 3,
-  "served_min": 3,
-  "served_median": 3,
-  "hours_min": 0.2,
+  "linked_available": 8,
+  "served_min": 7,
+  "served_median": 7,
+  "hours_min": 0.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -4667,10 +4667,10 @@
   "kind": "genre",
   "value": "funktronica",
   "known": false,
-  "linked_available": 28,
-  "served_min": 18,
-  "served_median": 19,
-  "hours_min": 1.2,
+  "linked_available": 29,
+  "served_min": 19,
+  "served_median": 20,
+  "hours_min": 1.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "DÉBIL (menos de 20 temas)"
  },
@@ -4799,9 +4799,9 @@
   "kind": "genre",
   "value": "future rave",
   "known": false,
-  "linked_available": 7,
-  "served_min": 7,
-  "served_median": 7,
+  "linked_available": 9,
+  "served_min": 8,
+  "served_median": 8,
   "hours_min": 0.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
@@ -4975,12 +4975,12 @@
   "kind": "genre",
   "value": "ghettotech",
   "known": false,
-  "linked_available": 17,
-  "served_min": 14,
-  "served_median": 14,
-  "hours_min": 0.9,
+  "linked_available": 18,
+  "served_min": 15,
+  "served_median": 15,
+  "hours_min": 1.0,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -5063,10 +5063,10 @@
   "kind": "genre",
   "value": "go-go",
   "known": false,
-  "linked_available": 30,
-  "served_min": 20,
-  "served_median": 23,
-  "hours_min": 1.3,
+  "linked_available": 40,
+  "served_min": 30,
+  "served_median": 32,
+  "hours_min": 2.0,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "OK"
  },
@@ -5151,12 +5151,12 @@
   "kind": "genre",
   "value": "gqom",
   "known": false,
-  "linked_available": 13,
-  "served_min": 12,
-  "served_median": 12,
-  "hours_min": 0.8,
+  "linked_available": 21,
+  "served_min": 19,
+  "served_median": 19,
+  "hours_min": 1.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -5305,12 +5305,12 @@
   "kind": "genre",
   "value": "hard drum",
   "known": false,
-  "linked_available": 21,
-  "served_min": 18,
-  "served_median": 19,
-  "hours_min": 1.2,
+  "linked_available": 31,
+  "served_min": 27,
+  "served_median": 28,
+  "hours_min": 1.8,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -5349,10 +5349,10 @@
   "kind": "genre",
   "value": "hard nrg",
   "known": false,
-  "linked_available": 25,
-  "served_min": 20,
-  "served_median": 21,
-  "hours_min": 1.3,
+  "linked_available": 39,
+  "served_min": 32,
+  "served_median": 33,
+  "hours_min": 2.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "OK"
  },
@@ -5789,12 +5789,12 @@
   "kind": "genre",
   "value": "hungarian folk",
   "known": false,
-  "linked_available": 24,
-  "served_min": 18,
-  "served_median": 19,
-  "hours_min": 1.2,
+  "linked_available": 33,
+  "served_min": 22,
+  "served_median": 25,
+  "hours_min": 1.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -6405,12 +6405,12 @@
   "kind": "genre",
   "value": "jerk rap",
   "known": false,
-  "linked_available": 18,
-  "served_min": 13,
-  "served_median": 13,
-  "hours_min": 0.9,
+  "linked_available": 30,
+  "served_min": 24,
+  "served_median": 25,
+  "hours_min": 1.6,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -6581,10 +6581,10 @@
   "kind": "genre",
   "value": "kawaii metal",
   "known": false,
-  "linked_available": 15,
-  "served_min": 10,
-  "served_median": 10,
-  "hours_min": 0.7,
+  "linked_available": 18,
+  "served_min": 12,
+  "served_median": 12,
+  "hours_min": 0.8,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -6669,10 +6669,10 @@
   "kind": "genre",
   "value": "kuduro",
   "known": false,
-  "linked_available": 11,
-  "served_min": 11,
-  "served_median": 11,
-  "hours_min": 0.7,
+  "linked_available": 14,
+  "served_min": 14,
+  "served_median": 14,
+  "hours_min": 0.9,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -6911,10 +6911,10 @@
   "kind": "genre",
   "value": "lento violento",
   "known": false,
-  "linked_available": 36,
-  "served_min": 6,
-  "served_median": 6,
-  "hours_min": 0.4,
+  "linked_available": 40,
+  "served_min": 10,
+  "served_median": 10,
+  "hours_min": 0.7,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -7065,12 +7065,12 @@
   "kind": "genre",
   "value": "mangue beat",
   "known": false,
-  "linked_available": 17,
-  "served_min": 14,
-  "served_median": 14,
-  "hours_min": 0.9,
+  "linked_available": 20,
+  "served_min": 17,
+  "served_median": 17,
+  "hours_min": 1.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -7109,12 +7109,12 @@
   "kind": "genre",
   "value": "marabi",
   "known": false,
-  "linked_available": 18,
-  "served_min": 15,
-  "served_median": 15,
-  "hours_min": 1.0,
+  "linked_available": 30,
+  "served_min": 27,
+  "served_median": 27,
+  "hours_min": 1.8,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -7285,12 +7285,12 @@
   "kind": "genre",
   "value": "microsound",
   "known": false,
-  "linked_available": 21,
-  "served_min": 18,
-  "served_median": 19,
-  "hours_min": 1.2,
+  "linked_available": 31,
+  "served_min": 28,
+  "served_median": 29,
+  "hours_min": 1.9,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -7769,9 +7769,9 @@
   "kind": "genre",
   "value": "neoperreo",
   "known": false,
-  "linked_available": 18,
-  "served_min": 16,
-  "served_median": 16,
+  "linked_available": 26,
+  "served_min": 17,
+  "served_median": 20,
   "hours_min": 1.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "DÉBIL (menos de 20 temas)"
@@ -7813,12 +7813,12 @@
   "kind": "genre",
   "value": "nerdcore techno",
   "known": false,
-  "linked_available": 15,
-  "served_min": 14,
-  "served_median": 14,
-  "hours_min": 0.9,
+  "linked_available": 31,
+  "served_min": 25,
+  "served_median": 25,
+  "hours_min": 1.7,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -7835,10 +7835,10 @@
   "kind": "genre",
   "value": "new mexico music",
   "known": false,
-  "linked_available": 3,
-  "served_min": 3,
-  "served_median": 3,
-  "hours_min": 0.2,
+  "linked_available": 8,
+  "served_min": 8,
+  "served_median": 8,
+  "hours_min": 0.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -7989,10 +7989,10 @@
   "kind": "genre",
   "value": "nortec",
   "known": false,
-  "linked_available": 6,
-  "served_min": 5,
-  "served_median": 5,
-  "hours_min": 0.3,
+  "linked_available": 12,
+  "served_min": 8,
+  "served_median": 8,
+  "hours_min": 0.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -8099,12 +8099,12 @@
   "kind": "genre",
   "value": "nyū myūjikku",
   "known": false,
-  "linked_available": 15,
-  "served_min": 12,
-  "served_median": 12,
-  "hours_min": 0.8,
+  "linked_available": 25,
+  "served_min": 16,
+  "served_median": 18,
+  "hours_min": 1.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -8121,10 +8121,10 @@
   "kind": "genre",
   "value": "néo-trad",
   "known": false,
-  "linked_available": 12,
-  "served_min": 10,
-  "served_median": 10,
-  "hours_min": 0.7,
+  "linked_available": 16,
+  "served_min": 13,
+  "served_median": 13,
+  "hours_min": 0.9,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -8297,12 +8297,12 @@
   "kind": "genre",
   "value": "orthodox pop",
   "known": false,
-  "linked_available": 25,
-  "served_min": 19,
-  "served_median": 20,
-  "hours_min": 1.3,
+  "linked_available": 33,
+  "served_min": 21,
+  "served_median": 25,
+  "hours_min": 1.4,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -8319,10 +8319,10 @@
   "kind": "genre",
   "value": "outsider house",
   "known": false,
-  "linked_available": 10,
-  "served_min": 7,
-  "served_median": 7,
-  "hours_min": 0.5,
+  "linked_available": 14,
+  "served_min": 11,
+  "served_median": 11,
+  "hours_min": 0.7,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -8341,12 +8341,12 @@
   "kind": "genre",
   "value": "p-funk",
   "known": false,
-  "linked_available": 26,
-  "served_min": 19,
-  "served_median": 22,
-  "hours_min": 1.3,
+  "linked_available": 62,
+  "served_min": 52,
+  "served_median": 53,
+  "hours_min": 3.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -8407,10 +8407,10 @@
   "kind": "genre",
   "value": "palingsound",
   "known": false,
-  "linked_available": 21,
-  "served_min": 15,
-  "served_median": 15,
-  "hours_min": 1.0,
+  "linked_available": 26,
+  "served_min": 18,
+  "served_median": 19,
+  "hours_min": 1.2,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "DÉBIL (menos de 20 temas)"
  },
@@ -8495,12 +8495,12 @@
   "kind": "genre",
   "value": "philly club rap",
   "known": false,
-  "linked_available": 17,
-  "served_min": 12,
-  "served_median": 12,
-  "hours_min": 0.8,
+  "linked_available": 29,
+  "served_min": 22,
+  "served_median": 24,
+  "hours_min": 1.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -8671,12 +8671,12 @@
   "kind": "genre",
   "value": "pop ghazal",
   "known": false,
-  "linked_available": 15,
-  "served_min": 9,
-  "served_median": 9,
-  "hours_min": 0.6,
+  "linked_available": 44,
+  "served_min": 33,
+  "served_median": 35,
+  "hours_min": 2.2,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -8737,12 +8737,12 @@
   "kind": "genre",
   "value": "pop yeh-yeh",
   "known": false,
-  "linked_available": 28,
-  "served_min": 18,
-  "served_median": 21,
-  "hours_min": 1.2,
+  "linked_available": 41,
+  "served_min": 31,
+  "served_median": 32,
+  "hours_min": 2.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -8759,10 +8759,10 @@
   "kind": "genre",
   "value": "porn groove",
   "known": false,
-  "linked_available": 4,
-  "served_min": 3,
-  "served_median": 3,
-  "hours_min": 0.2,
+  "linked_available": 7,
+  "served_min": 5,
+  "served_median": 5,
+  "hours_min": 0.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -9089,12 +9089,12 @@
   "kind": "genre",
   "value": "progressive soul",
   "known": false,
-  "linked_available": 4,
-  "served_min": 4,
-  "served_median": 4,
-  "hours_min": 0.3,
+  "linked_available": 35,
+  "served_min": 23,
+  "served_median": 27,
+  "hours_min": 1.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -9111,12 +9111,12 @@
   "kind": "genre",
   "value": "proto-punk",
   "known": false,
-  "linked_available": 10,
-  "served_min": 10,
-  "served_median": 10,
-  "hours_min": 0.7,
+  "linked_available": 47,
+  "served_min": 34,
+  "served_median": 39,
+  "hours_min": 2.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -9265,12 +9265,12 @@
   "kind": "genre",
   "value": "punk blues",
   "known": false,
-  "linked_available": 6,
-  "served_min": 6,
-  "served_median": 6,
-  "hours_min": 0.4,
+  "linked_available": 30,
+  "served_min": 24,
+  "served_median": 25,
+  "hours_min": 1.6,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -9287,12 +9287,12 @@
   "kind": "genre",
   "value": "punk rap",
   "known": false,
-  "linked_available": 4,
-  "served_min": 4,
-  "served_median": 4,
-  "hours_min": 0.3,
+  "linked_available": 29,
+  "served_min": 22,
+  "served_median": 25,
+  "hours_min": 1.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -9331,10 +9331,10 @@
   "kind": "genre",
   "value": "q-pop",
   "known": false,
-  "linked_available": 3,
-  "served_min": 3,
-  "served_median": 3,
-  "hours_min": 0.2,
+  "linked_available": 5,
+  "served_min": 5,
+  "served_median": 5,
+  "hours_min": 0.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -9397,12 +9397,12 @@
   "kind": "genre",
   "value": "ratchet music",
   "known": false,
-  "linked_available": 4,
-  "served_min": 4,
-  "served_median": 4,
-  "hours_min": 0.3,
+  "linked_available": 43,
+  "served_min": 29,
+  "served_median": 35,
+  "hours_min": 1.9,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -9419,10 +9419,10 @@
   "kind": "genre",
   "value": "rautalanka",
   "known": false,
-  "linked_available": 4,
-  "served_min": 4,
-  "served_median": 4,
-  "hours_min": 0.3,
+  "linked_available": 11,
+  "served_min": 10,
+  "served_median": 10,
+  "hours_min": 0.7,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -9463,12 +9463,12 @@
   "kind": "genre",
   "value": "red dirt",
   "known": false,
-  "linked_available": 1,
-  "served_min": 1,
-  "served_median": 1,
-  "hours_min": 0.1,
+  "linked_available": 30,
+  "served_min": 17,
+  "served_median": 20,
+  "hours_min": 1.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -9507,12 +9507,12 @@
   "kind": "genre",
   "value": "reggae rock",
   "known": false,
-  "linked_available": 14,
-  "served_min": 14,
-  "served_median": 14,
-  "hours_min": 0.9,
+  "linked_available": 56,
+  "served_min": 45,
+  "served_median": 47,
+  "hours_min": 3.0,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -9573,9 +9573,9 @@
   "kind": "genre",
   "value": "rhumba",
   "known": false,
-  "linked_available": 1,
-  "served_min": 1,
-  "served_median": 1,
+  "linked_available": 2,
+  "served_min": 2,
+  "served_median": 2,
   "hours_min": 0.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
@@ -9595,10 +9595,10 @@
   "kind": "genre",
   "value": "rkt",
   "known": false,
-  "linked_available": 1,
-  "served_min": 1,
-  "served_median": 1,
-  "hours_min": 0.1,
+  "linked_available": 21,
+  "served_min": 14,
+  "served_median": 14,
+  "hours_min": 0.9,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -9661,12 +9661,12 @@
   "kind": "genre",
   "value": "rock andaluz",
   "known": false,
-  "linked_available": 2,
-  "served_min": 2,
-  "served_median": 2,
-  "hours_min": 0.1,
+  "linked_available": 22,
+  "served_min": 18,
+  "served_median": 18,
+  "hours_min": 1.2,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -9683,12 +9683,12 @@
   "kind": "genre",
   "value": "rock andino",
   "known": false,
-  "linked_available": 6,
-  "served_min": 6,
-  "served_median": 6,
-  "hours_min": 0.4,
+  "linked_available": 26,
+  "served_min": 19,
+  "served_median": 19,
+  "hours_min": 1.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -9705,12 +9705,12 @@
   "kind": "genre",
   "value": "rock opera",
   "known": false,
-  "linked_available": 2,
-  "served_min": 2,
-  "served_median": 2,
-  "hours_min": 0.1,
+  "linked_available": 27,
+  "served_min": 15,
+  "served_median": 17,
+  "hours_min": 1.0,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -9727,12 +9727,12 @@
   "kind": "genre",
   "value": "rock urbano",
   "known": false,
-  "linked_available": 6,
-  "served_min": 6,
-  "served_median": 6,
-  "hours_min": 0.4,
+  "linked_available": 42,
+  "served_min": 35,
+  "served_median": 38,
+  "hours_min": 2.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -9749,12 +9749,12 @@
   "kind": "genre",
   "value": "romantic flow",
   "known": false,
-  "linked_available": 0,
-  "served_min": 0,
-  "served_median": 0,
-  "hours_min": 0.0,
+  "linked_available": 26,
+  "served_min": 16,
+  "served_median": 18,
+  "hours_min": 1.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "NO ARRANCA DESDE SEMILLA"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -9815,12 +9815,12 @@
   "kind": "genre",
   "value": "rumba flamenca",
   "known": false,
-  "linked_available": 6,
-  "served_min": 6,
-  "served_median": 6,
-  "hours_min": 0.4,
+  "linked_available": 28,
+  "served_min": 20,
+  "served_median": 22,
+  "hours_min": 1.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -9881,9 +9881,9 @@
   "kind": "genre",
   "value": "salsa choke",
   "known": false,
-  "linked_available": 4,
-  "served_min": 4,
-  "served_median": 4,
+  "linked_available": 5,
+  "served_min": 5,
+  "served_median": 5,
   "hours_min": 0.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
@@ -9903,12 +9903,12 @@
   "kind": "genre",
   "value": "salsa dura",
   "known": false,
-  "linked_available": 2,
-  "served_min": 2,
-  "served_median": 2,
-  "hours_min": 0.1,
+  "linked_available": 28,
+  "served_min": 25,
+  "served_median": 26,
+  "hours_min": 1.7,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -9925,12 +9925,12 @@
   "kind": "genre",
   "value": "salsa romántica",
   "known": false,
-  "linked_available": 7,
-  "served_min": 7,
-  "served_median": 7,
-  "hours_min": 0.5,
+  "linked_available": 28,
+  "served_min": 20,
+  "served_median": 21,
+  "hours_min": 1.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -9947,12 +9947,12 @@
   "kind": "genre",
   "value": "sampledelia",
   "known": false,
-  "linked_available": 1,
-  "served_min": 1,
-  "served_median": 1,
-  "hours_min": 0.1,
+  "linked_available": 39,
+  "served_min": 27,
+  "served_median": 31,
+  "hours_min": 1.8,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -9991,12 +9991,12 @@
   "kind": "genre",
   "value": "schranz",
   "known": false,
-  "linked_available": 11,
-  "served_min": 11,
-  "served_median": 11,
-  "hours_min": 0.7,
+  "linked_available": 26,
+  "served_min": 23,
+  "served_median": 23,
+  "hours_min": 1.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -10013,10 +10013,10 @@
   "kind": "genre",
   "value": "scottish country dance music",
   "known": false,
-  "linked_available": 1,
-  "served_min": 1,
-  "served_median": 1,
-  "hours_min": 0.1,
+  "linked_available": 3,
+  "served_min": 3,
+  "served_median": 3,
+  "hours_min": 0.2,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -10035,10 +10035,10 @@
   "kind": "genre",
   "value": "seapunk",
   "known": false,
-  "linked_available": 8,
-  "served_min": 8,
-  "served_median": 8,
-  "hours_min": 0.5,
+  "linked_available": 15,
+  "served_min": 14,
+  "served_median": 14,
+  "hours_min": 0.9,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -10057,10 +10057,10 @@
   "kind": "genre",
   "value": "sevdalinka",
   "known": false,
-  "linked_available": 1,
-  "served_min": 1,
-  "served_median": 1,
-  "hours_min": 0.1,
+  "linked_available": 15,
+  "served_min": 12,
+  "served_median": 12,
+  "hours_min": 0.8,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -10079,12 +10079,12 @@
   "kind": "genre",
   "value": "sevillanas",
   "known": false,
-  "linked_available": 6,
-  "served_min": 6,
-  "served_median": 6,
-  "hours_min": 0.4,
+  "linked_available": 20,
+  "served_min": 15,
+  "served_median": 15,
+  "hours_min": 1.0,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -10101,12 +10101,12 @@
   "kind": "genre",
   "value": "shangaan electro",
   "known": false,
-  "linked_available": 0,
-  "served_min": 0,
-  "served_median": 0,
-  "hours_min": 0.0,
+  "linked_available": 5,
+  "served_min": 5,
+  "served_median": 5,
+  "hours_min": 0.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "NO ARRANCA DESDE SEMILLA"
+  "status": "ARRANCA, menos de 1 h desde semilla"
  },
  {
   "kind": "genre",
@@ -10123,12 +10123,12 @@
   "kind": "genre",
   "value": "shibuya-kei",
   "known": false,
-  "linked_available": 7,
-  "served_min": 7,
-  "served_median": 7,
-  "hours_min": 0.5,
+  "linked_available": 29,
+  "served_min": 24,
+  "served_median": 25,
+  "hours_min": 1.6,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -10145,12 +10145,12 @@
   "kind": "genre",
   "value": "singeli",
   "known": false,
-  "linked_available": 0,
-  "served_min": 0,
-  "served_median": 0,
-  "hours_min": 0.0,
+  "linked_available": 4,
+  "served_min": 4,
+  "served_median": 4,
+  "hours_min": 0.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "NO ARRANCA DESDE SEMILLA"
+  "status": "ARRANCA, menos de 1 h desde semilla"
  },
  {
   "kind": "genre",
@@ -10167,10 +10167,10 @@
   "kind": "genre",
   "value": "skiffle",
   "known": false,
-  "linked_available": 4,
-  "served_min": 4,
-  "served_median": 4,
-  "hours_min": 0.3,
+  "linked_available": 10,
+  "served_min": 8,
+  "served_median": 8,
+  "hours_min": 0.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -10189,12 +10189,12 @@
   "kind": "genre",
   "value": "skinhead reggae",
   "known": false,
-  "linked_available": 6,
-  "served_min": 6,
-  "served_median": 6,
-  "hours_min": 0.4,
+  "linked_available": 39,
+  "served_min": 30,
+  "served_median": 31,
+  "hours_min": 2.0,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -10211,12 +10211,12 @@
   "kind": "genre",
   "value": "slacker rock",
   "known": false,
-  "linked_available": 4,
-  "served_min": 4,
-  "served_median": 4,
-  "hours_min": 0.3,
+  "linked_available": 39,
+  "served_min": 26,
+  "served_median": 26,
+  "hours_min": 1.7,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -10233,12 +10233,12 @@
   "kind": "genre",
   "value": "slap house",
   "known": false,
-  "linked_available": 13,
-  "served_min": 13,
-  "served_median": 13,
-  "hours_min": 0.9,
+  "linked_available": 35,
+  "served_min": 28,
+  "served_median": 30,
+  "hours_min": 1.9,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -10255,12 +10255,12 @@
   "kind": "genre",
   "value": "slimepunk",
   "known": false,
-  "linked_available": 0,
-  "served_min": 0,
-  "served_median": 0,
-  "hours_min": 0.0,
+  "linked_available": 4,
+  "served_min": 3,
+  "served_median": 3,
+  "hours_min": 0.2,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "NO ARRANCA DESDE SEMILLA"
+  "status": "ARRANCA, menos de 1 h desde semilla"
  },
  {
   "kind": "genre",
@@ -10343,12 +10343,12 @@
   "kind": "genre",
   "value": "smooth soul",
   "known": false,
-  "linked_available": 15,
-  "served_min": 15,
-  "served_median": 15,
-  "hours_min": 1.0,
+  "linked_available": 60,
+  "served_min": 48,
+  "served_median": 54,
+  "hours_min": 3.2,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -10365,10 +10365,10 @@
   "kind": "genre",
   "value": "snap",
   "known": false,
-  "linked_available": 5,
-  "served_min": 5,
-  "served_median": 5,
-  "hours_min": 0.3,
+  "linked_available": 15,
+  "served_min": 11,
+  "served_median": 11,
+  "hours_min": 0.7,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -10519,12 +10519,12 @@
   "kind": "genre",
   "value": "southern metal",
   "known": false,
-  "linked_available": 1,
-  "served_min": 1,
-  "served_median": 1,
-  "hours_min": 0.1,
+  "linked_available": 29,
+  "served_min": 17,
+  "served_median": 19,
+  "hours_min": 1.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -10563,12 +10563,12 @@
   "kind": "genre",
   "value": "southern soul",
   "known": false,
-  "linked_available": 4,
-  "served_min": 4,
-  "served_median": 4,
-  "hours_min": 0.3,
+  "linked_available": 47,
+  "served_min": 37,
+  "served_median": 39,
+  "hours_min": 2.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -10585,10 +10585,10 @@
   "kind": "genre",
   "value": "spacesynth",
   "known": false,
-  "linked_available": 2,
-  "served_min": 2,
-  "served_median": 2,
-  "hours_min": 0.1,
+  "linked_available": 17,
+  "served_min": 11,
+  "served_median": 11,
+  "hours_min": 0.7,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -10607,12 +10607,12 @@
   "kind": "genre",
   "value": "speed house",
   "known": false,
-  "linked_available": 3,
-  "served_min": 3,
-  "served_median": 3,
-  "hours_min": 0.2,
+  "linked_available": 35,
+  "served_min": 27,
+  "served_median": 29,
+  "hours_min": 1.8,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -10673,12 +10673,12 @@
   "kind": "genre",
   "value": "stoner rap",
   "known": false,
-  "linked_available": 4,
-  "served_min": 4,
-  "served_median": 4,
-  "hours_min": 0.3,
+  "linked_available": 42,
+  "served_min": 32,
+  "served_median": 33,
+  "hours_min": 2.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -10695,12 +10695,12 @@
   "kind": "genre",
   "value": "stride",
   "known": false,
-  "linked_available": 9,
-  "served_min": 9,
-  "served_median": 9,
-  "hours_min": 0.6,
+  "linked_available": 22,
+  "served_min": 17,
+  "served_median": 18,
+  "hours_min": 1.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -10717,9 +10717,9 @@
   "kind": "genre",
   "value": "stutter house",
   "known": false,
-  "linked_available": 16,
-  "served_min": 16,
-  "served_median": 16,
+  "linked_available": 18,
+  "served_min": 17,
+  "served_median": 17,
   "hours_min": 1.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "DÉBIL (menos de 20 temas)"
@@ -10739,12 +10739,12 @@
   "kind": "genre",
   "value": "sundanese pop",
   "known": false,
-  "linked_available": 0,
-  "served_min": 0,
-  "served_median": 0,
-  "hours_min": 0.0,
+  "linked_available": 10,
+  "served_min": 8,
+  "served_median": 8,
+  "hours_min": 0.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "NO ARRANCA DESDE SEMILLA"
+  "status": "ARRANCA, menos de 1 h desde semilla"
  },
  {
   "kind": "genre",
@@ -10761,12 +10761,12 @@
   "kind": "genre",
   "value": "sunshine pop",
   "known": false,
-  "linked_available": 12,
-  "served_min": 12,
-  "served_median": 12,
-  "hours_min": 0.8,
+  "linked_available": 36,
+  "served_min": 28,
+  "served_median": 30,
+  "hours_min": 1.9,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -10805,12 +10805,12 @@
   "kind": "genre",
   "value": "swamp pop",
   "known": false,
-  "linked_available": 1,
-  "served_min": 1,
-  "served_median": 1,
-  "hours_min": 0.1,
+  "linked_available": 22,
+  "served_min": 16,
+  "served_median": 17,
+  "hours_min": 1.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -10827,12 +10827,12 @@
   "kind": "genre",
   "value": "swamp rock",
   "known": false,
-  "linked_available": 6,
-  "served_min": 6,
-  "served_median": 6,
-  "hours_min": 0.4,
+  "linked_available": 28,
+  "served_min": 23,
+  "served_median": 25,
+  "hours_min": 1.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -10981,12 +10981,12 @@
   "kind": "genre",
   "value": "t-pop",
   "known": false,
-  "linked_available": 8,
-  "served_min": 8,
-  "served_median": 8,
-  "hours_min": 0.5,
+  "linked_available": 17,
+  "served_min": 17,
+  "served_median": 17,
+  "hours_min": 1.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -11003,12 +11003,12 @@
   "kind": "genre",
   "value": "talking blues",
   "known": false,
-  "linked_available": 1,
-  "served_min": 1,
-  "served_median": 1,
-  "hours_min": 0.1,
+  "linked_available": 22,
+  "served_min": 16,
+  "served_median": 17,
+  "hours_min": 1.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -11025,10 +11025,10 @@
   "kind": "genre",
   "value": "tarantella",
   "known": false,
-  "linked_available": 1,
-  "served_min": 1,
-  "served_median": 1,
-  "hours_min": 0.1,
+  "linked_available": 16,
+  "served_min": 10,
+  "served_median": 10,
+  "hours_min": 0.7,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -11091,12 +11091,12 @@
   "kind": "genre",
   "value": "teen pop",
   "known": false,
-  "linked_available": 2,
-  "served_min": 2,
-  "served_median": 2,
-  "hours_min": 0.1,
+  "linked_available": 40,
+  "served_min": 27,
+  "served_median": 29,
+  "hours_min": 1.8,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -11135,12 +11135,12 @@
   "kind": "genre",
   "value": "texas country",
   "known": false,
-  "linked_available": 18,
-  "served_min": 18,
-  "served_median": 18,
-  "hours_min": 1.2,
+  "linked_available": 58,
+  "served_min": 46,
+  "served_median": 52,
+  "hours_min": 3.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -11179,12 +11179,12 @@
   "kind": "genre",
   "value": "timba",
   "known": false,
-  "linked_available": 11,
-  "served_min": 11,
-  "served_median": 11,
-  "hours_min": 0.7,
+  "linked_available": 36,
+  "served_min": 31,
+  "served_median": 32,
+  "hours_min": 2.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -11201,10 +11201,10 @@
   "kind": "genre",
   "value": "toytown pop",
   "known": false,
-  "linked_available": 1,
-  "served_min": 1,
-  "served_median": 1,
-  "hours_min": 0.1,
+  "linked_available": 19,
+  "served_min": 13,
+  "served_median": 13,
+  "hours_min": 0.9,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -11267,10 +11267,10 @@
   "kind": "genre",
   "value": "trampská hudba",
   "known": false,
-  "linked_available": 2,
-  "served_min": 2,
-  "served_median": 2,
-  "hours_min": 0.1,
+  "linked_available": 17,
+  "served_min": 12,
+  "served_median": 12,
+  "hours_min": 0.8,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -11311,12 +11311,12 @@
   "kind": "genre",
   "value": "trance metal",
   "known": false,
-  "linked_available": 6,
-  "served_min": 6,
-  "served_median": 6,
-  "hours_min": 0.4,
+  "linked_available": 20,
+  "served_min": 15,
+  "served_median": 15,
+  "hours_min": 1.0,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -11377,10 +11377,10 @@
   "kind": "genre",
   "value": "tribal guarachero",
   "known": false,
-  "linked_available": 1,
-  "served_min": 1,
-  "served_median": 1,
-  "hours_min": 0.1,
+  "linked_available": 10,
+  "served_min": 7,
+  "served_median": 7,
+  "hours_min": 0.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -11443,12 +11443,12 @@
   "kind": "genre",
   "value": "truck driving country",
   "known": false,
-  "linked_available": 3,
-  "served_min": 3,
-  "served_median": 3,
-  "hours_min": 0.2,
+  "linked_available": 30,
+  "served_min": 23,
+  "served_median": 25,
+  "hours_min": 1.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -11465,12 +11465,12 @@
   "kind": "genre",
   "value": "turkish folk",
   "known": false,
-  "linked_available": 6,
-  "served_min": 6,
-  "served_median": 6,
-  "hours_min": 0.4,
+  "linked_available": 26,
+  "served_min": 20,
+  "served_median": 20,
+  "hours_min": 1.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -11509,12 +11509,12 @@
   "kind": "genre",
   "value": "turntablism",
   "known": false,
-  "linked_available": 15,
-  "served_min": 15,
-  "served_median": 15,
-  "hours_min": 1.0,
+  "linked_available": 39,
+  "served_min": 37,
+  "served_median": 38,
+  "hours_min": 2.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -11531,12 +11531,12 @@
   "kind": "genre",
   "value": "uk funky",
   "known": false,
-  "linked_available": 14,
-  "served_min": 14,
-  "served_median": 14,
-  "hours_min": 0.9,
+  "linked_available": 31,
+  "served_min": 28,
+  "served_median": 28,
+  "hours_min": 1.9,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -11575,12 +11575,12 @@
   "kind": "genre",
   "value": "uk jackin",
   "known": false,
-  "linked_available": 5,
-  "served_min": 5,
-  "served_median": 5,
-  "hours_min": 0.3,
+  "linked_available": 28,
+  "served_min": 24,
+  "served_median": 26,
+  "hours_min": 1.6,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -11619,12 +11619,12 @@
   "kind": "genre",
   "value": "urban cowboy",
   "known": false,
-  "linked_available": 6,
-  "served_min": 6,
-  "served_median": 6,
-  "hours_min": 0.4,
+  "linked_available": 32,
+  "served_min": 24,
+  "served_median": 25,
+  "hours_min": 1.6,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -11641,12 +11641,12 @@
   "kind": "genre",
   "value": "v-pop",
   "known": false,
-  "linked_available": 4,
-  "served_min": 4,
-  "served_median": 4,
-  "hours_min": 0.3,
+  "linked_available": 41,
+  "served_min": 31,
+  "served_median": 32,
+  "hours_min": 2.1,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -11707,12 +11707,12 @@
   "kind": "genre",
   "value": "vinahouse",
   "known": false,
-  "linked_available": 0,
-  "served_min": 0,
-  "served_median": 0,
-  "hours_min": 0.0,
+  "linked_available": 10,
+  "served_min": 9,
+  "served_median": 9,
+  "hours_min": 0.6,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "NO ARRANCA DESDE SEMILLA"
+  "status": "ARRANCA, menos de 1 h desde semilla"
  },
  {
   "kind": "genre",
@@ -11729,12 +11729,12 @@
   "kind": "genre",
   "value": "visa",
   "known": false,
-  "linked_available": 17,
-  "served_min": 17,
-  "served_median": 17,
-  "hours_min": 1.1,
+  "linked_available": 33,
+  "served_min": 29,
+  "served_median": 30,
+  "hours_min": 1.9,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -11751,12 +11751,12 @@
   "kind": "genre",
   "value": "visual kei",
   "known": false,
-  "linked_available": 11,
-  "served_min": 11,
-  "served_median": 11,
-  "hours_min": 0.7,
+  "linked_available": 46,
+  "served_min": 34,
+  "served_median": 37,
+  "hours_min": 2.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -11773,12 +11773,12 @@
   "kind": "genre",
   "value": "vocal house",
   "known": false,
-  "linked_available": 4,
-  "served_min": 4,
-  "served_median": 4,
-  "hours_min": 0.3,
+  "linked_available": 44,
+  "served_min": 38,
+  "served_median": 40,
+  "hours_min": 2.5,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -11861,12 +11861,12 @@
   "kind": "genre",
   "value": "western",
   "known": false,
-  "linked_available": 15,
-  "served_min": 15,
-  "served_median": 15,
-  "hours_min": 1.0,
+  "linked_available": 59,
+  "served_min": 49,
+  "served_median": 53,
+  "hours_min": 3.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "DÉBIL (menos de 20 temas)"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -11883,12 +11883,12 @@
   "kind": "genre",
   "value": "western swing",
   "known": false,
-  "linked_available": 8,
-  "served_min": 8,
-  "served_median": 8,
-  "hours_min": 0.5,
+  "linked_available": 25,
+  "served_min": 18,
+  "served_median": 19,
+  "hours_min": 1.2,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "DÉBIL (menos de 20 temas)"
  },
  {
   "kind": "genre",
@@ -11905,10 +11905,10 @@
   "kind": "genre",
   "value": "white voice",
   "known": false,
-  "linked_available": 1,
-  "served_min": 1,
-  "served_median": 1,
-  "hours_min": 0.1,
+  "linked_available": 4,
+  "served_min": 3,
+  "served_median": 3,
+  "hours_min": 0.2,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
   "status": "ARRANCA, menos de 1 h desde semilla"
  },
@@ -11949,12 +11949,12 @@
   "kind": "genre",
   "value": "wonky techno",
   "known": false,
-  "linked_available": 3,
-  "served_min": 3,
-  "served_median": 3,
-  "hours_min": 0.2,
+  "linked_available": 28,
+  "served_min": 20,
+  "served_median": 22,
+  "hours_min": 1.3,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "ARRANCA, menos de 1 h desde semilla"
+  "status": "OK"
  },
  {
   "kind": "genre",
@@ -11971,12 +11971,12 @@
   "kind": "genre",
   "value": "work song",
   "known": false,
-  "linked_available": 0,
-  "served_min": 0,
-  "served_median": 0,
-  "hours_min": 0.0,
+  "linked_available": 14,
+  "served_min": 10,
+  "served_median": 10,
+  "hours_min": 0.7,
   "then": "búsqueda en vivo (MusicBrainz + YouTube)",
-  "status": "NO ARRANCA DESDE SEMILLA"
+  "status": "ARRANCA, menos de 1 h desde semilla"
  },
  {
   "kind": "genre",
