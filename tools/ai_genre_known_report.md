@@ -1,6 +1,6 @@
 # Criterio «conocido» en la semilla de géneros (S039, punto 4)
 
-Generado: 2026-12-06 05:37. Enlaces: 22510; conocidos: 11437 (50%).
+Generado: 2026-12-06 06:51. Enlaces: 22627; conocidos: 11511 (50%).
 
 | Género | Enlaces | Conocidos | % | Sin juzgar |
 |---|---|---|---|---|
@@ -416,7 +416,7 @@ Generado: 2026-12-06 05:37. Enlaces: 22510; conocidos: 11437 (50%).
 | punk blues | 30 | 15 | 50 | 0 |
 | punk rap | 29 | 19 | 65 | 0 |
 | punk rock | 75 | 18 | 24 | 0 |
-| q-pop | 9 | 4 | 44 | 0 |
+| q-pop | 14 | 7 | 50 | 0 |
 | quiet storm | 22 | 14 | 63 | 0 |
 | r&b | 63 | 36 | 57 | 0 |
 | ratchet music | 43 | 23 | 53 | 0 |
@@ -427,8 +427,8 @@ Generado: 2026-12-06 05:37. Enlaces: 22510; conocidos: 11437 (50%).
 | reggae rock | 56 | 28 | 50 | 0 |
 | reggae-pop | 26 | 11 | 42 | 0 |
 | reggaeton | 53 | 41 | 77 | 0 |
-| rhumba | 2 | 1 | 50 | 0 |
-| rkt | 27 | 21 | 77 | 0 |
+| rhumba | 8 | 6 | 75 | 0 |
+| rkt | 28 | 22 | 78 | 0 |
 | rock | 78 | 21 | 26 | 0 |
 | rock and roll | 78 | 27 | 34 | 0 |
 | rock andaluz | 28 | 21 | 75 | 0 |
@@ -441,24 +441,24 @@ Generado: 2026-12-06 05:37. Enlaces: 22510; conocidos: 11437 (50%).
 | rumba flamenca | 28 | 26 | 92 | 0 |
 | russian chanson | 25 | 20 | 80 | 0 |
 | salsa | 53 | 37 | 69 | 0 |
-| salsa choke | 11 | 6 | 54 | 0 |
+| salsa choke | 13 | 8 | 61 | 0 |
 | salsa dura | 28 | 25 | 89 | 0 |
 | salsa romántica | 28 | 16 | 57 | 0 |
 | sampledelia | 39 | 23 | 58 | 0 |
 | schlager | 96 | 47 | 48 | 0 |
 | schranz | 26 | 15 | 57 | 0 |
-| scottish country dance music | 4 | 1 | 25 | 0 |
-| seapunk | 22 | 10 | 45 | 0 |
-| sevdalinka | 29 | 21 | 72 | 0 |
+| scottish country dance music | 8 | 5 | 62 | 0 |
+| seapunk | 28 | 15 | 53 | 0 |
+| sevdalinka | 41 | 29 | 70 | 0 |
 | sevillanas | 27 | 20 | 74 | 0 |
-| shangaan electro | 6 | 3 | 50 | 0 |
+| shangaan electro | 8 | 4 | 50 | 0 |
 | shibuya-kei | 29 | 19 | 65 | 0 |
 | singeli | 5 | 5 | 100 | 0 |
-| skiffle | 13 | 9 | 69 | 0 |
+| skiffle | 15 | 10 | 66 | 0 |
 | skinhead reggae | 39 | 32 | 82 | 0 |
 | slacker rock | 39 | 25 | 64 | 0 |
 | slap house | 35 | 27 | 77 | 0 |
-| slimepunk | 6 | 1 | 16 | 0 |
+| slimepunk | 9 | 1 | 11 | 0 |
 | slowcore | 43 | 15 | 34 | 0 |
 | sludge metal | 66 | 9 | 13 | 0 |
 | smooth jazz | 40 | 24 | 60 | 0 |
@@ -479,8 +479,8 @@ Generado: 2026-12-06 05:37. Enlaces: 22510; conocidos: 11437 (50%).
 | stoner metal | 84 | 14 | 16 | 0 |
 | stoner rap | 42 | 33 | 78 | 0 |
 | stride | 32 | 18 | 56 | 0 |
-| stutter house | 22 | 18 | 81 | 0 |
-| sundanese pop | 14 | 10 | 71 | 0 |
+| stutter house | 29 | 24 | 82 | 0 |
+| sundanese pop | 22 | 15 | 68 | 0 |
 | sunshine pop | 36 | 22 | 61 | 0 |
 | surf | 35 | 16 | 45 | 0 |
 | swamp pop | 33 | 25 | 75 | 0 |
@@ -493,7 +493,7 @@ Generado: 2026-12-06 05:37. Enlaces: 22510; conocidos: 11437 (50%).
 | synthwave | 87 | 19 | 21 | 0 |
 | t-pop | 41 | 29 | 70 | 0 |
 | talking blues | 55 | 36 | 65 | 0 |
-| tarantella | 29 | 17 | 58 | 0 |
+| tarantella | 39 | 22 | 56 | 0 |
 | tech house | 65 | 29 | 44 | 0 |
 | techno | 50 | 9 | 18 | 0 |
 | teen pop | 40 | 37 | 92 | 0 |
@@ -509,7 +509,7 @@ Generado: 2026-12-06 05:37. Enlaces: 22510; conocidos: 11437 (50%).
 | trance metal | 35 | 22 | 62 | 0 |
 | trap | 77 | 28 | 36 | 0 |
 | trap edm | 25 | 18 | 72 | 0 |
-| tribal guarachero | 16 | 10 | 62 | 0 |
+| tribal guarachero | 29 | 10 | 34 | 0 |
 | tribal house | 35 | 22 | 62 | 0 |
 | tropical house | 32 | 23 | 71 | 0 |
 | truck driving country | 30 | 27 | 90 | 0 |
@@ -524,7 +524,7 @@ Generado: 2026-12-06 05:37. Enlaces: 22510; conocidos: 11437 (50%).
 | v-pop | 41 | 34 | 82 | 0 |
 | vaporwave | 77 | 17 | 22 | 0 |
 | viking metal | 47 | 18 | 38 | 0 |
-| vinahouse | 10 | 7 | 70 | 0 |
+| vinahouse | 13 | 9 | 69 | 0 |
 | visa | 33 | 22 | 66 | 0 |
 | visual kei | 46 | 23 | 50 | 0 |
 | vocal house | 44 | 40 | 90 | 0 |
@@ -533,10 +533,10 @@ Generado: 2026-12-06 05:37. Enlaces: 22510; conocidos: 11437 (50%).
 | west coast hip hop | 48 | 27 | 56 | 0 |
 | western | 59 | 41 | 69 | 0 |
 | western swing | 34 | 23 | 67 | 0 |
-| white voice | 5 | 4 | 80 | 0 |
+| white voice | 6 | 5 | 83 | 0 |
 | witch house | 49 | 7 | 14 | 0 |
 | wonky techno | 57 | 47 | 82 | 0 |
-| work song | 23 | 14 | 60 | 0 |
-| yodeling | 17 | 13 | 76 | 0 |
+| work song | 50 | 35 | 70 | 0 |
+| yodeling | 22 | 17 | 77 | 0 |
 | yé-yé | 21 | 7 | 33 | 0 |
 | zolo | 50 | 33 | 66 | 0 |
