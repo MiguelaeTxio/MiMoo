@@ -1,0 +1,37 @@
+alternative metal|Red Hot Chili Peppers
+aor|竹内まりや
+baroque pop|Frank Sinatra
+baroque pop|Madonna
+blue-eyed soul|Eagles
+blues|Aerosmith
+bongo flava|Bonga
+bounce|Timmy Trumpet
+bounce|Will Sparks
+celtic|boygenius
+breakbeat|Pizzicato Five
+abstract hip hop|Asa
+acoustic rock|Estas Tonne
+acoustic rock|Evelyne Gallet
+contemporary country|Dionne Warwick
+contemporary country|Chris Tomlin
+contemporary christian|Rascal Flatts
+doo-wop|Ella Fitzgerald
+grime|James Corden
+electro latino|Michel Teló
+house|Leona Lewis
+jazz|Alison Brown
+k-pop|Dua Lipa
+new wave|Death in June
+northern soul|The Pretenders
+nu disco|Emarosa
+pop rap|Toro y Moi
+progressive house|Sarah McLachlan
+punk rap|Lord of the Lost
+reggaeton|Demi Lovato
+reggaeton|Era Istrefi
+stoner rap|Bruno Mars
+stutter house|A$AP Rocky
+stutter house|Baxter Dury
+tropical house|Imagine Dragons
+urban cowboy|Diplo
+urban cowboy|Kylie Minogue

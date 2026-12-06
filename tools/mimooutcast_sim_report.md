@@ -1,15 +1,15 @@
 # Simulación de la cascada de miMooutCast (S039)
 
-Generado: 2026-12-06 11:25. Combinaciones: 1096.
+Generado: 2026-12-06 13:52. Combinaciones: 1096.
 
 Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo el tope de 10 s) antes de caer en búsqueda en vivo; peor de varios barajados. 1 h = 15 temas.
 
 | Estado | Combinaciones |
 |---|---|
-| ARRANCA, menos de 1 h desde semilla | 174 |
-| DÉBIL (menos de 20 temas) | 155 |
+| ARRANCA, menos de 1 h desde semilla | 175 |
+| DÉBIL (menos de 20 temas) | 156 |
 | NO ARRANCA DESDE SEMILLA | 2 |
-| OK | 765 |
+| OK | 763 |
 
 ## Décadas
 
@@ -49,8 +49,8 @@ Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo 
 
 | Ancla | Conocido | Con enlace | Temas desde semilla (peor) | Horas | Después | Estado |
 |---|---|---|---|---|---|---|
-| Blues | no | 66 | 66 | 4.4 | búsqueda en vivo (MusicBrainz + YouTube) | OK |
-| Blues | sí | 74 | 34 | 2.3 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | OK |
+| Blues | no | 66 | 65 | 4.3 | búsqueda en vivo (MusicBrainz + YouTube) | OK |
+| Blues | sí | 74 | 33 | 2.2 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | OK |
 | Clásica | no | 97 | 81 | 5.4 | búsqueda en vivo (MusicBrainz + YouTube) | OK |
 | Clásica | sí | 108 | 82 | 5.5 | diccionario de clásica conocida (sin enlace) | OK |
 | Country | no | 80 | 80 | 5.3 | búsqueda en vivo (MusicBrainz + YouTube) | OK |
@@ -69,11 +69,11 @@ Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo 
 | Funk | sí | 99 | 40 | 2.7 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | OK |
 | Hip Hop | no | 92 | 92 | 6.1 | búsqueda en vivo (MusicBrainz + YouTube) | OK |
 | Hip Hop | sí | 201 | 98 | 6.5 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | OK |
-| House | no | 74 | 74 | 4.9 | búsqueda en vivo (MusicBrainz + YouTube) | OK |
-| House | sí | 102 | 45 | 3.0 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | OK |
+| House | no | 74 | 73 | 4.9 | búsqueda en vivo (MusicBrainz + YouTube) | OK |
+| House | sí | 102 | 44 | 2.9 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | OK |
 | Rock indie | no | 84 | 84 | 5.6 | búsqueda en vivo (MusicBrainz + YouTube) | OK |
 | Rock indie | sí | 153 | 92 | 6.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | OK |
-| Jazz | no | 69 | 69 | 4.6 | búsqueda en vivo (MusicBrainz + YouTube) | OK |
+| Jazz | no | 69 | 68 | 4.5 | búsqueda en vivo (MusicBrainz + YouTube) | OK |
 | Jazz | sí | 146 | 51 | 3.4 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | OK |
 | Latina | no | 69 | 69 | 4.6 | búsqueda en vivo (MusicBrainz + YouTube) | OK |
 | Latina | sí | 402 | 288 | 19.2 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | OK |
@@ -89,8 +89,8 @@ Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo 
 | R&B | sí | 190 | 107 | 7.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | OK |
 | Reggae | no | 78 | 78 | 5.2 | búsqueda en vivo (MusicBrainz + YouTube) | OK |
 | Reggae | sí | 70 | 49 | 3.3 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | OK |
-| Reggaetón | no | 53 | 53 | 3.5 | búsqueda en vivo (MusicBrainz + YouTube) | OK |
-| Reggaetón | sí | 143 | 91 | 6.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | OK |
+| Reggaetón | no | 53 | 51 | 3.4 | búsqueda en vivo (MusicBrainz + YouTube) | OK |
+| Reggaetón | sí | 143 | 89 | 5.9 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | OK |
 | Rock | no | 78 | 78 | 5.2 | búsqueda en vivo (MusicBrainz + YouTube) | OK |
 | Rock | sí | 616 | 364 | 24.3 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | OK |
 | Salsa | no | 53 | 53 | 3.5 | búsqueda en vivo (MusicBrainz + YouTube) | OK |
@@ -130,7 +130,7 @@ Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo 
 | Black Midi | no | 5 | 2 | 0.1 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Black Midi | sí | 3 | 2 | 0.1 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Boogie-woogie | sí | 15 | 14 | 0.9 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
-| Bounce | sí | 12 | 11 | 0.7 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
+| Bounce | sí | 12 | 9 | 0.6 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | British Rhythm & Blues | sí | 27 | 10 | 0.7 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Broken Beat | sí | 12 | 12 | 0.8 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Bubbling | sí | 11 | 10 | 0.7 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
@@ -222,7 +222,7 @@ Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo 
 | New Mexico Music | sí | 5 | 5 | 0.3 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Nortec | no | 19 | 12 | 0.8 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Nortec | sí | 14 | 9 | 0.6 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
-| Northern Soul | sí | 12 | 11 | 0.7 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
+| Northern Soul | sí | 12 | 10 | 0.7 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Néo-trad | sí | 10 | 8 | 0.5 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Occult Rock | sí | 12 | 12 | 0.8 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Pagan Folk | sí | 6 | 6 | 0.4 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
@@ -237,7 +237,7 @@ Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo 
 | Psybient | sí | 14 | 14 | 0.9 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Pub Rock | sí | 15 | 12 | 0.8 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Punk Blues | sí | 18 | 13 | 0.9 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
-| Punk Rap | sí | 18 | 14 | 0.9 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
+| Punk Rap | sí | 18 | 13 | 0.9 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Q-pop | no | 14 | 13 | 0.9 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Q-pop | sí | 7 | 7 | 0.5 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Rhumba | no | 8 | 7 | 0.5 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
@@ -273,6 +273,7 @@ Temas desde semilla = temas que se sirven con enlace ya validado (arrancan bajo 
 | Tribal Guarachero | sí | 10 | 7 | 0.5 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Turkish Pop | sí | 12 | 12 | 0.8 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Uk Funky | sí | 17 | 13 | 0.9 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
+| Urban Cowboy | sí | 20 | 14 | 0.9 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Vinahouse | no | 13 | 12 | 0.8 | búsqueda en vivo (MusicBrainz + YouTube) | ARRANCA, menos de 1 h desde semilla |
 | Vinahouse | sí | 9 | 9 | 0.6 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
 | Wave | sí | 14 | 14 | 0.9 | diccionario de éxitos sin enlace (búsqueda en YouTube), luego se agota | ARRANCA, menos de 1 h desde semilla |
