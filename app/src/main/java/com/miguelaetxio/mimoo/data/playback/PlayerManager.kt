@@ -30,7 +30,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -4828,6 +4827,43 @@ class PlayerManager @Inject constructor(
             "inicio miMooutCast '$displayLabel' conocidoEnEspaña=$requireKnownInSpain " +
                 "semillaDécadas/origen=${decadeSeedOrder.size}",
         )
+        // S039 -- ARRANQUE DESDE LA LISTA PREHECHA. Miguel Ángel, 06/12:
+        // *"si no somos capaces de poner un tema en 10 segundos con
+        // listas predefinidas [...] Dije que para ser rápidos, que
+        // hiciéramos listas prehechas y la pusiéramos en modo
+        // aleatorio [...] y ya, a raíz de ahí vamos buscando lo que
+        // sea, en los 2 o 3 minutos que dura el tema."* Los 10 s eran
+        // la vara de medir, no un corte. El arranque ya no pasa por
+        // `fetchOneRadioTrack()` (búsqueda, conciliación de MusicBrainz,
+        // resolución en el acto): se toman hasta
+        // `MIMOOUTCAST_SEED_START_COUNT` temas de la lista barajada
+        // (sin red), se encolan perezosos y suenan; el reproductor solo
+        // resuelve el audio del primero. Varios y no uno: si el enlace
+        // del primero falla, salta al siguiente sin esperar al relleno.
+        // ---
+        // S039 -- start straight from the pre-made shuffled list.
+        val seedStartMs = android.os.SystemClock.elapsedRealtime()
+        val seedStart = mutableListOf<QueueItem>()
+        while (seedStart.size < MIMOOUTCAST_SEED_START_COUNT) {
+            val item = fetchSimpleManualCandidate(anchor, displayLabel, seedOnly = true) ?: break
+            rememberMiMooutCastArtist(item.artist)
+            radioUsedSongs.add(knownHitsRepository.songKey(item.artist, item.title))
+            seedStart += item
+        }
+        if (seedStart.isNotEmpty()) {
+            MimooutcastDebugLogger.log(
+                appContext, storageManager,
+                "primer tema miMooutCast '$displayLabel' desde la lista prehecha: " +
+                    "'${seedStart.first().title}' (${seedStart.size} temas a la cola en " +
+                    "${android.os.SystemClock.elapsedRealtime() - seedStartMs} ms)",
+            )
+            withContext(Dispatchers.Main) {
+                player.repeatMode = Player.REPEAT_MODE_OFF
+                playQueue(seedStart)
+            }
+            topUpRadioQueueIfNeeded()
+            return true
+        }
         val searchStartMs = android.os.SystemClock.elapsedRealtime()
         miMooutCastFirstSearchStartMs = searchStartMs
         // S039 -- el primer tema sí se resuelve en el acto: es el que va
@@ -4835,10 +4871,13 @@ class PlayerManager @Inject constructor(
         // `EagerStreamResolution`).
         val job = managerScope.async(EagerStreamResolution()) { fetchOneRadioTrack(displayLabel) }
         initialSearchJob = job
-        var timedOut = false
+        // S039 -- sin corte: Miguel Ángel, 06/12, *"Y eso se tomó como
+        // que si en 10 segundos no se ponía un tema, se cortaba. Que yo
+        // no sé quién coño dijo eso."* Solo llegan aquí las anclas sin
+        // lista prehecha; la búsqueda sigue hasta encontrar o agotar, y
+        // el botón «dejar de buscar» la cancela.
         val first = try {
-            withTimeoutOrNull(MIMOOUTCAST_INITIAL_SEARCH_TIMEOUT_MS) { job.await() }
-                .also { if (it == null && !job.isCompleted) timedOut = true }
+            job.await()
         } catch (e: CancellationException) {
             null
         } finally {
@@ -4848,8 +4887,7 @@ class PlayerManager @Inject constructor(
         MimooutcastDebugLogger.log(
             appContext, storageManager,
             "primer tema miMooutCast '$displayLabel': " +
-                (first?.let { "'${it.title}'" } ?: if (timedOut) "CORTADO por el tope de " +
-                    "${MIMOOUTCAST_INITIAL_SEARCH_TIMEOUT_MS / 1000} s" else "ninguno") +
+                (first?.let { "'${it.title}'" } ?: "ninguno") +
                 " en ${android.os.SystemClock.elapsedRealtime() - searchStartMs} ms",
         )
         if (first == null && streamResolver.isRateLimited()) {
@@ -5063,7 +5101,16 @@ class PlayerManager @Inject constructor(
         return ValidatedGenreTrack(item.artist ?: artist, item.title, item.youtubeId ?: return null)
     }
 
-    private suspend fun fetchSimpleManualCandidate(anchor: RadioAnchor, anchorLabel: String): QueueItem? {
+    private suspend fun fetchSimpleManualCandidate(
+        anchor: RadioAnchor,
+        anchorLabel: String,
+        /**
+         * S039 -- solo de la lista prehecha (semillas con enlace ya
+         * validado): devuelve `null` en cuanto el siguiente candidato
+         * necesitaría buscar en la red. Lo usa el arranque.
+         */
+        seedOnly: Boolean = false,
+    ): QueueItem? {
         refreshDislikedSnapshots()
         val baseWindowLower = miMooutCastRecentArtists.map { it.lowercase() }.toSet() + dislikedArtistNamesLower
         val triedThisCall = mutableSetOf<String>()
@@ -5135,6 +5182,18 @@ class PlayerManager @Inject constructor(
             // sin ningún cambio.
             val decadeYearWindow = 5
             val decadeCentralYear = anchor.decadeBegin?.let { it + 5 }
+            // S039 -- arranque desde la lista prehecha: sin semilla con
+            // enlace, nada de red aquí.
+            if (seedOnly) {
+                val seedLeft =
+                    (anchor.isClassical && classicalValidatedIndex < classicalValidatedOrder.size) ||
+                        decadeSeedIndex < decadeSeedOrder.size ||
+                        (
+                            !miMooutCastRequireKnownInSpain && mimooutcastSeedGenre != null &&
+                                mimooutcastSeedIndex < mimooutcastSeedOrder.size
+                            )
+                if (!seedLeft) return null
+            }
             if (anchor.isClassical && classicalValidatedIndex < classicalValidatedOrder.size) {
                 // H15 (miMooutCast), S032 -- petición original de
                 // Miguel Ángel: *"tienes esos links [validados por el
@@ -7173,15 +7232,14 @@ class PlayerManager @Inject constructor(
         const val MIMOOUTCAST_PAGE_SIZE = 25
 
         /**
-         * H15 (miMooutCast), S032 -- tope de tiempo de la búsqueda del
-         * primer tema antes de rendirse sola. Bajado de 30 a 10
-         * segundos, orden explícita de Miguel Ángel: *"como mucho
-         * espero 10 y ya es mucho. Si no somos capaces de poner un
-         * tema en menos de 10 segundos, mejor lo dejamos."* Mismo
-         * límite que ya se pidió para encontrar cada tema durante la
-         * sesión -- ahora también para el primero.
+         * S039 -- temas de la lista prehecha que se encolan de golpe al
+         * arrancar miMooutCast (ver `startRadioFromManualAnchor()`).
+         * Sustituye al antiguo tope de 10 s, que se había convertido en
+         * un corte: Miguel Ángel aclaró el 06/12 que los 10 s eran la
+         * vara de medir (con listas prehechas un tema tiene que sonar
+         * en menos), nunca un corte.
          */
-        const val MIMOOUTCAST_INITIAL_SEARCH_TIMEOUT_MS = 10_000L
+        const val MIMOOUTCAST_SEED_START_COUNT = 5
 
         /**
          * H15/H08, S032 -- tamaño del lote de `verifyTrackExists()` en
