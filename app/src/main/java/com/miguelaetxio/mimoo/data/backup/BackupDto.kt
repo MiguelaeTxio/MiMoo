@@ -116,6 +116,8 @@ data class BackupBundle(
      */
     val dislikedArtists: List<DislikedArtistBackupDto> = emptyList(),
     val dislikedTracks: List<DislikedTrackBackupDto> = emptyList(),
+    /** S039 (H15) -- veto de artista por género de miMooutCast; vacío en copias antiguas. */
+    val genreMismatchArtists: List<GenreMismatchArtistBackupDto> = emptyList(),
 ) {
     companion object {
         const val CURRENT_VERSION = 5
@@ -523,3 +525,16 @@ data class SyncEnvelope(
      */
     val stats: com.miguelaetxio.mimoo.data.stats.StatsBlock? = null,
 )
+
+/** S039 (H15) -- veto de artista por género de miMooutCast («No es de este género»). */
+data class GenreMismatchArtistBackupDto(
+    val artist: String,
+    val genre: String,
+    val markedAt: Long,
+)
+
+fun com.miguelaetxio.mimoo.data.local.entity.GenreMismatchArtist.toBackupDto(): GenreMismatchArtistBackupDto =
+    GenreMismatchArtistBackupDto(artist = artist, genre = genre, markedAt = markedAt)
+
+fun GenreMismatchArtistBackupDto.toEntity(): com.miguelaetxio.mimoo.data.local.entity.GenreMismatchArtist =
+    com.miguelaetxio.mimoo.data.local.entity.GenreMismatchArtist(artist = artist, genre = genre, markedAt = markedAt)

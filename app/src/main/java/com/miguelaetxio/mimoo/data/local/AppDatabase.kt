@@ -15,6 +15,7 @@ import com.miguelaetxio.mimoo.data.local.dao.ArtistDisambiguationDao
 import com.miguelaetxio.mimoo.data.local.dao.FavoriteTrackDao
 import com.miguelaetxio.mimoo.data.local.dao.FavoritePlaylistDao
 import com.miguelaetxio.mimoo.data.local.dao.DislikedArtistDao
+import com.miguelaetxio.mimoo.data.local.dao.GenreMismatchArtistDao
 import com.miguelaetxio.mimoo.data.local.dao.DislikedTrackDao
 import com.miguelaetxio.mimoo.data.local.dao.LyricsCacheDao
 import com.miguelaetxio.mimoo.data.local.dao.ArtistImageDao
@@ -34,6 +35,7 @@ import com.miguelaetxio.mimoo.data.local.entity.DislikedTrack
 import com.miguelaetxio.mimoo.data.local.entity.LyricsCache
 import com.miguelaetxio.mimoo.data.local.entity.ArtistImage
 import com.miguelaetxio.mimoo.data.local.entity.PlayEvent
+import com.miguelaetxio.mimoo.data.local.entity.GenreMismatchArtist
 
 @Database(
     entities = [
@@ -52,8 +54,9 @@ import com.miguelaetxio.mimoo.data.local.entity.PlayEvent
         LyricsCache::class,
         ArtistImage::class,
         PlayEvent::class,
+        GenreMismatchArtist::class,
     ],
-    version = 19,
+    version = 20,
     exportSchema = false,
 )
 @TypeConverters(Converters::class)
@@ -72,6 +75,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun lyricsCacheDao(): LyricsCacheDao
     abstract fun artistImageDao(): ArtistImageDao
     abstract fun playEventDao(): PlayEventDao
+    abstract fun genreMismatchArtistDao(): GenreMismatchArtistDao
 
     companion object {
         /**
@@ -619,6 +623,25 @@ abstract class AppDatabase : RoomDatabase() {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL(
                     "ALTER TABLE `play_events` ADD COLUMN `closed` INTEGER NOT NULL DEFAULT 0"
+                )
+            }
+        }
+
+        /**
+         * S039 (H15) -- crea genre_mismatch_artists, veto de artista
+         * por género de miMooutCast (botón «No es de este género»).
+         * Tabla nueva, no toca ninguna existente.
+         * ---
+         * S039 (H15) -- creates genre_mismatch_artists. New table only.
+         */
+        val MIGRATION_19_20 = object : Migration(19, 20) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `genre_mismatch_artists` (" +
+                        "`artist` TEXT NOT NULL, " +
+                        "`genre` TEXT NOT NULL, " +
+                        "`markedAt` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`artist`, `genre`))"
                 )
             }
         }

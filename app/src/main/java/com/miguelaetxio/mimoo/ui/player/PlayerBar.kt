@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.LabelOff
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Pause
@@ -134,6 +135,7 @@ fun PlayerBar(
     val localFilePath by viewModel.localFilePath.collectAsState()
     val ringtoneMessage by viewModel.ringtoneMessage.collectAsState()
     val dislikeChoiceVisible by viewModel.dislikeChoiceVisible.collectAsState()
+    val notGenreArtist by viewModel.notGenreArtist.collectAsState()
     val lyricsPanelVisible by viewModel.lyricsPanelVisible.collectAsState()
     val lyricsLoading by viewModel.lyricsLoading.collectAsState()
     val lyricsResult by viewModel.lyricsResult.collectAsState()
@@ -372,6 +374,30 @@ fun PlayerBar(
             dismissButton = {
                 TextButton(onClick = viewModel::confirmDislikeTrack) {
                     Text("Solo este tema")
+                }
+            },
+        )
+    }
+
+    // S039 (H15) -- confirmación del botón «No es de este género».
+    notGenreArtist?.let { artist ->
+        MiMooAlertDialog(
+            onDismissRequest = viewModel::dismissNotGenre,
+            title = { Text("No es de este género") },
+            text = {
+                Text(
+                    "¿Quitar a «$artist» de «${state.miMooutCastGenre.orEmpty()}»? " +
+                        "Seguirá sonando en los demás géneros y en el resto de la app."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = viewModel::confirmNotGenre) {
+                    Text("Quitar")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = viewModel::dismissNotGenre) {
+                    Text("Cancelar")
                 }
             },
         )
@@ -635,6 +661,17 @@ fun PlayerBar(
                         Icon(
                             Icons.Filled.ThumbDown,
                             contentDescription = "No me gusta",
+                        )
+                    }
+                }
+
+                // S039 (H15) -- «No es de este género», botón aparte del
+                // «No me gusta»: solo en miMooutCast con género.
+                if (state.miMooutCastGenre != null && !state.currentArtist.isNullOrBlank()) {
+                    GlassIconButton(onClick = viewModel::requestNotGenre) {
+                        Icon(
+                            Icons.Filled.LabelOff,
+                            contentDescription = "No es de este género",
                         )
                     }
                 }

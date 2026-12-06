@@ -295,6 +295,12 @@ data class PlaybackState(
      */
     val miMooutCastAnchorExhausted: String? = null,
     /**
+     * S039 (H15) -- género de la sesión de miMooutCast en curso, o
+     * `null` si no hay sesión o no tiene género. Si no es nulo, el
+     * reproductor muestra el botón «No es de este género».
+     */
+    val miMooutCastGenre: String? = null,
+    /**
      * S039 -- YouTube limitó la sesión de yt-dlp del móvil
      * («rate-limited»). Se deja de resolver y se avisa en pantalla en
      * vez de consumir intentos. Ver
@@ -469,6 +475,8 @@ class PlayerManager @Inject constructor(
     // Sesión que retome H16", punto 2.
     private val dislikedArtistRepository: com.miguelaetxio.mimoo.data.local.repository.DislikedArtistRepository,
     private val dislikedTrackRepository: com.miguelaetxio.mimoo.data.local.repository.DislikedTrackRepository,
+    // S039 (H15) -- botón «No es de este género», ver GenreMismatchArtist.
+    private val genreMismatchArtistRepository: com.miguelaetxio.mimoo.data.local.repository.GenreMismatchArtistRepository,
     // H15 (miMooutCast), S032 -- señal compartida para enrutar el log
     // de depuración entre Radio y miMooutCast en las funciones que
     // ambos comparten. Ver el kdoc de MiMooutcastSessionFlag.
@@ -1590,7 +1598,53 @@ class PlayerManager @Inject constructor(
     // la misma bandera para enrutar su propio log de depuración.
     private var manualAnchorActive: Boolean
         get() = mimooutcastSessionFlag.active
-        set(value) { mimooutcastSessionFlag.active = value }
+        set(value) {
+            mimooutcastSessionFlag.active = value
+            // S039 (H15) -- botón «No es de este género».
+            val genre = if (value) radioAnchor?.genre?.takeIf { it.isNotBlank() } else null
+            _state.value = _state.value.copy(miMooutCastGenre = genre)
+        }
+
+    /** S039 (H15) -- artistas vetados para el género de la sesión de miMooutCast, en minúsculas. */
+    private var genreMismatchArtistsLower: Set<String> = emptySet()
+
+    /**
+     * S039 (H15) -- botón «No es de este género» del reproductor: el
+     * artista deja de salir en el género de la sesión de miMooutCast
+     * en curso (y solo en ese), y se quitan de la cola los temas suyos
+     * que aún no han sonado. Queda en el log de miMooutCast para
+     * pasarlo a la lista de vetos de la app. Devuelve `true` si se
+     * vetó.
+     * ---
+     * S039 (H15) -- "not this genre": removes the artist from the
+     * current miMooutCast genre only, and drops its pending queue
+     * items. Logged so it can be folded into the app's veto asset.
+     */
+    suspend fun markArtistNotInMiMooutCastGenre(artist: String): Boolean {
+        val genre = radioAnchor?.genre?.takeIf { manualAnchorActive && it.isNotBlank() } ?: return false
+        if (artist.isBlank()) return false
+        genreMismatchArtistRepository.add(artist, genre)
+        genreMismatchArtistsLower = genreMismatchArtistRepository.artistsLowerForGenre(genre)
+        val artistLower = artist.lowercase()
+        var removed = 0
+        withContext(Dispatchers.Main) {
+            val current = player.currentMediaItemIndex
+            for (i in queueItems.indices.reversed()) {
+                if (i > current && queueItems[i].artist?.lowercase() == artistLower) {
+                    queueItems.removeAt(i)
+                    player.removeMediaItem(i)
+                    removed++
+                }
+            }
+            syncStateFromPlayer()
+        }
+        MimooutcastDebugLogger.log(
+            appContext, storageManager,
+            "VETO DE GÉNERO (usuario): artista='$artist' género='${com.miguelaetxio.mimoo.data.local.repository.GenreMismatchArtistRepository.normalizeGenre(genre)}' " +
+                "-- quitados $removed temas suyos de la cola",
+        )
+        return true
+    }
 
     /**
      * S086 -- petición explícita de Miguel Ángel, decisión final tras
@@ -5130,6 +5184,11 @@ class PlayerManager @Inject constructor(
         seedOnly: Boolean = false,
     ): QueueItem? {
         refreshDislikedSnapshots()
+        genreMismatchArtistsLower = if (anchor.genre.isNotBlank()) {
+            genreMismatchArtistRepository.artistsLowerForGenre(anchor.genre)
+        } else {
+            emptySet()
+        }
         val baseWindowLower = miMooutCastRecentArtists.map { it.lowercase() }.toSet() + dislikedArtistNamesLower
         val triedThisCall = mutableSetOf<String>()
 
@@ -5517,6 +5576,14 @@ class PlayerManager @Inject constructor(
             // kdoc: la Lista Negra necesita contención, no solo
             // igualdad exacta contra `windowLower`.
             if (artistName.lowercase() in windowLower || containsDislikedArtist(artistName, knownTitle)) continue
+            // S039 (H15) -- botón «No es de este género».
+            if (artistName.lowercase() in genreMismatchArtistsLower) {
+                MimooutcastDebugLogger.log(
+                    appContext, storageManager,
+                    "descartado artista '$artistName' -- marcado por el usuario como no de '${anchor.genre}'",
+                )
+                continue
+            }
             // S038 -- decisión de Miguel Ángel (opción 2), log real
             // 2026-12-02: la búsqueda en vivo de Clásica encolaba a The
             // Beatles, Ariana Grande, Wynton Marsalis... porque llevan

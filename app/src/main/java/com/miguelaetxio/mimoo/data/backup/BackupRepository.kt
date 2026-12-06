@@ -54,6 +54,7 @@ class BackupRepository @Inject constructor(
     private val channelSubscriptionDao: ChannelSubscriptionDao,
     private val dislikedArtistDao: DislikedArtistDao,
     private val dislikedTrackDao: DislikedTrackDao,
+    private val genreMismatchArtistDao: com.miguelaetxio.mimoo.data.local.dao.GenreMismatchArtistDao,
     private val uiPreferencesManager: UiPreferencesManager,
     // S025 -- el diccionario del ancla (H08) viaja en la copia, igual
     // que las descargas, los favoritos y las listas.
@@ -152,6 +153,7 @@ class BackupRepository @Inject constructor(
             },
             dislikedArtists = dislikedArtistDao.getAllOnce().map { it.toBackupDto() },
             dislikedTracks = dislikedTrackDao.getAllOnce().map { it.toBackupDto() },
+            genreMismatchArtists = genreMismatchArtistDao.getAllOnce().map { it.toBackupDto() },
             anchorArtists = anchorDictionary.learnedArtistsSnapshot().map {
                 AnchorArtistBackupDto(
                     artist = it.artist,
@@ -238,6 +240,7 @@ class BackupRepository @Inject constructor(
         favoritePlaylists = favoritePlaylists ?: emptyList(),
         dislikedArtists = dislikedArtists ?: emptyList(),
         dislikedTracks = dislikedTracks ?: emptyList(),
+        genreMismatchArtists = genreMismatchArtists ?: emptyList(),
     )
 
     /**

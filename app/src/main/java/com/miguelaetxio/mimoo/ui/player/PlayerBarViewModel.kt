@@ -509,6 +509,39 @@ class PlayerBarViewModel @Inject constructor(
     }
 
     /**
+     * S039 (H15) -- botón «No es de este género» (aparte del «No me
+     * gusta», a petición de Miguel Ángel: son dos cosas distintas).
+     * Guarda el artista que suena para el diálogo de confirmación.
+     */
+    private val _notGenreArtist = MutableStateFlow<String?>(null)
+    val notGenreArtist: StateFlow<String?> = _notGenreArtist.asStateFlow()
+
+    fun requestNotGenre() {
+        val artist = state.value.currentArtist ?: _menuArtist.value
+        if (artist.isNullOrBlank() || state.value.miMooutCastGenre == null) return
+        _notGenreArtist.value = artist
+    }
+
+    fun dismissNotGenre() {
+        _notGenreArtist.value = null
+    }
+
+    fun confirmNotGenre() {
+        val artist = _notGenreArtist.value ?: return
+        _notGenreArtist.value = null
+        val playingArtist = state.value.currentArtist
+        viewModelScope.launch {
+            var marked = false
+            autoSyncPusher.executeIfConnected(appContext) {
+                marked = playerManager.markArtistNotInMiMooutCastGenre(artist)
+            }
+            if (marked && playingArtist.equals(artist, ignoreCase = true)) {
+                playerManager.playNext()
+            }
+        }
+    }
+
+    /**
      * H16 -- rechazo de ARTISTA: exclusión GLOBAL, cualquier sesión de
      * Radio y de cualquier popurrí, presente y futuro (punto 2 de
      * "Decisiones ya cerradas"). Al ser el artista de lo que suena

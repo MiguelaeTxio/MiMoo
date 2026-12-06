@@ -13,6 +13,7 @@ import com.miguelaetxio.mimoo.data.local.dao.ArtistDisambiguationDao
 import com.miguelaetxio.mimoo.data.local.dao.FavoriteTrackDao
 import com.miguelaetxio.mimoo.data.local.dao.FavoritePlaylistDao
 import com.miguelaetxio.mimoo.data.local.dao.DislikedArtistDao
+import com.miguelaetxio.mimoo.data.local.dao.GenreMismatchArtistDao
 import com.miguelaetxio.mimoo.data.local.dao.DislikedTrackDao
 import com.miguelaetxio.mimoo.data.local.dao.LyricsCacheDao
 import com.miguelaetxio.mimoo.data.local.dao.PlayEventDao
@@ -55,6 +56,7 @@ object DatabaseModule {
                 AppDatabase.MIGRATION_16_17,
                 AppDatabase.MIGRATION_17_18,
                 AppDatabase.MIGRATION_18_19,
+                AppDatabase.MIGRATION_19_20,
             )
             .build()
 
@@ -117,6 +119,11 @@ object DatabaseModule {
     @Provides
     fun provideDislikedArtistDao(db: AppDatabase): DislikedArtistDao =
         db.dislikedArtistDao()
+
+    /** S039 (H15) -- veto de artista por género de miMooutCast. */
+    @Provides
+    fun provideGenreMismatchArtistDao(db: AppDatabase): GenreMismatchArtistDao =
+        db.genreMismatchArtistDao()
 
     /** H16 (S029) -- mismo patrón que el resto de DAOs de este módulo, para no repetir el fallo [Dagger/MissingBinding] documentado arriba. */
     @Provides
