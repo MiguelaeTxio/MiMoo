@@ -406,8 +406,17 @@ def linked_sources(assets, kind, value, known, rng):
                     pool.append(t)
             rng.shuffle(pool)
             linked.extend(pool)
+            # S039 (07/12, opción 1) -- agotado lo conocido, sigue con el
+            # resto de la semilla del género y la búsqueda en vivo.
+            seed = assets.genre_seed.get(value, [])
+            first = [t for t in seed if t[2] in known_ids]
+            rest = [t for t in seed if t[2] not in known_ids]
+            rng.shuffle(first)
+            rng.shuffle(rest)
+            linked.extend(t for t in (first + rest)[:GENRE_SEED_CAP]
+                          if t[2] not in seen)
             tail = ("diccionario de éxitos sin enlace (búsqueda en YouTube), "
-                    "luego se agota")
+                    "luego resto del género y búsqueda en vivo")
         else:
             seed = assets.genre_seed.get(value, [])
             first = [t for t in seed if t[2] in known_ids]

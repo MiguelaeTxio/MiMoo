@@ -2054,6 +2054,19 @@ class PlayerManager @Inject constructor(
     private var miMooutCastRequireKnownInSpain = false
 
     /**
+     * S039 (H15) -- Miguel Ángel, 07/12 (opción 1): con «Conocido en
+     * España» y género, «Conocido» es «primero lo conocido». Cuando el
+     * diccionario de éxitos no da más (o solo artistas de los últimos
+     * 10 temas), se marca a `true` y la cascada sigue con el resto de
+     * la semilla del género y la búsqueda en vivo, para que la cola no
+     * deje de crecer. Se pone a `false` al iniciar cada sesión.
+     * ---
+     * S039 -- with known-in-Spain + genre, known tracks go first; once
+     * exhausted, the cascade continues with the rest of the genre.
+     */
+    private var miMooutCastKnownExhausted = false
+
+    /**
      * H15 (miMooutCast), S032 -- orden barajado del recopilatorio de
      * enlaces YA VALIDADOS de clásica para ESTA sesión (ver
      * `ClassicalValidatedLinksRepository`). Se baraja una vez al
@@ -4681,6 +4694,7 @@ class PlayerManager @Inject constructor(
             return false
         }
         miMooutCastRequireKnownInSpain = requireKnownInSpain
+        miMooutCastKnownExhausted = false
         // H15 (miMooutCast), S032 -- `stayStopped = false` explícito:
         // esta llamada a `clearQueue()` es la preparación de una
         // sesión NUEVA (justo debajo se busca el primer tema) y no un
@@ -5327,7 +5341,7 @@ class PlayerManager @Inject constructor(
                 artistName = next.artist
                 knownTitle = next.title
                 knownYoutubeId = next.youtubeId
-            } else if (miMooutCastRequireKnownInSpain) {
+            } else if (miMooutCastRequireKnownInSpain && !miMooutCastKnownExhausted) {
                 // H15 (miMooutCast), S032 -- botón "Conocido en
                 // España" encendido: se busca DIRECTAMENTE dentro del
                 // diccionario de éxitos (mismo mecanismo que la Radio,
@@ -5386,6 +5400,16 @@ class PlayerManager @Inject constructor(
                         "fetchSimpleManualCandidate(miMooutCast='$anchorLabel') -- diccionario de " +
                             "éxitos agotado para esta ancla con «Conocido en España»",
                     )
+                    // S039 -- con género, sigue con el resto del género.
+                    if (anchor.genre.isNotBlank()) {
+                        miMooutCastKnownExhausted = true
+                        MimooutcastDebugLogger.log(
+                            appContext, storageManager,
+                            "fetchSimpleManualCandidate(miMooutCast='$anchorLabel') -- se acabó lo " +
+                                "conocido: sigue con el resto de la lista del género y la búsqueda en vivo",
+                        )
+                        continue
+                    }
                     return null
                 }
                 // S039 -- log del móvil del 06/12 (Rock + Conocido): con
@@ -5403,6 +5427,16 @@ class PlayerManager @Inject constructor(
                         "fetchSimpleManualCandidate(miMooutCast='$anchorLabel') -- en el diccionario " +
                             "solo quedan artistas de los últimos 10 temas ('${hit.artist}'): ancla agotada",
                     )
+                    // S039 -- con género, sigue con el resto del género.
+                    if (anchor.genre.isNotBlank()) {
+                        miMooutCastKnownExhausted = true
+                        MimooutcastDebugLogger.log(
+                            appContext, storageManager,
+                            "fetchSimpleManualCandidate(miMooutCast='$anchorLabel') -- se acabó lo " +
+                                "conocido: sigue con el resto de la lista del género y la búsqueda en vivo",
+                        )
+                        continue
+                    }
                     return null
                 }
             } else if (mimooutcastSeedGenre != null && mimooutcastSeedIndex < mimooutcastSeedOrder.size) {
