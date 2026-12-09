@@ -150,13 +150,17 @@ class StreamResolver @Inject constructor(
         try {
             val py = Python.getInstance()
             val resolverModule = py.getModule("resolver")
-            val url = resolverModule
+            // S039 (H15) -- resolver.py devuelve "url<TAB>formato" para
+            // registrar la calidad de audio que suena de verdad.
+            val resolved = resolverModule
                 .callAttr(
                     "resolve_audio_stream_url",
                     youtubeUrl,
                     cookiesManager.cookiesFilePathOrNull(),
                 )
                 .toString()
+            val url = resolved.substringBefore('\t')
+            val formatSummary = resolved.substringAfter('\t', "formato=?")
             val id = lazyId ?: youtubeIdOf(youtubeUrl)
             if (id != null) urlCache[id] = CachedUrl(url, System.currentTimeMillis())
             StreamingDebugLogger.log(
@@ -164,7 +168,7 @@ class StreamResolver @Inject constructor(
                 "resolveAudioStreamUrl($youtubeUrl) OK en " +
                     "${System.currentTimeMillis() - started} ms " +
                     "host=${runCatching { java.net.URI(url).host }.getOrNull()} " +
-                    "resolución $mode nº $count",
+                    "resolución $mode nº $count -- $formatSummary",
             )
             return url
         } catch (e: Exception) {

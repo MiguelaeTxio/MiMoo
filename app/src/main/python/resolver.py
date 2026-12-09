@@ -13,6 +13,9 @@ import yt_dlp
 
 def resolve_audio_stream_url(youtube_url: str, cookies_path: str = None) -> str:
     """
+    S039 (H15) -- returns "url<TAB>format summary" (see
+    _format_summary); the Kotlin caller splits it.
+
     Returns the direct HTTP URL of the best audio-only stream for a
     given YouTube video, without downloading any file to disk.
     Equivalent to: yt-dlp -f bestaudio -g {youtube_url}
@@ -54,4 +57,29 @@ def resolve_audio_stream_url(youtube_url: str, cookies_path: str = None) -> str:
             raise RuntimeError(
                 "yt-dlp no devolvio una URL de stream para: " + youtube_url
             )
-        return url
+        return url + "\t" + _format_summary(info)
+
+
+def _format_summary(info: dict) -> str:
+    """
+    S039 (H15) -- one-line summary of the chosen audio format, so the
+    app can log the quality actually played.
+    ---
+    S039 (H15) -- resumen en una linea del formato de audio elegido,
+    para que la app registre la calidad que suena de verdad. Pedido por
+    Miguel Angel el 09/12 (calidad del audio).
+    """
+    abr = info.get("abr")
+    asr = info.get("asr")
+    parts = [
+        "formato=" + str(info.get("format_id") or "?"),
+        "contenedor=" + str(info.get("ext") or "?"),
+        "códec=" + str(info.get("acodec") or "?"),
+        "bitrate=" + (str(round(abr)) + " kbps" if abr else "?"),
+        "muestreo=" + (str(asr) + " Hz" if asr else "?"),
+        "canales=" + str(info.get("audio_channels") or "?"),
+    ]
+    note = info.get("format_note")
+    if note:
+        parts.append("nota=" + str(note))
+    return " ".join(parts)
