@@ -118,17 +118,54 @@ object NetworkModule {
         private var lastRequestAtMillis = 0L
         private val minIntervalMillis = 1100L // 1 req/s + safety margin
 
+        // S039 (H15) -- log del 07/12: en EDM, 1.063 respuestas 503 en
+        // dos horas y la búsqueda seguía preguntando sin esperar. Tras
+        // un 503 se hace una pausa (Retry-After si viene, si no 5 s y
+        // doblando hasta 60 s) que vale para TODAS las peticiones a
+        // MusicBrainz, y se reintenta hasta 2 veces. Un éxito la anula.
+        // ---
+        // S039 (H15) -- after a 503, back off (Retry-After or 5 s
+        // doubling up to 60 s) for every MusicBrainz request, retry up
+        // to twice; a success resets the backoff.
+        private var backoffUntilMillis = 0L
+        private var backoffMillis = 0L
+
         override fun intercept(chain: Interceptor.Chain): Response {
-            synchronized(lock) {
-                val waitMillis =
-                    minIntervalMillis - (System.currentTimeMillis() - lastRequestAtMillis)
-                if (waitMillis > 0) Thread.sleep(waitMillis)
-                lastRequestAtMillis = System.currentTimeMillis()
-            }
             val request = chain.request().newBuilder()
                 .header("User-Agent", MUSICBRAINZ_USER_AGENT)
                 .build()
-            return chain.proceed(request)
+            var attempt = 0
+            while (true) {
+                synchronized(lock) {
+                    val now = System.currentTimeMillis()
+                    val waitMillis = maxOf(
+                        minIntervalMillis - (now - lastRequestAtMillis),
+                        backoffUntilMillis - now,
+                    )
+                    if (waitMillis > 0) Thread.sleep(waitMillis)
+                    lastRequestAtMillis = System.currentTimeMillis()
+                }
+                val response = chain.proceed(request)
+                if (response.code != 503) {
+                    synchronized(lock) { backoffMillis = 0L }
+                    return response
+                }
+                if (attempt >= MAX_RETRIES_ON_503) return response
+                attempt++
+                val retryAfterMillis = response.header("Retry-After")?.trim()?.toLongOrNull()?.times(1000)
+                response.close()
+                synchronized(lock) {
+                    backoffMillis = (backoffMillis * 2).coerceIn(INITIAL_BACKOFF_MILLIS, MAX_BACKOFF_MILLIS)
+                    val pause = (retryAfterMillis ?: backoffMillis).coerceAtMost(MAX_BACKOFF_MILLIS)
+                    backoffUntilMillis = maxOf(backoffUntilMillis, System.currentTimeMillis() + pause)
+                }
+            }
+        }
+
+        private companion object {
+            const val MAX_RETRIES_ON_503 = 2
+            const val INITIAL_BACKOFF_MILLIS = 5_000L
+            const val MAX_BACKOFF_MILLIS = 60_000L
         }
     }
 
