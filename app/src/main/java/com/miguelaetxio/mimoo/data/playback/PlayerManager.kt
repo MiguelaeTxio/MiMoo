@@ -477,6 +477,8 @@ class PlayerManager @Inject constructor(
     private val dislikedTrackRepository: com.miguelaetxio.mimoo.data.local.repository.DislikedTrackRepository,
     // S039 (H15) -- botón «No es de este género», ver GenreMismatchArtist.
     private val genreMismatchArtistRepository: com.miguelaetxio.mimoo.data.local.repository.GenreMismatchArtistRepository,
+    // S039 (H15) -- sin cobertura, la pista espera a la red en vez de saltarse.
+    private val networkConnectivityChecker: com.miguelaetxio.mimoo.data.backup.NetworkConnectivityChecker,
     // H15 (miMooutCast), S032 -- señal compartida para enrutar el log
     // de depuración entre Radio y miMooutCast en las funciones que
     // ambos comparten. Ver el kdoc de MiMooutcastSessionFlag.
@@ -1416,9 +1418,108 @@ class PlayerManager @Inject constructor(
                     }
                     return
                 }
+                // S039 (H15) -- log del 07/12: sin cobertura, cada pista
+                // fallaba tras 1-6 min y se saltaba (unas 10 perdidas en
+                // una hora). Con fallo de red, la pista espera a que
+                // vuelva la conexión y se reintenta, sin saltar.
+                if (failedItem != null && failedIndex >= 0 && isNetworkFailure(error)) {
+                    waitForNetworkAndRetry(failedItem, failedIndex)
+                    return
+                }
                 skipPastError(failedItem)
             }
         })
+    }
+
+    /** S039 (H15) -- pista que está esperando a la red, y reintentos con red presente. */
+    private var networkWaitJob: Job? = null
+    private var networkWaitYoutubeId: String? = null
+    private var networkWaitRetriesWithConnection = 0
+
+    /**
+     * S039 (H15) -- ¿el error de reproducción es por falta de red (DNS,
+     * conexión, tiempo agotado) y no por la pista?
+     * ---
+     * S039 (H15) -- is the playback error a network failure rather than
+     * a problem with the track itself?
+     */
+    private fun isNetworkFailure(error: PlaybackException): Boolean {
+        if (error.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED ||
+            error.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT
+        ) {
+            return true
+        }
+        return generateSequence(error as Throwable) { it.cause }.any { cause ->
+            cause is java.net.UnknownHostException ||
+                cause is java.net.SocketTimeoutException ||
+                cause is java.net.ConnectException ||
+                NETWORK_ERROR_MARKERS.any { marker -> cause.message?.contains(marker, ignoreCase = true) == true }
+        }
+    }
+
+    /**
+     * S039 (H15) -- sin conexión, la pista se queda donde está hasta que
+     * vuelve la red y entonces se reintenta (sin límite). Si el móvil
+     * SÍ tiene red pero la pista sigue dando fallo de red, se reintenta
+     * cada 10 s hasta [NETWORK_WAIT_MAX_RETRIES_WITH_CONNECTION] veces y
+     * luego se salta, para no quedarse atascado en una pista mala.
+     * ---
+     * S039 (H15) -- offline, the track waits for the network and is
+     * retried; with network but repeated network errors, it is retried
+     * a few times and then skipped.
+     */
+    private fun waitForNetworkAndRetry(failedItem: QueueItem, failedIndex: Int) {
+        val wasPlaying = player.playWhenReady
+        if (networkWaitYoutubeId != failedItem.youtubeId) {
+            networkWaitYoutubeId = failedItem.youtubeId
+            networkWaitRetriesWithConnection = 0
+        }
+        networkWaitJob?.cancel()
+        networkWaitJob = managerScope.launch {
+            if (networkConnectivityChecker.isConnected()) {
+                networkWaitRetriesWithConnection++
+                if (networkWaitRetriesWithConnection > NETWORK_WAIT_MAX_RETRIES_WITH_CONNECTION) {
+                    StreamingDebugLogger.log(
+                        appContext,
+                        "fallo de red con conexión presente en '${failedItem.title}' " +
+                            "${networkWaitRetriesWithConnection - 1} veces: se salta",
+                    )
+                    withContext(Dispatchers.Main) {
+                        skipPastError(failedItem)
+                    }
+                    return@launch
+                }
+                StreamingDebugLogger.log(
+                    appContext,
+                    "fallo de red en '${failedItem.title}' con conexión presente: reintento " +
+                        "$networkWaitRetriesWithConnection de $NETWORK_WAIT_MAX_RETRIES_WITH_CONNECTION en 10 s",
+                )
+                kotlinx.coroutines.delay(NETWORK_RETRY_DELAY_MS)
+            } else {
+                StreamingDebugLogger.log(
+                    appContext,
+                    "sin conexión: '${failedItem.title}' espera a que vuelva la red, sin saltar",
+                )
+                val waitStart = System.currentTimeMillis()
+                while (!networkConnectivityChecker.isConnected()) kotlinx.coroutines.delay(NETWORK_POLL_MS)
+                StreamingDebugLogger.log(
+                    appContext,
+                    "vuelve la red tras ${(System.currentTimeMillis() - waitStart) / 1000} s: " +
+                        "se reintenta '${failedItem.title}'",
+                )
+                kotlinx.coroutines.delay(NETWORK_SETTLE_MS)
+            }
+            withContext(Dispatchers.Main) {
+                if (player.currentMediaItemIndex != failedIndex ||
+                    queueItems.getOrNull(failedIndex)?.youtubeId != failedItem.youtubeId
+                ) {
+                    return@withContext
+                }
+                failedItem.youtubeId?.let { streamResolver.invalidate(it) }
+                player.prepare()
+                if (wasPlaying) player.play()
+            }
+        }
     }
 
     /**
@@ -1428,6 +1529,8 @@ class PlayerManager @Inject constructor(
      * si aplica (S034) y avanza a la siguiente pista.
      */
     private fun skipPastError(failedItem: QueueItem?) {
+        networkWaitYoutubeId = null
+        networkWaitRetriesWithConnection = 0
         val seedGenre = failedItem?.mimooutcastSeedGenre
         val brokenYoutubeId = failedItem?.youtubeId
         if (seedGenre != null && brokenYoutubeId != null) {
@@ -4112,6 +4215,28 @@ class PlayerManager @Inject constructor(
      * Mix", "Club Mix" y "Extended Mix" son temas sueltos legítimos en
      * electrónica; solo se descarta 'megamix', que sí delata.
      */
+    /**
+     * S039 (H15) -- log del 07/12: en EDM, la búsqueda en vivo metía
+     * nightcore, versiones ralentizadas o aceleradas, 8D, karaoke y
+     * covers en vez del tema. Se descartan por palabra completa en el
+     * título de YouTube, salvo que el propio título buscado la lleve.
+     * Los remixes se mantienen (en electrónica son temas legítimos).
+     * «Cover audio» / «cover art» (vídeo con la portada) no cuenta.
+     * ---
+     * S039 (H15) -- drop nightcore, slowed/sped-up, 8D, karaoke and
+     * cover versions found by the live YouTube search; remixes stay.
+     */
+    private fun looksLikeDerivativeVersion(title: String, songTitle: String?): Boolean {
+        val normalized = com.miguelaetxio.mimoo.util.SearchNormalizer.normalize(title)
+        if (normalized.isBlank()) return false
+        val wanted = songTitle?.let { com.miguelaetxio.mimoo.util.SearchNormalizer.normalize(it) }.orEmpty()
+        fun has(text: String, hint: String) =
+            Regex("(^|\\s)" + Regex.escape(hint) + "($|\\s)").containsMatchIn(text)
+        if (DERIVATIVE_VERSION_HINTS.any { has(normalized, it) && !has(wanted, it) }) return true
+        val coverVersion = Regex("(^|\\s)cover($|\\s(?!audio\\b|art\\b))")
+        return coverVersion.containsMatchIn(normalized) && !coverVersion.containsMatchIn(wanted)
+    }
+
     private fun looksLikeNonSong(title: String): Boolean {
         val normalized = com.miguelaetxio.mimoo.util.SearchNormalizer.normalize(title)
         if (normalized.isBlank()) return false
@@ -4315,6 +4440,7 @@ class PlayerManager @Inject constructor(
         val filtered = searchResult.tracks.filter { candidate ->
             candidate.durationSeconds in 1..maxSeconds &&
                 !looksLikeNonSong(candidate.title) &&
+                !looksLikeDerivativeVersion(candidate.title, songTitle) &&
                 matchesArtist(artist, candidate.title) &&
                 // S026 -- fuera los que ya sonaron esta sesión, para que
                 // la búsqueda ancha de más arriba sirva de algo: sin
@@ -7209,6 +7335,23 @@ class PlayerManager @Inject constructor(
          * Recopilaciones y discos enteros. En repertorio clásico NO se
          * aplican -- ver `looksLikeNonSong()`.
          */
+        /** S039 (H15) -- ver looksLikeDerivativeVersion(). Ya normalizadas (minúsculas, sin acentos). */
+        val DERIVATIVE_VERSION_HINTS = listOf(
+            "nightcore", "slowed", "sped up", "speed up", "8d", "8d audio",
+            "karaoke", "bass boosted", "daycore", "reverb",
+        )
+
+        /** S039 (H15) -- textos de error que delatan falta de red. */
+        val NETWORK_ERROR_MARKERS = listOf(
+            "Errno 7", "No address associated with hostname", "Errno 101",
+            "Network is unreachable", "TransportError", "timed out",
+            "Failed to resolve", "Unable to resolve host",
+        )
+        const val NETWORK_WAIT_MAX_RETRIES_WITH_CONNECTION = 3
+        const val NETWORK_RETRY_DELAY_MS = 10_000L
+        const val NETWORK_POLL_MS = 5_000L
+        const val NETWORK_SETTLE_MS = 3_000L
+
         val COMPILATION_TITLE_HINTS = listOf(
             // ingles
             "full album",
