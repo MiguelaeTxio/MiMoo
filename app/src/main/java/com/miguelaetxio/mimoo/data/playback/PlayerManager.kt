@@ -546,12 +546,16 @@ class PlayerManager @Inject constructor(
             val removedExternal = removedDevices.any { isExternalOutput(it) }
             if (!removedExternal || !player.playWhenReady) return
             val remaining = connectedExternalOutputs()
+            val before = remaining + removedDevices.filter { isExternalOutput(it) }.mapNotNull { outputKey(it) }
             StreamingDebugLogger.log(
                 appContext,
                 "salida de audio desconectada -- quedan externas=$remaining isPlaying=${player.isPlaying}",
             )
             if (remaining.isEmpty()) {
                 player.pause()
+                // S039 (H15) -- ver handleTelephonyCallStateChanged().
+                outputDisconnectPauseAtMs = android.os.SystemClock.elapsedRealtime()
+                outputsBeforeDisconnectPause = before
                 StreamingDebugLogger.log(appContext, "salida de audio: pausado para no sonar por el altavoz del móvil")
             }
         }
@@ -638,6 +642,20 @@ class PlayerManager @Inject constructor(
      * es la bandera que usa, solo esa.
      */
     private var pausedByCallState = false
+
+    /**
+     * S039 (H15) -- log del 11/12 15:23: el manos libres del coche
+     * (BT-CAR Kit) se desconectó 2 s antes de que la llamada pasara a
+     * activa; MiMoo pausó «para no sonar por el altavoz» y, al colgar,
+     * «IDLE sin pausa nuestra, no se reanuda»: se quedó parado. Si esa
+     * pausa por desconexión ocurre poco antes de la llamada, cuenta
+     * como pausa de la llamada.
+     * ---
+     * S039 (H15) -- an output-disconnect pause right before a call now
+     * counts as the call's pause, so playback resumes after hanging up.
+     */
+    private var outputDisconnectPauseAtMs = 0L
+    private var outputsBeforeDisconnectPause: Set<String> = emptySet()
 
     /**
      * S037 -- true while MiMooPlaybackService is alive (set by its own
@@ -6974,21 +6992,24 @@ class PlayerManager @Inject constructor(
         val result = mutableSetOf<String>()
         for (d in am.getDevices(android.media.AudioManager.GET_DEVICES_OUTPUTS)) {
             if (!isExternalOutput(d)) continue
-            when (d.type) {
-                android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
-                android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO -> result += "bt:" + (
-                    if (android.os.Build.VERSION.SDK_INT >= 28) d.address else d.productName.toString()
-                )
-                android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET,
-                android.media.AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
-                android.media.AudioDeviceInfo.TYPE_USB_HEADSET,
-                android.media.AudioDeviceInfo.TYPE_USB_DEVICE -> result += "cable:${d.type}:${d.productName}"
-                else -> if (android.os.Build.VERSION.SDK_INT >= 31 &&
-                    d.type == android.media.AudioDeviceInfo.TYPE_BLE_HEADSET
-                ) result += "ble:${d.address}"
-            }
+            outputKey(d)?.let { result += it }
         }
         return result
+    }
+
+    /** Clave de una salida externa, la misma que usa connectedExternalOutputs(). */
+    private fun outputKey(d: android.media.AudioDeviceInfo): String? = when (d.type) {
+        android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
+        android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO -> "bt:" + (
+            if (android.os.Build.VERSION.SDK_INT >= 28) d.address else d.productName.toString()
+        )
+        android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET,
+        android.media.AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
+        android.media.AudioDeviceInfo.TYPE_USB_HEADSET,
+        android.media.AudioDeviceInfo.TYPE_USB_DEVICE -> "cable:${d.type}:${d.productName}"
+        else -> if (android.os.Build.VERSION.SDK_INT >= 31 &&
+            d.type == android.media.AudioDeviceInfo.TYPE_BLE_HEADSET
+        ) "ble:${d.address}" else null
     }
 
     private fun handleTelephonyCallStateChanged(state: Int) {
@@ -7011,6 +7032,18 @@ class PlayerManager @Inject constructor(
                     StreamingDebugLogger.log(appContext, "llamada: salidas externas antes=$outputsBeforeCall")
                     pausedByCallState = true
                     player.pause()
+                } else if (!pausedByCallState && !player.playWhenReady &&
+                    android.os.SystemClock.elapsedRealtime() - outputDisconnectPauseAtMs <= CALL_OUTPUT_DISCONNECT_WINDOW_MS
+                ) {
+                    // S039 (H15) -- el coche soltó el audio por la llamada.
+                    outputsBeforeCall = outputsBeforeDisconnectPause
+                    outputDisconnectPauseAtMs = 0L
+                    pausedByCallState = true
+                    StreamingDebugLogger.log(
+                        appContext,
+                        "llamada: la pausa por desconexión de salida fue por la llamada -- se reanudará al " +
+                            "colgar; salidas externas antes=$outputsBeforeCall",
+                    )
                 }
             }
             android.telephony.TelephonyManager.CALL_STATE_IDLE -> {
@@ -7024,10 +7057,21 @@ class PlayerManager @Inject constructor(
                         // desconectado.
                         // Solo se bloquea si había salida externa y ya no queda
                         // ninguna (cambiar de dispositivo no cuenta).
+                        // S039 (H15) -- un manos libres de coche puede tardar
+                        // varios segundos en volver a música: se espera
+                        // hasta 15 s, consultando cada segundo.
                         var missing = if (connectedExternalOutputs().isEmpty()) before else emptySet()
-                        if (missing.isNotEmpty()) {
-                            kotlinx.coroutines.delay(2_000)
+                        var waitedMs = 0L
+                        while (missing.isNotEmpty() && waitedMs < CALL_OUTPUT_RETURN_WAIT_MS) {
+                            kotlinx.coroutines.delay(1_000)
+                            waitedMs += 1_000
                             missing = if (connectedExternalOutputs().isEmpty()) before else emptySet()
+                        }
+                        if (waitedMs > 0 && missing.isEmpty()) {
+                            StreamingDebugLogger.log(
+                                appContext,
+                                "llamada: la salida externa volvió tras ${waitedMs / 1000} s",
+                            )
                         }
                         kotlinx.coroutines.withContext(Dispatchers.Main) {
                             if (missing.isNotEmpty()) {
@@ -7348,6 +7392,10 @@ class PlayerManager @Inject constructor(
             "Failed to resolve", "Unable to resolve host",
         )
         const val NETWORK_WAIT_MAX_RETRIES_WITH_CONNECTION = 3
+        /** S039 (H15) -- pausa por desconexión de salida hasta 15 s antes de la llamada = pausa de la llamada. */
+        const val CALL_OUTPUT_DISCONNECT_WINDOW_MS = 15_000L
+        /** S039 (H15) -- espera máxima a que vuelva la salida externa al colgar. */
+        const val CALL_OUTPUT_RETURN_WAIT_MS = 15_000L
         const val NETWORK_RETRY_DELAY_MS = 10_000L
         const val NETWORK_POLL_MS = 5_000L
         const val NETWORK_SETTLE_MS = 3_000L
