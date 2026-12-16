@@ -194,11 +194,51 @@ class StreamResolver @Inject constructor(
                 )
                 throw YoutubeRateLimitedException(RATE_LIMIT_MESSAGE)
             }
+            // S039 (H15) -- vídeo retirado o privado: se recuerda para
+            // no volver a encolarlo (log 13-14/12: el mismo enlace de la
+            // lista de clásica falló tres veces en dos días).
+            if (UNAVAILABLE_MARKERS.any { msg.contains(it, ignoreCase = true) }) {
+                (lazyId ?: youtubeIdOf(youtubeUrl))?.let { markUnavailable(it) }
+            }
             throw e
         }
     }
 
+    /**
+     * S039 (H15) -- vídeos que YouTube da por no disponibles (retirados,
+     * privados, bloqueados). Persisten en disco: no se vuelven a encolar
+     * desde las listas prehechas.
+     * ---
+     * S039 (H15) -- videos YouTube reports as unavailable; persisted so
+     * prebuilt lists never queue them again.
+     */
+    private val unavailableFile by lazy { java.io.File(context.filesDir, "youtube_unavailable_ids.txt") }
+    private val unavailableIds: MutableSet<String> by lazy {
+        java.util.Collections.synchronizedSet(
+            runCatching { unavailableFile.readLines().map { it.trim() }.filter { it.isNotEmpty() } }
+                .getOrDefault(emptyList()).toMutableSet()
+        )
+    }
+
+    fun isKnownUnavailable(youtubeId: String): Boolean = youtubeId in unavailableIds
+
+    private fun markUnavailable(youtubeId: String) {
+        if (!unavailableIds.add(youtubeId)) return
+        runCatching { unavailableFile.appendText(youtubeId + "\n") }
+        StreamingDebugLogger.log(
+            context,
+            "vídeo $youtubeId no disponible en YouTube: se anota y no se volverá a encolar " +
+                "(${unavailableIds.size} anotados)",
+        )
+    }
+
     companion object {
+        /** S039 (H15) -- textos de yt-dlp de vídeo no disponible. */
+        val UNAVAILABLE_MARKERS = listOf(
+            "This video is not available", "Video unavailable", "Private video",
+            "This video has been removed", "account associated with this video has been terminated",
+        )
+
         /** Esquema de las pistas de la cola pendientes de resolver. */
         const val LAZY_SCHEME = "mimoo-yt"
 

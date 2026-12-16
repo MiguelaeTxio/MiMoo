@@ -2188,6 +2188,20 @@ class PlayerManager @Inject constructor(
     private var miMooutCastKnownExhausted = false
 
     /**
+     * S039 (H15) -- log del 16/12: en Electrónica la búsqueda en vivo
+     * siguió preguntando a MusicBrainz más de 4.000 veces en casi tres
+     * horas sin añadir ningún tema (desplazamiento pasado del final y
+     * todo lo del principio ya usado), con la cola llena. Tras
+     * [MIMOOUTCAST_LIVE_MAX_MISSES] vueltas seguidas sin tema en una
+     * misma búsqueda, la búsqueda en vivo se pausa
+     * [MIMOOUTCAST_LIVE_PAUSE_MS] y vuelve a empezar desde el principio.
+     * ---
+     * S039 (H15) -- after many consecutive live misses, pause the live
+     * search for a while instead of looping against MusicBrainz.
+     */
+    private var miMooutCastLivePausedUntilMs = 0L
+
+    /**
      * H15 (miMooutCast), S032 -- orden barajado del recopilatorio de
      * enlaces YA VALIDADOS de clásica para ESTA sesión (ver
      * `ClassicalValidatedLinksRepository`). Se baraja una vez al
@@ -4371,6 +4385,14 @@ class PlayerManager @Inject constructor(
         // ---
         // S039 -- lazy resolution unless the coroutine asks for eager.
         val eager = kotlin.coroutines.coroutineContext[EagerStreamResolution] != null
+        if (knownYoutubeId != null && streamResolver.isKnownUnavailable(knownYoutubeId)) {
+            // S039 (H15) -- vídeo ya visto como no disponible en YouTube.
+            sharedResolveLog(
+                "resolveYoutubeCandidate(ancla='$anchorArtistName', enlace validado='$knownYoutubeId') -- " +
+                    "descartado: YouTube ya dijo que no está disponible",
+            )
+            return null
+        }
         if (knownYoutubeId != null) {
             val streamUrl = if (!eager) {
                 StreamResolver.lazyUri(knownYoutubeId)
@@ -4839,6 +4861,7 @@ class PlayerManager @Inject constructor(
         }
         miMooutCastRequireKnownInSpain = requireKnownInSpain
         miMooutCastKnownExhausted = false
+        miMooutCastLivePausedUntilMs = 0L
         // H15 (miMooutCast), S032 -- `stayStopped = false` explícito:
         // esta llamada a `clearQueue()` es la preparación de una
         // sesión NUEVA (justo debajo se busca el primer tema) y no un
@@ -5363,6 +5386,8 @@ class PlayerManager @Inject constructor(
         // que se cancele desde fuera (cambio de sesión, "Dejar de
         // buscar") para el resto, cuyo catálogo real en MusicBrainz es
         // demasiado grande para tener un final práctico.
+        // S039 (H15) -- vueltas de búsqueda en vivo sin tema en esta llamada.
+        var liveMissesThisCall = 0
         while (true) {
             val windowLower = baseWindowLower + triedThisCall
             // H15 (miMooutCast), S032 -- ventana creciente pedida por
@@ -5405,6 +5430,8 @@ class PlayerManager @Inject constructor(
             // S038 -- candidato de Clásica sacado de MusicBrainz en vivo
             // (no de los enlaces validados): se filtra abajo.
             var liveClassicalCandidate = false
+            // S039 (H15) -- true si el candidato sale de la búsqueda en vivo.
+            var liveSource = false
             // H15 (miMooutCast), S032 -- solo para década sola: año
             // central de la década ±5, propuesta de Miguel Ángel tras
             // ver que el rango de 10 años completo hacía la búsqueda
@@ -5619,6 +5646,8 @@ class PlayerManager @Inject constructor(
                 artistName = next.artist
                 knownTitle = next.song
             } else if (isDecadeOnly) {
+                liveSource = true
+                if (System.currentTimeMillis() < miMooutCastLivePausedUntilMs) return null
                 // "década sola" (sin género ni origen):
                 // `suggestRelatedArtist()` no tiene ningún término
                 // real que mandar a MusicBrainz y devuelve `null`
@@ -5642,6 +5671,8 @@ class PlayerManager @Inject constructor(
                 artistName = candidate?.artist
                 knownTitle = candidate?.title
             } else if (anchor.genre.isNotBlank()) {
+                liveSource = true
+                if (System.currentTimeMillis() < miMooutCastLivePausedUntilMs) return null
                 // H15/H08, S032 -- REDISEÑO DE FONDO, orden directa de
                 // Miguel Ángel tras rechazar el tope de tiempo como
                 // solución: *"si no eres capaz de encontrar un
@@ -5696,6 +5727,8 @@ class PlayerManager @Inject constructor(
                     }
                 }
             } else {
+                liveSource = true
+                if (System.currentTimeMillis() < miMooutCastLivePausedUntilMs) return null
                 // Origen SOLO (sin género): no hay ninguna etiqueta de
                 // género que buscar en release-group, así que
                 // `suggestWorkForGenre()` no puede hacer nada aquí --
@@ -5742,6 +5775,10 @@ class PlayerManager @Inject constructor(
                 // pagina -- pero tampoco hace daño, así que se deja
                 // igual para no bifurcar la lógica de reintento.)
                 if (waitIfOffline()) continue
+                if (liveSource && ++liveMissesThisCall >= MIMOOUTCAST_LIVE_MAX_MISSES) {
+                    pauseMiMooutCastLiveSearch(anchorLabel)
+                    return null
+                }
                 miMooutCastOffset += MIMOOUTCAST_PAGE_SIZE
                 continue
             }
@@ -5928,8 +5965,25 @@ class PlayerManager @Inject constructor(
             // caer en la misma región estrecha del catálogo una y otra
             // vez.
             if (waitIfOffline()) continue
+            if (liveSource && ++liveMissesThisCall >= MIMOOUTCAST_LIVE_MAX_MISSES) {
+                pauseMiMooutCastLiveSearch(anchorLabel)
+                return null
+            }
             miMooutCastOffset += MIMOOUTCAST_PAGE_SIZE
         }
+    }
+
+    /** S039 (H15) -- ver [miMooutCastLivePausedUntilMs]. */
+    private fun pauseMiMooutCastLiveSearch(anchorLabel: String) {
+        miMooutCastLivePausedUntilMs = System.currentTimeMillis() + MIMOOUTCAST_LIVE_PAUSE_MS
+        val offsetWas = miMooutCastOffset
+        miMooutCastOffset = 0
+        MimooutcastDebugLogger.log(
+            appContext, storageManager,
+            "fetchSimpleManualCandidate(miMooutCast='$anchorLabel') -- $MIMOOUTCAST_LIVE_MAX_MISSES vueltas " +
+                "seguidas de búsqueda en vivo sin tema (offset $offsetWas): se pausa " +
+                "${MIMOOUTCAST_LIVE_PAUSE_MS / 60_000} min y luego vuelve a empezar desde el principio",
+        )
     }
 
     /**
@@ -7392,6 +7446,9 @@ class PlayerManager @Inject constructor(
             "Failed to resolve", "Unable to resolve host",
         )
         const val NETWORK_WAIT_MAX_RETRIES_WITH_CONNECTION = 3
+        /** S039 (H15) -- ver miMooutCastLivePausedUntilMs. */
+        const val MIMOOUTCAST_LIVE_MAX_MISSES = 40
+        const val MIMOOUTCAST_LIVE_PAUSE_MS = 30 * 60_000L
         /** S039 (H15) -- pausa por desconexión de salida hasta 15 s antes de la llamada = pausa de la llamada. */
         const val CALL_OUTPUT_DISCONNECT_WINDOW_MS = 15_000L
         /** S039 (H15) -- espera máxima a que vuelva la salida externa al colgar. */
