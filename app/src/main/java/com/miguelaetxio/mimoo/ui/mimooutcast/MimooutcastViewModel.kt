@@ -37,11 +37,12 @@ data class MimooutcastUiState(
      * listas de éxitos españolas y comparar contra estas listas de
      * éxitos. En géneros nicho la desactivamos para tener candidatos,
      * y en décadas como los 90 o en géneros como hard rock, podemos
-     * activar conocido en España."* `false` por defecto -- streaming
+     * activar conocido en España."* `true` por defecto desde S039 (18/12); antes `false` -- streaming
      * puro, el comportamiento de toda esta sesión hasta ahora, sin
      * ningún filtro de fama.
      */
-    val requireKnownInSpain: Boolean = false,
+    // S039 (H15) -- Miguel Ángel, 18/12: marcado por defecto.
+    val requireKnownInSpain: Boolean = true,
     /**
      * H15 (miMooutCast), S032 -- filtro de búsqueda de géneros pedido
      * por Miguel Ángel: *"hay que poner un filtro para buscar
