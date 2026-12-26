@@ -52,10 +52,21 @@ object LazyYoutubeDataSource {
                     // propio archivo de audio y el tema suena igual.
                     val fallback = dataSpec.uri.getQueryParameter(LOCAL_FALLBACK_PARAM)
                     if (fallback != null) {
-                        if (!hasNetwork(context)) return dataSpec.withUri(Uri.parse(fallback))
+                        if (!hasNetwork(context)) {
+                            StreamingDebugLogger.log(
+                                context,
+                                "modo vídeo: $videoId descargado sin red validada -- suena sin vídeo",
+                            )
+                            return dataSpec.withUri(Uri.parse(fallback))
+                        }
                         return try {
                             dataSpec.withUri(Uri.parse(streamResolver.resolveVideoLazyBlocking(videoId)))
                         } catch (e: Exception) {
+                            StreamingDebugLogger.log(
+                                context,
+                                "modo vídeo: $videoId descargado, el vídeo no se pudo traer -- suena sin vídeo: " +
+                                    "${e.javaClass.simpleName}: ${e.message?.take(200)}",
+                            )
                             dataSpec.withUri(Uri.parse(fallback))
                         }
                     }
@@ -119,6 +130,7 @@ object LazyYoutubeDataSource {
             val isLocalFile = audioUri != null &&
                 (audioUri.scheme == null || audioUri.scheme == "file" || audioUri.scheme == "content")
             val videoUri = if (videoFile != null) {
+                StreamingDebugLogger.log(context, "modo vídeo: $youtubeId con vídeo descargado (${videoFile.name})")
                 Uri.fromFile(videoFile)
             } else if (isLocalFile) {
                 Uri.parse(StreamResolver.videoLazyUri(youtubeId)).buildUpon()

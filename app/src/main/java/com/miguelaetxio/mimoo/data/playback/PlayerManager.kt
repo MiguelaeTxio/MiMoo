@@ -4775,6 +4775,7 @@ class PlayerManager @Inject constructor(
 
     /** La UI muestra el vídeo en [view]; si no hay ninguna, no se decodifica ni se pide vídeo. */
     fun attachVideoView(view: android.view.TextureView) {
+        StreamingDebugLogger.log(appContext, "modo vídeo: superficie enganchada (${videoTextureViews.size + 1} en pantalla)")
         videoTextureViews.remove(view)
         videoTextureViews += view
         player.setVideoTextureView(view)
@@ -4782,6 +4783,7 @@ class PlayerManager @Inject constructor(
     }
 
     fun detachVideoView(view: android.view.TextureView) {
+        StreamingDebugLogger.log(appContext, "modo vídeo: superficie soltada")
         val wasActive = videoTextureViews.lastOrNull() === view
         videoTextureViews.remove(view)
         if (wasActive) {
