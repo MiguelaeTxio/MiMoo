@@ -526,6 +526,13 @@ class PlayerBarViewModel @Inject constructor(
         _notGenreArtist.value = null
     }
 
+    /** S039 (H15) -- selector Audio | Vídeo del reproductor. */
+    fun setVideoMode(video: Boolean) = playerManager.setVideoMode(video)
+
+    fun attachVideoView(view: android.view.TextureView) = playerManager.attachVideoView(view)
+
+    fun detachVideoView(view: android.view.TextureView) = playerManager.detachVideoView(view)
+
     fun confirmNotGenre() {
         val artist = _notGenreArtist.value ?: return
         _notGenreArtist.value = null

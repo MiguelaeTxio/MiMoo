@@ -847,6 +847,39 @@ fun PlayerBar(
                 Spacer(Modifier.height(8.dp))
             }
 
+            // S039 (H15) -- selector Audio | Vídeo (Miguel Ángel, 26/12),
+            // solo en temas de YouTube. En Vídeo, el vídeo va aquí a todo
+            // el ancho; tocándolo o girando el móvil, a pantalla completa.
+            if (state.currentYoutubeId != null) {
+                VideoModeSelector(
+                    videoMode = state.videoMode,
+                    onSelect = viewModel::setVideoMode,
+                )
+                if (state.videoMode) {
+                    var fullscreenRequested by remember { mutableStateOf(false) }
+                    val landscape = LocalConfiguration.current.orientation ==
+                        android.content.res.Configuration.ORIENTATION_LANDSCAPE
+                    if (fullscreenRequested || landscape) {
+                        VideoFullscreenDialog(
+                            viewModel = viewModel,
+                            aspectRatio = state.videoAspectRatio,
+                            onDismiss = { fullscreenRequested = false },
+                        )
+                    } else {
+                        MiMooVideoSurface(
+                            viewModel = viewModel,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 4.dp)
+                                .aspectRatio(state.videoAspectRatio.takeIf { it > 0f } ?: (16f / 9f))
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(androidx.compose.ui.graphics.Color.Black)
+                                .clickable { fullscreenRequested = true },
+                        )
+                    }
+                }
+            }
+
             // 3 -- Carátula grande (lado = ancho de pantalla / 2) a la
             // izquierda, metadatos a su derecha. Fila más abajo del todo.
             Row(
@@ -1321,4 +1354,125 @@ private fun formatPlaybackTime(ms: Long): String {
     val minutes = totalSeconds / 60
     val seconds = totalSeconds % 60
     return "%d:%02d".format(minutes, seconds)
+}
+
+
+/** S039 (H15) -- selector de dos posiciones «Audio | Vídeo». */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun VideoModeSelector(videoMode: Boolean, onSelect: (Boolean) -> Unit) {
+    SingleChoiceSegmentedButtonRow(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 4.dp),
+    ) {
+        SegmentedButton(
+            selected = !videoMode,
+            onClick = { onSelect(false) },
+            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+        ) { Text("Audio") }
+        SegmentedButton(
+            selected = videoMode,
+            onClick = { onSelect(true) },
+            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+        ) { Text("Vídeo") }
+    }
+}
+
+/**
+ * S039 (H15) -- superficie de vídeo. Solo está enganchada al
+ * reproductor mientras la pantalla está a la vista: con la app en
+ * segundo plano o la pantalla apagada se suelta y PlayerManager deja de
+ * pedir y decodificar el vídeo (solo suena el audio).
+ */
+@Composable
+private fun MiMooVideoSurface(viewModel: PlayerBarViewModel, modifier: Modifier) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val view = remember { android.view.TextureView(context) }
+    val lifecycleOwner = remember(context) { context.findLifecycleOwner() }
+    androidx.compose.runtime.DisposableEffect(view, lifecycleOwner) {
+        var attached = false
+        fun attach() {
+            if (!attached) {
+                viewModel.attachVideoView(view)
+                attached = true
+            }
+        }
+        fun detach() {
+            if (attached) {
+                viewModel.detachVideoView(view)
+                attached = false
+            }
+        }
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            when (event) {
+                androidx.lifecycle.Lifecycle.Event.ON_START -> attach()
+                androidx.lifecycle.Lifecycle.Event.ON_STOP -> detach()
+                else -> Unit
+            }
+        }
+        val lifecycle = lifecycleOwner?.lifecycle
+        if (lifecycle == null ||
+            lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)
+        ) {
+            attach()
+        }
+        lifecycle?.addObserver(observer)
+        onDispose {
+            lifecycle?.removeObserver(observer)
+            detach()
+        }
+    }
+    androidx.compose.ui.viewinterop.AndroidView(factory = { view }, modifier = modifier)
+}
+
+private fun android.content.Context.findLifecycleOwner(): androidx.lifecycle.LifecycleOwner? {
+    var current: android.content.Context? = this
+    while (current != null) {
+        if (current is androidx.lifecycle.LifecycleOwner) return current
+        current = (current as? android.content.ContextWrapper)?.baseContext
+    }
+    return null
+}
+
+/** S039 (H15) -- vídeo a pantalla completa, sobre fondo negro, con giro libre. */
+@Composable
+private fun VideoFullscreenDialog(
+    viewModel: PlayerBarViewModel,
+    aspectRatio: Float,
+    onDismiss: () -> Unit,
+) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val activity = remember(context) {
+        var c: android.content.Context? = context
+        while (c != null && c !is android.app.Activity) c = (c as? android.content.ContextWrapper)?.baseContext
+        c as? android.app.Activity
+    }
+    androidx.compose.runtime.DisposableEffect(activity) {
+        val previous = activity?.requestedOrientation
+        activity?.requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR
+        onDispose {
+            if (previous != null) activity.requestedOrientation = previous
+        }
+    }
+    androidx.compose.ui.window.Dialog(
+        onDismissRequest = onDismiss,
+        properties = androidx.compose.ui.window.DialogProperties(
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false,
+        ),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(androidx.compose.ui.graphics.Color.Black)
+                .clickable(onClick = onDismiss),
+            contentAlignment = Alignment.Center,
+        ) {
+            MiMooVideoSurface(
+                viewModel = viewModel,
+                modifier = Modifier.aspectRatio(aspectRatio.takeIf { it > 0f } ?: (16f / 9f)),
+            )
+        }
+    }
 }

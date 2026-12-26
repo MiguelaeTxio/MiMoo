@@ -95,6 +95,104 @@ class StreamResolver @Inject constructor(
      */
     fun invalidate(youtubeId: String) {
         urlCache.remove(youtubeId)
+        videoUrlCache.remove(youtubeId)
+    }
+
+    // ---------------------------------------------------------------
+    // S039 (H15) -- modo vídeo (Miguel Ángel, 26/12): selector
+    // Audio | Vídeo del reproductor. El vídeo (hasta 720p) se pide
+    // aparte del audio y ExoPlayer los junta (MergingMediaSource).
+    // ---
+    // S039 (H15) -- video mode: the video stream (up to 720p) is
+    // resolved alongside the audio and merged by ExoPlayer.
+    // ---------------------------------------------------------------
+
+    private val videoUrlCache = ConcurrentHashMap<String, CachedUrl>()
+    private val videoWantedIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
+    private val idLocks = ConcurrentHashMap<String, Any>()
+
+    private fun lockFor(youtubeId: String): Any = idLocks.getOrPut(youtubeId) { Any() }
+
+    /** La fuente de vídeo de [youtubeId] se va a abrir: su audio sale de la misma extracción. */
+    fun markVideoWanted(youtubeId: String) {
+        videoWantedIds += youtubeId
+    }
+
+    /** Al volver a modo audio: el audio vuelve a resolverse solo. */
+    fun clearVideoWanted() {
+        videoWantedIds.clear()
+    }
+
+    /**
+     * URL del vídeo de [youtubeId]. Si el vídeo no tiene pista de vídeo
+     * aparte, devuelve la del audio: la pista se oye igual y no se
+     * salta el tema por no tener imagen.
+     */
+    fun resolveVideoLazyBlocking(youtubeId: String): String {
+        synchronized(lockFor(youtubeId)) {
+            val now = System.currentTimeMillis()
+            videoUrlCache[youtubeId]?.takeIf { now - it.atMs < CACHE_TTL_MS }?.let { return it.url }
+            val (video, audio) = try {
+                resolveAvBlocking(youtubeId)
+            } catch (e: LazyStreamResolutionException) {
+                throw e
+            } catch (e: Exception) {
+                throw LazyStreamResolutionException(
+                    "resolución de vídeo de $youtubeId falló: " +
+                        "${e.javaClass.simpleName}: ${e.message?.take(300)}",
+                    e,
+                )
+            }
+            return video.ifBlank { audio }
+        }
+    }
+
+    /** Una extracción de yt-dlp para vídeo + audio; devuelve (vídeo, audio) y cachea ambos. */
+    private fun resolveAvBlocking(youtubeId: String): Pair<String, String> {
+        val youtubeUrl = "https://youtu.be/$youtubeId"
+        if (isRateLimited()) {
+            StreamingDebugLogger.log(
+                context,
+                "resolveAvStreamUrls($youtubeUrl) NO SE INTENTA: YouTube sigue limitando la sesión",
+            )
+            throw YoutubeRateLimitedException(RATE_LIMIT_MESSAGE)
+        }
+        val started = System.currentTimeMillis()
+        val count = resolutionCount.incrementAndGet()
+        try {
+            val resolved = Python.getInstance().getModule("resolver")
+                .callAttr("resolve_av_stream_urls", youtubeUrl, cookiesManager.cookiesFilePathOrNull())
+                .toString()
+            val parts = resolved.split('\t', limit = 3)
+            val video = parts.getOrElse(0) { "" }
+            val audio = parts.getOrElse(1) { "" }
+            val summary = parts.getOrElse(2) { "formato=?" }
+            val atMs = System.currentTimeMillis()
+            urlCache[youtubeId] = CachedUrl(audio, atMs)
+            videoUrlCache[youtubeId] = CachedUrl(video.ifBlank { audio }, atMs)
+            StreamingDebugLogger.log(
+                context,
+                "resolveAvStreamUrls($youtubeUrl) OK en ${atMs - started} ms " +
+                    "resolución con vídeo nº $count -- $summary",
+            )
+            return video to audio
+        } catch (e: Exception) {
+            val msg = e.message.orEmpty()
+            StreamingDebugLogger.log(
+                context,
+                "resolveAvStreamUrls($youtubeUrl) FALLÓ en ${System.currentTimeMillis() - started} ms " +
+                    "resolución con vídeo nº $count -- ${e.javaClass.simpleName}: ${msg.take(400)}",
+            )
+            if (msg.contains("rate-limited", ignoreCase = true) ||
+                msg.contains("rate limited", ignoreCase = true)
+            ) {
+                rateLimitedUntilMs = System.currentTimeMillis() + RATE_LIMIT_BLOCK_MS
+                _rateLimited.value = true
+                throw YoutubeRateLimitedException(RATE_LIMIT_MESSAGE)
+            }
+            if (UNAVAILABLE_MARKERS.any { msg.contains(it, ignoreCase = true) }) markUnavailable(youtubeId)
+            throw e
+        }
     }
 
     /**
@@ -118,20 +216,28 @@ class StreamResolver @Inject constructor(
      * reproductor. Siempre lanza `LazyStreamResolutionException`.
      */
     fun resolveLazyBlocking(youtubeId: String): String {
-        val cached = urlCache[youtubeId]
-        if (cached != null && System.currentTimeMillis() - cached.atMs < CACHE_TTL_MS) {
-            return cached.url
-        }
-        return try {
-            resolveBlocking("https://youtu.be/$youtubeId", youtubeId)
-        } catch (e: LazyStreamResolutionException) {
-            throw e
-        } catch (e: Exception) {
-            throw LazyStreamResolutionException(
-                "resolución perezosa de $youtubeId falló: " +
-                    "${e.javaClass.simpleName}: ${e.message?.take(300)}",
-                e,
-            )
+        synchronized(lockFor(youtubeId)) {
+            val cached = urlCache[youtubeId]
+            if (cached != null && System.currentTimeMillis() - cached.atMs < CACHE_TTL_MS) {
+                return cached.url
+            }
+            return try {
+                // S039 (H15) -- en modo vídeo, audio y vídeo salen de una
+                // sola extracción de yt-dlp (no dos resoluciones por tema).
+                if (youtubeId in videoWantedIds) {
+                    resolveAvBlocking(youtubeId).second
+                } else {
+                    resolveBlocking("https://youtu.be/$youtubeId", youtubeId)
+                }
+            } catch (e: LazyStreamResolutionException) {
+                throw e
+            } catch (e: Exception) {
+                throw LazyStreamResolutionException(
+                    "resolución perezosa de $youtubeId falló: " +
+                        "${e.javaClass.simpleName}: ${e.message?.take(300)}",
+                    e,
+                )
+            }
         }
     }
 
@@ -257,6 +363,16 @@ class StreamResolver @Inject constructor(
          * Construye la URI perezosa de un vídeo.
          */
         fun lazyUri(youtubeId: String): String = "$LAZY_SCHEME://$youtubeId"
+
+        /** S039 (H15) -- pista de vídeo pendiente de resolver (modo vídeo). */
+        const val VIDEO_LAZY_SCHEME = "mimoo-ytv"
+
+        fun videoLazyUri(youtubeId: String): String = "$VIDEO_LAZY_SCHEME://$youtubeId"
+
+        fun youtubeIdOfVideoLazyUri(uri: String?): String? {
+            if (uri == null || !uri.startsWith("$VIDEO_LAZY_SCHEME://")) return null
+            return uri.removePrefix("$VIDEO_LAZY_SCHEME://").ifBlank { null }
+        }
 
         /**
          * Video id of a lazy URI, or null if the URI is not lazy.

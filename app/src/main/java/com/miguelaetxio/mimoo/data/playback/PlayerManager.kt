@@ -300,6 +300,10 @@ data class PlaybackState(
      * reproductor muestra el botón «No es de este género».
      */
     val miMooutCastGenre: String? = null,
+    /** S039 (H15) -- selector Audio | Vídeo del reproductor: `true` = vídeo. */
+    val videoMode: Boolean = false,
+    /** S039 (H15) -- ancho/alto del vídeo que suena (0f si no hay vídeo). */
+    val videoAspectRatio: Float = 0f,
     /**
      * S039 -- YouTube limitó la sesión de yt-dlp del móvil
      * («rate-limited»). Se deja de resolver y se avisa en pantalla en
@@ -695,6 +699,16 @@ class PlayerManager @Inject constructor(
         // ya descartada en su día). Mejor dejar que cada tema conserve
         // sus propios altibajos de volumen.
         player.addListener(object : Player.Listener {
+            // S039 (H15) -- proporción del vídeo para el reproductor.
+            override fun onVideoSizeChanged(videoSize: androidx.media3.common.VideoSize) {
+                val ratio = if (videoSize.width > 0 && videoSize.height > 0) {
+                    videoSize.width * videoSize.pixelWidthHeightRatio / videoSize.height
+                } else {
+                    0f
+                }
+                _state.value = _state.value.copy(videoAspectRatio = ratio)
+            }
+
             // S037 -- quién pausa/reanuda y por qué (asistente de voz, foco, ruido, usuario).
             override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
                 StreamingDebugLogger.log(
@@ -4710,9 +4724,88 @@ class PlayerManager @Inject constructor(
         )
     }
 
+    /**
+     * S039 (H15) -- selector Audio | Vídeo. Rehace la pista actual y las
+     * siguientes con o sin vídeo, sin cambiar de tema ni de segundo.
+     * ---
+     * S039 (H15) -- Audio | Video toggle: rebuilds the current and
+     * upcoming items with or without video, keeping position.
+     */
+    fun setVideoMode(enabled: Boolean) {
+        if (videoMode == enabled) return
+        videoMode = enabled
+        if (!enabled) streamResolver.clearVideoWanted()
+        _state.value = _state.value.copy(videoMode = enabled, videoAspectRatio = 0f)
+        applyVideoTrackEnabled()
+        val current = player.currentMediaItemIndex
+        val count = player.mediaItemCount
+        if (current < 0 || count == 0 || queueItems.size != count) return
+        val position = player.currentPosition
+        val wasPlaying = player.playWhenReady
+        val rebuilt = (current until count).map { toMediaItem(queueItems[it]) }
+        player.replaceMediaItems(current, count, rebuilt)
+        player.seekTo(current, position)
+        player.prepare()
+        player.playWhenReady = wasPlaying
+        StreamingDebugLogger.log(
+            appContext,
+            "modo ${if (enabled) "VÍDEO" else "AUDIO"}: rehechas ${count - current} pistas desde la actual, " +
+                "seguimos en ${position / 1000} s",
+        )
+    }
+
+    /** S039 (H15) -- superficies de vídeo en pantalla (reproductor y pantalla completa). */
+    private val videoTextureViews = mutableListOf<android.view.TextureView>()
+
+    /** La UI muestra el vídeo en [view]; si no hay ninguna, no se decodifica ni se pide vídeo. */
+    fun attachVideoView(view: android.view.TextureView) {
+        videoTextureViews.remove(view)
+        videoTextureViews += view
+        player.setVideoTextureView(view)
+        applyVideoTrackEnabled()
+    }
+
+    fun detachVideoView(view: android.view.TextureView) {
+        val wasActive = videoTextureViews.lastOrNull() === view
+        videoTextureViews.remove(view)
+        if (wasActive) {
+            player.clearVideoTextureView(view)
+            videoTextureViews.lastOrNull()?.let { player.setVideoTextureView(it) }
+        }
+        applyVideoTrackEnabled()
+    }
+
+    /**
+     * Con la pantalla apagada o el reproductor cerrado no hay superficie:
+     * la pista de vídeo se desactiva y solo se carga el audio.
+     */
+    private fun applyVideoTrackEnabled() {
+        val disable = !videoMode || videoTextureViews.isEmpty()
+        val params = player.trackSelectionParameters
+        if (params.disabledTrackTypes.contains(androidx.media3.common.C.TRACK_TYPE_VIDEO) == disable) return
+        player.trackSelectionParameters = params.buildUpon()
+            .setTrackTypeDisabled(androidx.media3.common.C.TRACK_TYPE_VIDEO, disable)
+            .build()
+    }
+
+    /**
+     * S039 (H15) -- modo vídeo (Miguel Ángel, 26/12). Las pistas de
+     * YouTube se marcan con `customCacheKey` + `mediaId` = id de YouTube
+     * para que LazyYoutubeDataSource las monte como audio + vídeo.
+     */
+    @Volatile
+    private var videoMode = false
+
     private fun toMediaItem(item: QueueItem): MediaItem =
         MediaItem.Builder()
             .setUri(item.uri)
+            .apply {
+                val videoId = item.youtubeId
+                if (videoMode && !item.isLocal && !videoId.isNullOrBlank()) {
+                    setMediaId(videoId)
+                    setCustomCacheKey(LazyYoutubeDataSource.VIDEO_MODE_CACHE_KEY)
+                }
+            }
             .setMediaMetadata(
                 MediaMetadata.Builder()
                     .setTitle(item.title)

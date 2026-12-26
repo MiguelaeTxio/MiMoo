@@ -83,3 +83,63 @@ def _format_summary(info: dict) -> str:
     if note:
         parts.append("nota=" + str(note))
     return " ".join(parts)
+
+
+VIDEO_MAX_HEIGHT = 720
+
+
+def resolve_av_stream_urls(youtube_url: str, cookies_path: str = None) -> str:
+    """
+    S039 (H15) -- video mode. Returns "video_url<TAB>audio_url<TAB>
+    summary" from ONE yt-dlp extraction: best video-only stream up to
+    720p (H.264 preferred for hardware decoding) plus the best audio.
+    If the video has no separate video stream, video_url is empty.
+    ---
+    S039 (H15) -- modo vídeo (Miguel Angel, 26/12). Devuelve "url de
+    video<TAB>url de audio<TAB>resumen" con UNA sola extraccion de
+    yt-dlp: el mejor video sin audio hasta 720p (preferente H.264, que
+    el movil decodifica por hardware) y el mejor audio. Si no hay video
+    separado, la url de video va vacia.
+    """
+    fmt = (
+        "bestvideo[height<=%d][vcodec^=avc1]+bestaudio/"
+        "bestvideo[height<=%d]+bestaudio/bestaudio"
+    ) % (VIDEO_MAX_HEIGHT, VIDEO_MAX_HEIGHT)
+    options = {
+        "format": fmt,
+        "quiet": True,
+        "no_warnings": True,
+        "noplaylist": True,
+        "http_headers": {
+            "User-Agent": (
+                "Mozilla/5.0 (Linux; Android 10; K) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/124.0.0.0 Mobile Safari/537.36"
+            ),
+        },
+    }
+    if cookies_path and os.path.isfile(cookies_path):
+        options["cookiefile"] = cookies_path
+    with yt_dlp.YoutubeDL(options) as ydl:
+        info = ydl.extract_info(youtube_url, download=False)
+        requested = info.get("requested_formats") or []
+        video = next((f for f in requested if f.get("vcodec") not in (None, "none")), None)
+        audio = next((f for f in requested if f.get("acodec") not in (None, "none")), None)
+        if audio is None:
+            audio = info
+        audio_url = audio.get("url")
+        if not audio_url:
+            raise RuntimeError(
+                "yt-dlp no devolvio una URL de audio para: " + youtube_url
+            )
+        video_url = (video or {}).get("url") or ""
+        summary = _format_summary(audio)
+        if video is not None:
+            summary += " video=%s %sp %s" % (
+                video.get("format_id") or "?",
+                video.get("height") or "?",
+                video.get("vcodec") or "?",
+            )
+        else:
+            summary += " video=ninguno"
+        return video_url + "\t" + audio_url + "\t" + summary
