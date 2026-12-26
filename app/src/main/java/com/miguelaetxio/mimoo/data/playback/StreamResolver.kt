@@ -57,6 +57,8 @@ class YoutubeRateLimitedException(message: String) : LazyStreamResolutionExcepti
 @Singleton
 class StreamResolver @Inject constructor(
     private val cookiesManager: CookiesManager,
+    // S039 (H15) -- calidad máxima del vídeo en directo (Ajustes).
+    private val uiPreferencesManager: com.miguelaetxio.mimoo.data.access.UiPreferencesManager,
     @dagger.hilt.android.qualifiers.ApplicationContext private val context: android.content.Context,
 ) {
 
@@ -161,7 +163,12 @@ class StreamResolver @Inject constructor(
         val count = resolutionCount.incrementAndGet()
         try {
             val resolved = Python.getInstance().getModule("resolver")
-                .callAttr("resolve_av_stream_urls", youtubeUrl, cookiesManager.cookiesFilePathOrNull())
+                .callAttr(
+                    "resolve_av_stream_urls",
+                    youtubeUrl,
+                    cookiesManager.cookiesFilePathOrNull(),
+                    uiPreferencesManager.videoStreamMaxHeight.value,
+                )
                 .toString()
             val parts = resolved.split('\t', limit = 3)
             val video = parts.getOrElse(0) { "" }

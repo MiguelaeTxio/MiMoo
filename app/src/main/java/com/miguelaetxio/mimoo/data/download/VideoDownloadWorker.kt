@@ -25,6 +25,8 @@ class VideoDownloadWorker @AssistedInject constructor(
     @Assisted workerParams: WorkerParameters,
     private val cookiesManager: CookiesManager,
     private val concurrencyLimiter: DownloadConcurrencyLimiter,
+    // S039 (H15) -- calidad máxima del vídeo descargado (Ajustes).
+    private val uiPreferencesManager: com.miguelaetxio.mimoo.data.access.UiPreferencesManager,
 ) : CoroutineWorker(appContext, workerParams) {
 
     companion object {
@@ -50,6 +52,7 @@ class VideoDownloadWorker @AssistedInject constructor(
                             base,
                             null,
                             cookiesManager.cookiesFilePathOrNull(),
+                            uiPreferencesManager.videoDownloadMaxHeight.value,
                         )
                         .toString()
                     val size = java.io.File(path).length()

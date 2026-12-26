@@ -307,6 +307,7 @@ def download_video_only(
     output_base_path: str,
     progress_listener=None,
     cookies_path: str = None,
+    max_height: int = 720,
 ) -> str:
     """
     S039 (H15) -- "download complete" option (Miguel Angel, 26/12):
@@ -338,9 +339,9 @@ def download_video_only(
 
     ydl_opts = {
         "format": (
-            "bestvideo[height<=720][vcodec^=avc1][ext=mp4]/"
-            "bestvideo[height<=720][ext=mp4]/bestvideo[height<=720]"
-        ),
+            "bestvideo[height<=%d][vcodec^=avc1][ext=mp4]/"
+            "bestvideo[height<=%d][ext=mp4]/bestvideo[height<=%d]"
+        ) % (max_height, max_height, max_height),
         "outtmpl": output_base_path + ".%(ext)s",
         "noplaylist": True,
         "http_headers": {

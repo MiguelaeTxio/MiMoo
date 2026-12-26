@@ -88,7 +88,7 @@ def _format_summary(info: dict) -> str:
 VIDEO_MAX_HEIGHT = 720
 
 
-def resolve_av_stream_urls(youtube_url: str, cookies_path: str = None) -> str:
+def resolve_av_stream_urls(youtube_url: str, cookies_path: str = None, max_height: int = VIDEO_MAX_HEIGHT) -> str:
     """
     S039 (H15) -- video mode. Returns "video_url<TAB>audio_url<TAB>
     summary" from ONE yt-dlp extraction: best video-only stream up to
@@ -104,7 +104,7 @@ def resolve_av_stream_urls(youtube_url: str, cookies_path: str = None) -> str:
     fmt = (
         "bestvideo[height<=%d][vcodec^=avc1]+bestaudio/"
         "bestvideo[height<=%d]+bestaudio/bestaudio"
-    ) % (VIDEO_MAX_HEIGHT, VIDEO_MAX_HEIGHT)
+    ) % (max_height, max_height)
     options = {
         "format": fmt,
         "quiet": True,

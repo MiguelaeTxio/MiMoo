@@ -28,6 +28,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
@@ -688,6 +689,10 @@ class PlayerManager @Inject constructor(
     }
 
     init {
+        // S039 (H15) -- cambio de calidad del vídeo en directo en Ajustes.
+        managerScope.launch(Dispatchers.Main) {
+            uiPreferencesManager.videoStreamMaxHeight.drop(1).collect { onVideoStreamQualityChanged() }
+        }
         // S037 -- petición explícita de Miguel Ángel: la nivelación de
         // audio en tiempo real (Opción A de 2026-08-23, DynamicsProcessing
         // en AudioNormalizer.kt, ya eliminado) se ha quitado por
@@ -4752,6 +4757,17 @@ class PlayerManager @Inject constructor(
             "modo ${if (enabled) "VÍDEO" else "AUDIO"}: rehechas ${count - current} pistas desde la actual, " +
                 "seguimos en ${position / 1000} s",
         )
+    }
+
+    /**
+     * S039 (H15) -- al cambiar la calidad del vídeo en directo en
+     * Ajustes, el vídeo que suena se vuelve a pedir con la nueva.
+     */
+    fun onVideoStreamQualityChanged() {
+        if (!videoMode) return
+        player.currentMediaItem?.mediaId?.takeIf { it.isNotBlank() }?.let { streamResolver.invalidate(it) }
+        setVideoMode(false)
+        setVideoMode(true)
     }
 
     /** S039 (H15) -- superficies de vídeo en pantalla (reproductor y pantalla completa). */

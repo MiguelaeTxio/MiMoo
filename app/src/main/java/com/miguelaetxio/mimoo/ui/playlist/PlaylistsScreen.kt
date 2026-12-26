@@ -176,8 +176,9 @@ fun PlaylistsScreen(
             title = { Text("Descargar «${playlist.name}»") },
             text = {
                 Text(
-                    "«Audio y vídeo» baja además el vídeo de cada tema (hasta 720p) para verlo " +
-                        "sin conexión. Ocupa mucho más: unos 30-60 MB por tema."
+                    "«Audio y vídeo» baja además el vídeo de cada tema para verlo sin conexión, " +
+                        "en la calidad elegida en Ajustes > Vídeo. Ocupa mucho más: a 720p, unos " +
+                        "30-60 MB por tema."
                 )
             },
             confirmButton = {

@@ -36,6 +36,9 @@ import javax.inject.Singleton
  * quota is injected directly (`PlayerManager`/`SettingsViewModel`)
  * since only those two spots need it.
  */
+/** S039 (H15) -- alturas de vídeo que se pueden elegir en Ajustes. */
+val VIDEO_HEIGHT_OPTIONS = listOf(360, 480, 720, 1080)
+
 @Singleton
 class UiPreferencesManager @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -80,6 +83,13 @@ class UiPreferencesManager @Inject constructor(
         // extranjera y hay mucho más donde elegir (más precisión sin
         // quedarse corto de candidatos).
         const val KEY_RADIO_YEAR_WINDOW = "radio_year_window"
+
+        // S039 (H15) -- calidad máxima de vídeo (alto en píxeles),
+        // Miguel Ángel 26/12: «la calidad debe poder elegirse». Una
+        // para el vídeo en directo y otra para el vídeo descargado.
+        const val KEY_VIDEO_STREAM_MAX_HEIGHT = "video_stream_max_height"
+        const val KEY_VIDEO_DOWNLOAD_MAX_HEIGHT = "video_download_max_height"
+        const val DEFAULT_VIDEO_MAX_HEIGHT = 720
         const val DEFAULT_RADIO_YEAR_WINDOW = 10
 
         // S027 -- rediseño completo del cupo de Radio, orden textual de
@@ -159,6 +169,30 @@ class UiPreferencesManager @Inject constructor(
         val clamped = stepped.coerceIn(0, 100)
         prefs.edit { putInt(KEY_RADIO_GENRE_MATCH_THRESHOLD_PERCENT, clamped) }
         _radioGenreMatchThresholdPercent.value = clamped
+    }
+
+    /** S039 (H15) -- ver KEY_VIDEO_STREAM_MAX_HEIGHT. */
+    private val _videoStreamMaxHeight = MutableStateFlow(
+        prefs.getInt(KEY_VIDEO_STREAM_MAX_HEIGHT, DEFAULT_VIDEO_MAX_HEIGHT)
+    )
+    val videoStreamMaxHeight: StateFlow<Int> = _videoStreamMaxHeight.asStateFlow()
+
+    fun setVideoStreamMaxHeight(height: Int) {
+        val valid = height.takeIf { it in VIDEO_HEIGHT_OPTIONS } ?: DEFAULT_VIDEO_MAX_HEIGHT
+        prefs.edit { putInt(KEY_VIDEO_STREAM_MAX_HEIGHT, valid) }
+        _videoStreamMaxHeight.value = valid
+    }
+
+    /** S039 (H15) -- ver KEY_VIDEO_DOWNLOAD_MAX_HEIGHT. */
+    private val _videoDownloadMaxHeight = MutableStateFlow(
+        prefs.getInt(KEY_VIDEO_DOWNLOAD_MAX_HEIGHT, DEFAULT_VIDEO_MAX_HEIGHT)
+    )
+    val videoDownloadMaxHeight: StateFlow<Int> = _videoDownloadMaxHeight.asStateFlow()
+
+    fun setVideoDownloadMaxHeight(height: Int) {
+        val valid = height.takeIf { it in VIDEO_HEIGHT_OPTIONS } ?: DEFAULT_VIDEO_MAX_HEIGHT
+        prefs.edit { putInt(KEY_VIDEO_DOWNLOAD_MAX_HEIGHT, valid) }
+        _videoDownloadMaxHeight.value = valid
     }
 
     /** S027 -- ver el kdoc de KEY_RADIO_YEAR_WINDOW. Solo 5 o 10 -- se recorta a lo más cercano de los dos. */

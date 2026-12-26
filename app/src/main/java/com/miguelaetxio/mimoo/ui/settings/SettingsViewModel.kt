@@ -543,6 +543,18 @@ class SettingsViewModel @Inject constructor(
         uiPreferencesManager.setRadioYearWindow(years)
     }
 
+    /** S039 (H15) -- calidad máxima de vídeo (en directo / descargado). */
+    val videoStreamMaxHeight: StateFlow<Int> = uiPreferencesManager.videoStreamMaxHeight
+    val videoDownloadMaxHeight: StateFlow<Int> = uiPreferencesManager.videoDownloadMaxHeight
+
+    fun setVideoStreamMaxHeight(height: Int) {
+        uiPreferencesManager.setVideoStreamMaxHeight(height)
+    }
+
+    fun setVideoDownloadMaxHeight(height: Int) {
+        uiPreferencesManager.setVideoDownloadMaxHeight(height)
+    }
+
     /**
      * S026 -- umbral de coincidencia de género de la Radio (%
      * mínimo de intersección/unión de géneros específicos, ver

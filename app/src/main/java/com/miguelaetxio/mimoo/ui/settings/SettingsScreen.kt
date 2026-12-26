@@ -1344,6 +1344,51 @@ fun SettingsScreen(
 
             Spacer(Modifier.height(12.dp))
 
+            // S039 (H15) -- calidad de vídeo, Miguel Ángel 26/12: «la
+            // calidad debe poder elegirse». Directo y descarga aparte.
+            val videoStreamMaxHeight by viewModel.videoStreamMaxHeight.collectAsState()
+            val videoDownloadMaxHeight by viewModel.videoDownloadMaxHeight.collectAsState()
+            SettingsAccordionSection(
+                title = "Vídeo",
+                expanded = expandedSection == "video",
+                onToggle = {
+                    expandedSection = if (expandedSection == "video") null else "video"
+                },
+            ) {
+                Text("Calidad máxima del vídeo en directo (modo «Vídeo» del reproductor)")
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    com.miguelaetxio.mimoo.data.access.VIDEO_HEIGHT_OPTIONS.forEach { h ->
+                        FilterChip(
+                            selected = videoStreamMaxHeight == h,
+                            onClick = { viewModel.setVideoStreamMaxHeight(h) },
+                            label = { Text("${h}p") },
+                        )
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    "Calidad máxima del vídeo descargado («Audio y vídeo» en Listas). A 1080p un " +
+                        "tema puede ocupar más de 100 MB."
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    com.miguelaetxio.mimoo.data.access.VIDEO_HEIGHT_OPTIONS.forEach { h ->
+                        FilterChip(
+                            selected = videoDownloadMaxHeight == h,
+                            onClick = { viewModel.setVideoDownloadMaxHeight(h) },
+                            label = { Text("${h}p") },
+                        )
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(12.dp))
+
             // Fix real (2026-07-24, debug_error.txt de Miguel Ángel):
             // cookies de YouTube para que yt-dlp pueda descargar
             // vídeos restringidos por edad ("Sign in to confirm your
