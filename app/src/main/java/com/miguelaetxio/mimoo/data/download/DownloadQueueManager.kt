@@ -113,6 +113,33 @@ class DownloadQueueManager @Inject constructor(
      * en vez de [enqueue] por pista. Repetir [enqueue] miles de veces
      * hizo petar la app (S037, 3017 pistas).
      */
+    /**
+     * S039 (H15) -- opción «Audio y vídeo»: encola la descarga de la
+     * pista de vídeo de [youtubeId] (ver VideoDownloadWorker). Si ya
+     * está en cola o bajada, no hace nada.
+     */
+    fun enqueueVideo(youtubeId: String, title: String) {
+        val request = OneTimeWorkRequestBuilder<VideoDownloadWorker>()
+            .setInputData(
+                Data.Builder()
+                    .putString(VideoDownloadWorker.KEY_YOUTUBE_ID, youtubeId)
+                    .putString(VideoDownloadWorker.KEY_TITLE, title)
+                    .build()
+            )
+            .setConstraints(
+                androidx.work.Constraints.Builder()
+                    .setRequiredNetworkType(androidx.work.NetworkType.CONNECTED)
+                    .build()
+            )
+            .addTag("video")
+            .build()
+        workManager.enqueueUniqueWork(
+            VideoDownloadWorker.uniqueWorkName(youtubeId),
+            androidx.work.ExistingWorkPolicy.KEEP,
+            request,
+        )
+    }
+
     suspend fun enqueueMissingBatch(tracks: List<SearchResultTrack>) {
         if (tracks.isEmpty()) return
         repository.requeueMissingBatch(tracks.map { it.youtubeId })

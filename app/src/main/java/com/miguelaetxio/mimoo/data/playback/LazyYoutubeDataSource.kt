@@ -70,7 +70,7 @@ object LazyYoutubeDataSource {
         val base = DefaultMediaSourceFactory(
             ResolvingDataSource.Factory(DefaultDataSource.Factory(context), resolver),
         ).setLoadErrorHandlingPolicy(NoRetryOnLazyFailurePolicy())
-        return VideoModeMediaSourceFactory(base, streamResolver)
+        return VideoModeMediaSourceFactory(base, streamResolver, context.applicationContext)
     }
 
     /** S039 (H15) -- archivo local al que vuelve la pista de vídeo de un tema descargado. */
@@ -99,6 +99,7 @@ object LazyYoutubeDataSource {
     private class VideoModeMediaSourceFactory(
         private val delegate: DefaultMediaSourceFactory,
         private val streamResolver: StreamResolver,
+        private val context: Context,
     ) : MediaSource.Factory by delegate {
         override fun createMediaSource(mediaItem: androidx.media3.common.MediaItem): MediaSource {
             val local = mediaItem.localConfiguration
@@ -110,11 +111,16 @@ object LazyYoutubeDataSource {
             if (youtubeId == null) return delegate.createMediaSource(mediaItem)
             streamResolver.markVideoWanted(youtubeId)
             val audio = delegate.createMediaSource(mediaItem)
+            // S039 (H15) -- vídeo ya descargado («Audio y vídeo»): se
+            // usa el archivo, sin red.
+            val videoFile = com.miguelaetxio.mimoo.data.download.VideoFiles.find(context, youtubeId)
             // S039 (H15) -- tema descargado: el archivo como respaldo.
             val audioUri = local?.uri
             val isLocalFile = audioUri != null &&
                 (audioUri.scheme == null || audioUri.scheme == "file" || audioUri.scheme == "content")
-            val videoUri = if (isLocalFile) {
+            val videoUri = if (videoFile != null) {
+                Uri.fromFile(videoFile)
+            } else if (isLocalFile) {
                 Uri.parse(StreamResolver.videoLazyUri(youtubeId)).buildUpon()
                     .appendQueryParameter(LOCAL_FALLBACK_PARAM, audioUri.toString())
                     .build()

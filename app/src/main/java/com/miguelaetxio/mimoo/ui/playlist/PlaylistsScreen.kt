@@ -46,6 +46,7 @@ fun PlaylistsScreen(
     var showCreateDialog by remember { mutableStateOf(false) }
     var playlistPendingRename by remember { mutableStateOf<Playlist?>(null) }
     var playlistPendingDelete by remember { mutableStateOf<Playlist?>(null) }
+    var playlistPendingDownload by remember { mutableStateOf<Playlist?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
 
     // H07 PARTE 1 -- aviso cuando crear/borrar se rechaza por falta de conexión.
@@ -157,7 +158,7 @@ fun PlaylistsScreen(
                                 onPlay = { viewModel.playPlaylist(playlist.id) },
                                 onPlayShuffled = { viewModel.playPlaylistShuffled(playlist.id) },
                                 onToggleFavorite = { viewModel.toggleFavoritePlaylist(activity, playlist.id) },
-                                onDownload = { viewModel.downloadPlaylist(playlist.id, playlist.name) },
+                                onDownload = { playlistPendingDownload = playlist },
                                 onRename = { playlistPendingRename = playlist },
                                 onDelete = { playlistPendingDelete = playlist },
                             )
@@ -166,6 +167,32 @@ fun PlaylistsScreen(
                 }
             }
         }
+    }
+
+    // S039 (H15) -- descargar lista: solo audio (por defecto) o audio y vídeo.
+    playlistPendingDownload?.let { playlist ->
+        com.miguelaetxio.mimoo.ui.common.MiMooAlertDialog(
+            onDismissRequest = { playlistPendingDownload = null },
+            title = { Text("Descargar «${playlist.name}»") },
+            text = {
+                Text(
+                    "«Audio y vídeo» baja además el vídeo de cada tema (hasta 720p) para verlo " +
+                        "sin conexión. Ocupa mucho más: unos 30-60 MB por tema."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    viewModel.downloadPlaylist(playlist.id, playlist.name)
+                    playlistPendingDownload = null
+                }) { Text("Solo audio") }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    viewModel.downloadPlaylist(playlist.id, playlist.name, withVideo = true)
+                    playlistPendingDownload = null
+                }) { Text("Audio y vídeo") }
+            },
+        )
     }
 
     if (showCreateDialog) {

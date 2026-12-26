@@ -83,6 +83,8 @@ class PlaylistsViewModel @Inject constructor(
     // ---
     // S037 (H04) -- "Descargar lista" desde el listado de listas.
     private val downloadQueueManager: com.miguelaetxio.mimoo.data.download.DownloadQueueManager,
+    // S039 (H15) -- para saber qué vídeos están ya descargados.
+    @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PlaylistsUiState())
@@ -159,9 +161,22 @@ class PlaylistsViewModel @Inject constructor(
      * YouTube que bajar. Usa el mismo DownloadQueueManager.enqueue()
      * que cualquier otra descarga pedida por el usuario.
      */
-    fun downloadPlaylist(playlistId: Long, playlistName: String) {
+    fun downloadPlaylist(playlistId: Long, playlistName: String, withVideo: Boolean = false) {
         viewModelScope.launch {
-            val pending = repository.getTracksForPlaylistOnce(playlistId).filter { track ->
+            val allTracks = repository.getTracksForPlaylistOnce(playlistId)
+            // S039 (H15) -- opción «Audio y vídeo» (Miguel Ángel, 26/12):
+            // además del audio que falte, la pista de vídeo de TODOS los
+            // temas de la lista, también los que ya tenían el audio.
+            var videosQueued = 0
+            if (withVideo) {
+                allTracks.filter { !it.isSyntheticLocalTrack() }.forEach { track ->
+                    if (com.miguelaetxio.mimoo.data.download.VideoFiles.find(appContext, track.youtubeId) == null) {
+                        downloadQueueManager.enqueueVideo(track.youtubeId, track.title)
+                        videosQueued++
+                    }
+                }
+            }
+            val pending = allTracks.filter { track ->
                 track.downloadStatus !in ALREADY_HANDLED_STATUSES &&
                     !track.isSyntheticLocalTrack()
             }
@@ -175,10 +190,12 @@ class PlaylistsViewModel @Inject constructor(
                 )
             }
             _uiState.value = _uiState.value.copy(
-                syncBlockedMessage = if (pending.isEmpty()) {
-                    "\"$playlistName\": no queda nada por descargar."
-                } else {
-                    "\"$playlistName\": ${pending.size} tema(s) puestos a descargar."
+                syncBlockedMessage = when {
+                    withVideo && (pending.isNotEmpty() || videosQueued > 0) ->
+                        "\"$playlistName\": ${pending.size} audio(s) y $videosQueued vídeo(s) puestos a descargar."
+                    pending.isEmpty() && (!withVideo || videosQueued == 0) ->
+                        "\"$playlistName\": no queda nada por descargar."
+                    else -> "\"$playlistName\": ${pending.size} tema(s) puestos a descargar."
                 },
             )
         }

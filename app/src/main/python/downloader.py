@@ -300,3 +300,68 @@ def _embed_youtube_id_tag(opus_path: str, ffmpeg_bin: str, youtube_id: str) -> N
 
     os.replace(tagged_path, opus_path)
 
+
+
+def download_video_only(
+    youtube_url: str,
+    output_base_path: str,
+    progress_listener=None,
+    cookies_path: str = None,
+) -> str:
+    """
+    S039 (H15) -- "download complete" option (Miguel Angel, 26/12):
+    downloads ONLY the video stream (no audio, up to 720p, H.264/mp4
+    preferred) next to the existing audio-only library. Returns the
+    final file path. The audio of the track keeps coming from the
+    .opus already downloaded; ExoPlayer merges both at playback.
+    ---
+    S039 (H15) -- opcion «descargar completo» (Miguel Angel, 26/12):
+    baja SOLO la pista de video (sin audio, hasta 720p, preferente
+    H.264/mp4) junto a la biblioteca de solo audio. Devuelve la ruta
+    final. El audio sigue saliendo del .opus ya descargado; ExoPlayer
+    junta los dos al reproducir.
+    """
+    last_reported = -1
+
+    def _progress_hook(d):
+        nonlocal last_reported
+        if progress_listener is None or d.get("status") != "downloading":
+            return
+        total = d.get("total_bytes") or d.get("total_bytes_estimate")
+        downloaded = d.get("downloaded_bytes")
+        if not total or downloaded is None:
+            return
+        percent = min(99, int(downloaded * 100 / total))
+        if percent - last_reported >= 2:
+            last_reported = percent
+            progress_listener.onProgress(percent)
+
+    ydl_opts = {
+        "format": (
+            "bestvideo[height<=720][vcodec^=avc1][ext=mp4]/"
+            "bestvideo[height<=720][ext=mp4]/bestvideo[height<=720]"
+        ),
+        "outtmpl": output_base_path + ".%(ext)s",
+        "noplaylist": True,
+        "http_headers": {
+            "User-Agent": (
+                "Mozilla/5.0 (Linux; Android 10; K) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/124.0.0.0 Mobile Safari/537.36"
+            ),
+        },
+        "quiet": True,
+        "no_warnings": True,
+        "progress_hooks": [_progress_hook],
+    }
+    if cookies_path and os.path.isfile(cookies_path):
+        ydl_opts["cookiefile"] = cookies_path
+    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+        info = ydl.extract_info(youtube_url, download=True)
+        downloads = info.get("requested_downloads") or []
+        path = downloads[0].get("filepath") if downloads else None
+        if not path:
+            path = ydl.prepare_filename(info)
+    if not path or not os.path.isfile(path):
+        raise RuntimeError("yt-dlp no dejo el archivo de video para: " + youtube_url)
+    return path
