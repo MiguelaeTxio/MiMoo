@@ -67,6 +67,8 @@ class MiMooApp : Application(), Configuration.Provider {
         }
         installCrashLogger()
         logPreviousExitReasons()
+        // S039 (H15) -- índice de vídeos descargados, fuera del hilo principal.
+        Thread { runCatching { com.miguelaetxio.mimoo.data.download.VideoFiles.warmUp(this) } }.start()
 
         // S038 -- log real 2026-12-04 19:24 (miMooutCast Pop, recién
         // abierta la app): los 4 intentos encontraron un enlace validado
@@ -186,9 +188,15 @@ class MiMooApp : Application(), Configuration.Provider {
                     android.app.ApplicationExitInfo.REASON_OTHER -> "otro"
                     else -> "motivo ${info.reason}"
                 }
+                // ANR: la pila del hilo principal («"main"»), que es la que dice qué lo bloqueó.
                 val trace = if (info.reason == android.app.ApplicationExitInfo.REASON_ANR) {
                     runCatching {
-                        info.traceInputStream?.bufferedReader()?.useLines { it.take(40).joinToString(" | ") }
+                        info.traceInputStream?.bufferedReader()?.useLines { lines ->
+                            lines.dropWhile { !it.startsWith("\"main\"") }
+                                .takeWhile { it.isNotBlank() }
+                                .take(60)
+                                .joinToString(" | ") { it.trim() }
+                        }
                     }.getOrNull()
                 } else {
                     null
@@ -197,7 +205,7 @@ class MiMooApp : Application(), Configuration.Provider {
                     this,
                     "proceso anterior terminó ${fmt.format(java.util.Date(info.timestamp))}: $reason -- " +
                         "${info.description ?: "sin descripción"} (pss=${info.pss / 1024} MB)" +
-                        (trace?.let { " -- traza: ${it.take(2000)}" } ?: ""),
+                        (trace?.let { " -- hilo principal: ${it.take(4000)}" } ?: ""),
                 )
             }
             infos.maxOfOrNull { it.timestamp }?.let { prefs.edit().putLong("last_seen_ts", it).apply() }

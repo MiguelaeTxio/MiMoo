@@ -56,6 +56,7 @@ class VideoDownloadWorker @AssistedInject constructor(
                         )
                         .toString()
                     val size = java.io.File(path).length()
+                    VideoFiles.register(applicationContext, youtubeId, java.io.File(path))
                     StreamingDebugLogger.log(
                         applicationContext,
                         "vídeo descargado '$title' ($youtubeId): ${size / (1024 * 1024)} MB en " +
