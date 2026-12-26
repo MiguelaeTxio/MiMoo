@@ -66,6 +66,7 @@ class MiMooApp : Application(), Configuration.Provider {
             Python.start(AndroidPlatform(this))
         }
         installCrashLogger()
+        logPreviousExitReasons()
 
         // S038 -- log real 2026-12-04 19:24 (miMooutCast Pop, recién
         // abierta la app): los 4 intentos encontraron un enlace validado
@@ -152,6 +153,58 @@ class MiMooApp : Application(), Configuration.Provider {
      * for removal once the bug is diagnosed — not a permanent
      * production tool.
      */
+    /**
+     * S039 (H15) -- 26/12: la app se cerró de golpe en modo vídeo y
+     * crash_log.txt no cambió (el manejador solo ve excepciones de
+     * Java). Al arrancar se apunta en streaming_debug.txt por qué murió
+     * el proceso las últimas veces (cierre nativo, ANR, falta de
+     * memoria, cerrada por el usuario...), según Android.
+     * ---
+     * S039 (H15) -- log why the previous processes died (native crash,
+     * ANR, low memory, user...), as reported by Android 11+.
+     */
+    private fun logPreviousExitReasons() {
+        if (android.os.Build.VERSION.SDK_INT < 30) return
+        try {
+            val am = getSystemService(android.app.ActivityManager::class.java) ?: return
+            val prefs = getSharedPreferences("exit_reasons", MODE_PRIVATE)
+            val lastSeen = prefs.getLong("last_seen_ts", 0L)
+            val infos = am.getHistoricalProcessExitReasons(packageName, 0, 5)
+                .filter { it.timestamp > lastSeen && it.processName == packageName }
+                .sortedBy { it.timestamp }
+            val fmt = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US)
+            for (info in infos) {
+                val reason = when (info.reason) {
+                    android.app.ApplicationExitInfo.REASON_CRASH -> "CIERRE POR ERROR (Java)"
+                    android.app.ApplicationExitInfo.REASON_CRASH_NATIVE -> "CIERRE POR ERROR NATIVO"
+                    android.app.ApplicationExitInfo.REASON_ANR -> "ANR (app colgada)"
+                    android.app.ApplicationExitInfo.REASON_LOW_MEMORY -> "falta de memoria"
+                    android.app.ApplicationExitInfo.REASON_USER_REQUESTED -> "cerrada por el usuario"
+                    android.app.ApplicationExitInfo.REASON_USER_STOPPED -> "detenida por el usuario"
+                    android.app.ApplicationExitInfo.REASON_SIGNALED -> "matada por señal ${info.status}"
+                    android.app.ApplicationExitInfo.REASON_EXIT_SELF -> "salida propia"
+                    android.app.ApplicationExitInfo.REASON_OTHER -> "otro"
+                    else -> "motivo ${info.reason}"
+                }
+                val trace = if (info.reason == android.app.ApplicationExitInfo.REASON_ANR) {
+                    runCatching {
+                        info.traceInputStream?.bufferedReader()?.useLines { it.take(40).joinToString(" | ") }
+                    }.getOrNull()
+                } else {
+                    null
+                }
+                com.miguelaetxio.mimoo.data.playback.StreamingDebugLogger.log(
+                    this,
+                    "proceso anterior terminó ${fmt.format(java.util.Date(info.timestamp))}: $reason -- " +
+                        "${info.description ?: "sin descripción"} (pss=${info.pss / 1024} MB)" +
+                        (trace?.let { " -- traza: ${it.take(2000)}" } ?: ""),
+                )
+            }
+            infos.maxOfOrNull { it.timestamp }?.let { prefs.edit().putLong("last_seen_ts", it).apply() }
+        } catch (_: Exception) {
+        }
+    }
+
     private fun installCrashLogger() {
         val defaultHandler = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
