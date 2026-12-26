@@ -47,6 +47,18 @@ object LazyYoutubeDataSource {
                 val uri = dataSpec.uri.toString()
                 // S039 (H15) -- pista de vídeo del modo vídeo.
                 StreamResolver.youtubeIdOfVideoLazyUri(uri)?.let { videoId ->
+                    // S039 (H15) -- tema descargado: si no hay red o el
+                    // vídeo no se puede traer, la pista de «vídeo» es el
+                    // propio archivo de audio y el tema suena igual.
+                    val fallback = dataSpec.uri.getQueryParameter(LOCAL_FALLBACK_PARAM)
+                    if (fallback != null) {
+                        if (!hasNetwork(context)) return dataSpec.withUri(Uri.parse(fallback))
+                        return try {
+                            dataSpec.withUri(Uri.parse(streamResolver.resolveVideoLazyBlocking(videoId)))
+                        } catch (e: Exception) {
+                            dataSpec.withUri(Uri.parse(fallback))
+                        }
+                    }
                     return dataSpec.withUri(Uri.parse(streamResolver.resolveVideoLazyBlocking(videoId)))
                 }
                 val id = StreamResolver.youtubeIdOfLazyUri(uri)
@@ -59,6 +71,15 @@ object LazyYoutubeDataSource {
             ResolvingDataSource.Factory(DefaultDataSource.Factory(context), resolver),
         ).setLoadErrorHandlingPolicy(NoRetryOnLazyFailurePolicy())
         return VideoModeMediaSourceFactory(base, streamResolver)
+    }
+
+    /** S039 (H15) -- archivo local al que vuelve la pista de vídeo de un tema descargado. */
+    private const val LOCAL_FALLBACK_PARAM = "local"
+
+    private fun hasNetwork(context: Context): Boolean {
+        val cm = context.getSystemService(android.net.ConnectivityManager::class.java) ?: return true
+        val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return false
+        return caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED)
     }
 
     /** S039 (H15) -- marca en `customCacheKey` de las pistas en modo vídeo. */
@@ -89,9 +110,20 @@ object LazyYoutubeDataSource {
             if (youtubeId == null) return delegate.createMediaSource(mediaItem)
             streamResolver.markVideoWanted(youtubeId)
             val audio = delegate.createMediaSource(mediaItem)
+            // S039 (H15) -- tema descargado: el archivo como respaldo.
+            val audioUri = local?.uri
+            val isLocalFile = audioUri != null &&
+                (audioUri.scheme == null || audioUri.scheme == "file" || audioUri.scheme == "content")
+            val videoUri = if (isLocalFile) {
+                Uri.parse(StreamResolver.videoLazyUri(youtubeId)).buildUpon()
+                    .appendQueryParameter(LOCAL_FALLBACK_PARAM, audioUri.toString())
+                    .build()
+            } else {
+                Uri.parse(StreamResolver.videoLazyUri(youtubeId))
+            }
             val video = delegate.createMediaSource(
                 androidx.media3.common.MediaItem.Builder()
-                    .setUri(StreamResolver.videoLazyUri(youtubeId))
+                    .setUri(videoUri)
                     .setMediaId(youtubeId + "#video")
                     .build()
             )

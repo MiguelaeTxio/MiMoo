@@ -4801,7 +4801,9 @@ class PlayerManager @Inject constructor(
             .setUri(item.uri)
             .apply {
                 val videoId = item.youtubeId
-                if (videoMode && !item.isLocal && !videoId.isNullOrBlank()) {
+                // S039 (H15) -- también temas descargados: audio del
+                // archivo y vídeo de YouTube en directo (26/12).
+                if (videoMode && !videoId.isNullOrBlank()) {
                     setMediaId(videoId)
                     setCustomCacheKey(LazyYoutubeDataSource.VIDEO_MODE_CACHE_KEY)
                 }

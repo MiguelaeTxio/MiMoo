@@ -371,7 +371,7 @@ class StreamResolver @Inject constructor(
 
         fun youtubeIdOfVideoLazyUri(uri: String?): String? {
             if (uri == null || !uri.startsWith("$VIDEO_LAZY_SCHEME://")) return null
-            return uri.removePrefix("$VIDEO_LAZY_SCHEME://").ifBlank { null }
+            return uri.removePrefix("$VIDEO_LAZY_SCHEME://").substringBefore('?').ifBlank { null }
         }
 
         /**
