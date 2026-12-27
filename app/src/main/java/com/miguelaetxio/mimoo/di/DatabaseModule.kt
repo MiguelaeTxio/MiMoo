@@ -57,6 +57,7 @@ object DatabaseModule {
                 AppDatabase.MIGRATION_17_18,
                 AppDatabase.MIGRATION_18_19,
                 AppDatabase.MIGRATION_19_20,
+                AppDatabase.MIGRATION_20_21,
             )
             .build()
 
@@ -124,6 +125,10 @@ object DatabaseModule {
     @Provides
     fun provideGenreMismatchArtistDao(db: AppDatabase): GenreMismatchArtistDao =
         db.genreMismatchArtistDao()
+
+    @Provides
+    fun provideSavedYoutubeListDao(db: AppDatabase): com.miguelaetxio.mimoo.data.local.dao.SavedYoutubeListDao =
+        db.savedYoutubeListDao()
 
     /** H16 (S029) -- mismo patrón que el resto de DAOs de este módulo, para no repetir el fallo [Dagger/MissingBinding] documentado arriba. */
     @Provides

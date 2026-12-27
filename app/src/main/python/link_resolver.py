@@ -426,3 +426,54 @@ def _best_thumbnail(thumbnails):
     if not thumbnails:
         return None
     return thumbnails[-1].get("url")
+
+
+def search_stream(query: str, listener, batch_size: int = 20) -> int:
+    """
+    S039 -- Free-text YouTube search with no cap, delivered in batches
+    as YouTube's result pages arrive, instead of waiting for
+    ytsearchall: to paginate to the very end. listener.onBatch(json)
+    receives a JSON list of tracks (same shape as resolve_youtube_link
+    "tracks") and returns False to stop the search. Returns the total
+    number of tracks delivered.
+    ---
+    S039 -- Búsqueda libre en YouTube sin tope, entregada por tandas
+    según llegan las páginas de resultados, en vez de esperar a que
+    ytsearchall: pagine hasta el final. listener.onBatch(json) recibe
+    una lista JSON de pistas (misma forma que "tracks" de
+    resolve_youtube_link) y devuelve False para parar la búsqueda.
+    Devuelve el total de pistas entregadas.
+    """
+    import json
+
+    options = {
+        "quiet": True,
+        "no_warnings": True,
+        "extract_flat": True,
+        "skip_download": True,
+    }
+    delivered = 0
+    batch = []
+    first = True
+    with yt_dlp.YoutubeDL(options) as ydl:
+        info = ydl.extract_info(
+            "ytsearchall:" + query, download=False, process=False,
+        )
+        for entry in (info or {}).get("entries") or []:
+            track = _entry_to_track(entry) if entry else None
+            if track is None:
+                continue
+            batch.append(track)
+            # La primera tanda sale antes, para que se vea algo ya.
+            limit = 8 if first else batch_size
+            if len(batch) >= limit:
+                delivered += len(batch)
+                keep_going = listener.onBatch(json.dumps(batch))
+                batch = []
+                first = False
+                if keep_going is False:
+                    return delivered
+        if batch:
+            delivered += len(batch)
+            listener.onBatch(json.dumps(batch))
+    return delivered

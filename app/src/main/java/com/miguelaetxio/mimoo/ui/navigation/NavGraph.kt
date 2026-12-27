@@ -139,6 +139,9 @@ fun MiMooNavGraph(
                         Screen.PlaylistDetail.routeFor(playlistId),
                     )
                 },
+                onOpenSavedYoutubeList = { url ->
+                    navController.navigate(Screen.ImportLink.routeFor(url))
+                },
             )
         }
         composable(

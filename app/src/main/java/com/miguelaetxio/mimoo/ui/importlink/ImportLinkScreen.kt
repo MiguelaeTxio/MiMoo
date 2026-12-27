@@ -249,6 +249,20 @@ fun ImportLinkScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
+                    // S039 -- guardar la lista o el mix sin descargarlo
+                    // (sale en Listas → «Guardadas de YouTube»).
+                    if (uiState.isPlaylist && !uiState.batchMode) {
+                        IconButton(onClick = viewModel::toggleSavedList) {
+                            Icon(
+                                if (uiState.isSaved) {
+                                    androidx.compose.material.icons.Icons.Filled.Bookmark
+                                } else {
+                                    androidx.compose.material.icons.Icons.Filled.BookmarkBorder
+                                },
+                                contentDescription = if (uiState.isSaved) "Quitar de guardadas" else "Guardar lista",
+                            )
+                        }
+                    }
                 }
 
                 Spacer(Modifier.height(4.dp))

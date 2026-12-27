@@ -88,6 +88,9 @@ class UiPreferencesManager @Inject constructor(
         // Miguel Ángel 26/12: «la calidad debe poder elegirse». Una
         // para el vídeo en directo y otra para el vídeo descargado.
         const val KEY_VIDEO_STREAM_MAX_HEIGHT = "video_stream_max_height"
+        // S039 -- historial de la búsqueda unificada (JSON, la más reciente primero).
+        const val KEY_SEARCH_HISTORY = "search_history"
+        const val SEARCH_HISTORY_MAX = 30
         const val KEY_VIDEO_DOWNLOAD_MAX_HEIGHT = "video_download_max_height"
         const val DEFAULT_VIDEO_MAX_HEIGHT = 720
         const val DEFAULT_RADIO_YEAR_WINDOW = 10
@@ -181,6 +184,40 @@ class UiPreferencesManager @Inject constructor(
         val valid = height.takeIf { it in VIDEO_HEIGHT_OPTIONS } ?: DEFAULT_VIDEO_MAX_HEIGHT
         prefs.edit { putInt(KEY_VIDEO_STREAM_MAX_HEIGHT, valid) }
         _videoStreamMaxHeight.value = valid
+    }
+
+    /** S039 -- búsquedas recientes, la más reciente primero, sin repetir. */
+    private val _searchHistory = MutableStateFlow(readSearchHistory())
+    val searchHistory: StateFlow<List<String>> = _searchHistory.asStateFlow()
+
+    private fun readSearchHistory(): List<String> = try {
+        val raw = prefs.getString(KEY_SEARCH_HISTORY, null) ?: return emptyList()
+        val array = org.json.JSONArray(raw)
+        (0 until array.length()).map { array.getString(it) }
+    } catch (e: Exception) {
+        emptyList()
+    }
+
+    private fun writeSearchHistory(list: List<String>) {
+        val array = org.json.JSONArray()
+        list.forEach { array.put(it) }
+        prefs.edit { putString(KEY_SEARCH_HISTORY, array.toString()) }
+        _searchHistory.value = list
+    }
+
+    fun addSearchQuery(query: String) {
+        val q = query.trim()
+        if (q.isEmpty()) return
+        val rest = _searchHistory.value.filterNot { it.equals(q, ignoreCase = true) }
+        writeSearchHistory((listOf(q) + rest).take(SEARCH_HISTORY_MAX))
+    }
+
+    fun removeSearchQuery(query: String) {
+        writeSearchHistory(_searchHistory.value.filterNot { it == query })
+    }
+
+    fun clearSearchHistory() {
+        writeSearchHistory(emptyList())
     }
 
     /** S039 (H15) -- ver KEY_VIDEO_DOWNLOAD_MAX_HEIGHT. */

@@ -135,6 +135,30 @@ class ExternalLinkResolver @Inject constructor() {
         resolveLink("ytsearchall:$query")
 
     /**
+     * S039 -- misma búsqueda sin tope que searchYoutubeAll(), pero
+     * entregada por tandas según YouTube devuelve cada página: la
+     * primera tanda (8 temas) se pinta en un par de segundos y el resto
+     * sigue llegando. onBatch devuelve false para parar (búsqueda nueva
+     * o pantalla cerrada). Devuelve el total de pistas entregadas.
+     */
+    suspend fun searchYoutubeStream(
+        query: String,
+        onBatch: (List<com.miguelaetxio.mimoo.data.remote.dto.ExternalLinkTrack>) -> Boolean,
+    ): Int =
+        withContext(Dispatchers.IO) {
+            val py = Python.getInstance()
+            val module = py.getModule("link_resolver")
+            val listener = SearchBatchListener { json ->
+                val tracks = gson.fromJson(
+                    json,
+                    Array<com.miguelaetxio.mimoo.data.remote.dto.ExternalLinkTrack>::class.java,
+                ).toList()
+                onBatch(tracks)
+            }
+            module.callAttr("search_stream", query, listener).toInt()
+        }
+
+    /**
      * H08 PARTE 1 (S009) -- busca listas o canales por texto libre,
      * a coste de cuota CERO (mismo mecanismo de scraping que
      * searchYoutube(), requisito explícito de Miguel Ángel). Cada
@@ -176,4 +200,9 @@ class ExternalLinkResolver @Inject constructor() {
             ).toString()
             gson.fromJson(json, SearchTypeResultsWrapper::class.java).results
         }
+}
+
+/** S039 -- tanda de resultados de link_resolver.search_stream(); false = parar. */
+fun interface SearchBatchListener {
+    fun onBatch(json: String): Boolean
 }

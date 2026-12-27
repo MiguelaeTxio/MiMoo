@@ -103,6 +103,7 @@ class BackupImportRepository @Inject constructor(
     private val dislikedArtistDao: DislikedArtistDao,
     private val dislikedTrackDao: DislikedTrackDao,
     private val genreMismatchArtistDao: com.miguelaetxio.mimoo.data.local.dao.GenreMismatchArtistDao,
+    private val savedYoutubeListDao: com.miguelaetxio.mimoo.data.local.dao.SavedYoutubeListDao,
     private val uiPreferencesManager: UiPreferencesManager,
     private val storageManager: StorageManager,
     // S025 -- el diccionario del ancla (H08) entra en la importación
@@ -175,6 +176,8 @@ class BackupImportRepository @Inject constructor(
                 bundle.dislikedTracks.forEach { dto -> dislikedTrackDao.insert(dto.toEntity()) }
                 genreMismatchArtistDao.deleteAll()
                 bundle.genreMismatchArtists.forEach { dto -> genreMismatchArtistDao.insert(dto.toEntity()) }
+                savedYoutubeListDao.deleteAll()
+                savedYoutubeListDao.insertAll(bundle.savedYoutubeLists.map { it.toEntity() })
 
                 val newPlaylistIdsByName = mutableMapOf<String, Long>()
                 bundle.playlists.forEach { playlistDto ->
@@ -354,6 +357,8 @@ class BackupImportRepository @Inject constructor(
                 bundle.dislikedTracks.forEach { dto -> dislikedTrackDao.insert(dto.toEntity()) }
                 genreMismatchArtistDao.deleteAll()
                 bundle.genreMismatchArtists.forEach { dto -> genreMismatchArtistDao.insert(dto.toEntity()) }
+                savedYoutubeListDao.deleteAll()
+                savedYoutubeListDao.insertAll(bundle.savedYoutubeLists.map { it.toEntity() })
             }
 
             // Ajustes de UI (SharedPreferences, fuera de Room) -- la nube gana, igual

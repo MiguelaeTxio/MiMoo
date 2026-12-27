@@ -65,6 +65,8 @@ data class ImportLinkUiState(
     // `sourceUrlByYoutubeId` conserva el enlace de origen de cada pista.
     val batchMode: Boolean = false,
     val linkCount: Int = 0,
+    // S039 -- la lista o mix está en «Guardadas de YouTube».
+    val isSaved: Boolean = false,
     val sourceUrlByYoutubeId: Map<String, String> = emptyMap(),
     val isResolvingQueue: Boolean = false,
 )
@@ -106,13 +108,22 @@ class ImportLinkViewModel @Inject constructor(
     // de MiMoo de verdad con el título de la playlist, ver
     // importSelected().
     private val playlistRepository: PlaylistRepository,
+    private val savedYoutubeListRepository: com.miguelaetxio.mimoo.data.local.repository.SavedYoutubeListRepository,
     @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ImportLinkUiState())
     val uiState: StateFlow<ImportLinkUiState> = _uiState.asStateFlow()
 
+    private var savedUrls: Set<String> = emptySet()
+
     init {
+        viewModelScope.launch {
+            savedYoutubeListRepository.getAllUrls().collect { urls ->
+                savedUrls = urls.toSet()
+                refreshSaved()
+            }
+        }
         // H08 PARTE 1 (S009) -- si se llega aquí desde un resultado de
         // búsqueda de playlist/canal (SearchScreen), la url ya viene
         // resuelta por navegación: se prellena y se resuelve sola, sin
@@ -130,6 +141,31 @@ class ImportLinkViewModel @Inject constructor(
         if (!initialUrl.isNullOrBlank()) {
             _uiState.value = _uiState.value.copy(url = initialUrl)
             resolveLink()
+        }
+    }
+
+    private fun refreshSaved() {
+        val state = _uiState.value
+        val saved = state.url.trim() in savedUrls
+        if (state.isSaved != saved) _uiState.value = state.copy(isSaved = saved)
+    }
+
+    /** S039 -- guarda o quita la lista/mix de «Guardadas de YouTube». */
+    fun toggleSavedList() {
+        val state = _uiState.value
+        val url = state.url.trim()
+        if (url.isEmpty() || state.tracks.isEmpty()) return
+        viewModelScope.launch {
+            if (state.isSaved) {
+                savedYoutubeListRepository.remove(url)
+            } else {
+                savedYoutubeListRepository.save(
+                    url = url,
+                    title = state.resolvedTitle ?: "Lista de YouTube",
+                    thumbnailUrl = state.coverArtUrl ?: state.tracks.firstOrNull()?.thumbnailUrl,
+                    trackCount = state.tracks.size,
+                )
+            }
         }
     }
 
@@ -242,6 +278,7 @@ class ImportLinkViewModel @Inject constructor(
                     linkCount = 1,
                     sourceUrlByYoutubeId = result.tracks.associate { it.youtubeId to url },
                 )
+                refreshSaved()
                 if (isPlaylist) {
                     resolveCoverArt(cleanedTitle, result.tracks.map { it.channelTitle })
                 }

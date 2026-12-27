@@ -36,6 +36,7 @@ import com.miguelaetxio.mimoo.data.local.entity.LyricsCache
 import com.miguelaetxio.mimoo.data.local.entity.ArtistImage
 import com.miguelaetxio.mimoo.data.local.entity.PlayEvent
 import com.miguelaetxio.mimoo.data.local.entity.GenreMismatchArtist
+import com.miguelaetxio.mimoo.data.local.entity.SavedYoutubeList
 
 @Database(
     entities = [
@@ -55,8 +56,9 @@ import com.miguelaetxio.mimoo.data.local.entity.GenreMismatchArtist
         ArtistImage::class,
         PlayEvent::class,
         GenreMismatchArtist::class,
+        SavedYoutubeList::class,
     ],
-    version = 20,
+    version = 21,
     exportSchema = false,
 )
 @TypeConverters(Converters::class)
@@ -76,6 +78,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun artistImageDao(): ArtistImageDao
     abstract fun playEventDao(): PlayEventDao
     abstract fun genreMismatchArtistDao(): GenreMismatchArtistDao
+    abstract fun savedYoutubeListDao(): com.miguelaetxio.mimoo.data.local.dao.SavedYoutubeListDao
 
     companion object {
         /**
@@ -642,6 +645,21 @@ abstract class AppDatabase : RoomDatabase() {
                         "`genre` TEXT NOT NULL, " +
                         "`markedAt` INTEGER NOT NULL, " +
                         "PRIMARY KEY(`artist`, `genre`))"
+                )
+            }
+        }
+
+        /** S039 -- listas y mixes de YouTube guardados sin descargar. */
+        val MIGRATION_20_21 = object : Migration(20, 21) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `saved_youtube_lists` (" +
+                        "`url` TEXT NOT NULL, " +
+                        "`title` TEXT NOT NULL, " +
+                        "`thumbnailUrl` TEXT, " +
+                        "`trackCount` INTEGER NOT NULL, " +
+                        "`savedAt` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`url`))"
                 )
             }
         }

@@ -118,6 +118,8 @@ data class BackupBundle(
     val dislikedTracks: List<DislikedTrackBackupDto> = emptyList(),
     /** S039 (H15) -- veto de artista por género de miMooutCast; vacío en copias antiguas. */
     val genreMismatchArtists: List<GenreMismatchArtistBackupDto> = emptyList(),
+    /** S039 -- listas y mixes de YouTube guardados sin descargar; vacío en copias antiguas. */
+    val savedYoutubeLists: List<SavedYoutubeListBackupDto> = emptyList(),
 ) {
     companion object {
         const val CURRENT_VERSION = 5
@@ -538,3 +540,18 @@ fun com.miguelaetxio.mimoo.data.local.entity.GenreMismatchArtist.toBackupDto(): 
 
 fun GenreMismatchArtistBackupDto.toEntity(): com.miguelaetxio.mimoo.data.local.entity.GenreMismatchArtist =
     com.miguelaetxio.mimoo.data.local.entity.GenreMismatchArtist(artist = artist, genre = genre, markedAt = markedAt)
+
+/** S039 -- lista o mix de YouTube guardado sin descargar. */
+data class SavedYoutubeListBackupDto(
+    val url: String,
+    val title: String,
+    val thumbnailUrl: String?,
+    val trackCount: Int,
+    val savedAt: Long,
+)
+
+fun com.miguelaetxio.mimoo.data.local.entity.SavedYoutubeList.toBackupDto(): SavedYoutubeListBackupDto =
+    SavedYoutubeListBackupDto(url, title, thumbnailUrl, trackCount, savedAt)
+
+fun SavedYoutubeListBackupDto.toEntity(): com.miguelaetxio.mimoo.data.local.entity.SavedYoutubeList =
+    com.miguelaetxio.mimoo.data.local.entity.SavedYoutubeList(url, title, thumbnailUrl, trackCount, savedAt)

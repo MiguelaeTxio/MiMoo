@@ -46,6 +46,7 @@ fun UnifiedSearchScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val subscribedChannelIds by viewModel.subscribedChannelIds.collectAsState()
+    val searchHistory by viewModel.searchHistory.collectAsState()
     val activity = LocalContext.current as Activity
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -94,9 +95,31 @@ fun UnifiedSearchScreen(
                     }
                 },
                 singleLine = true,
+                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                    imeAction = androidx.compose.ui.text.input.ImeAction.Search,
+                ),
+                keyboardActions = androidx.compose.foundation.text.KeyboardActions(
+                    onSearch = { viewModel.search() },
+                ),
             )
 
             Spacer(Modifier.height(8.dp))
+
+            // S039 -- historial de búsquedas: se ve antes de buscar o
+            // con el campo vacío; tocar una la repite.
+            val typed = uiState.query.trim()
+            val historyShown = if (typed.isEmpty()) searchHistory
+            else searchHistory.filter { it.contains(typed, ignoreCase = true) && !it.equals(typed, ignoreCase = true) }
+            if (historyShown.isNotEmpty() && (!uiState.hasSearched || typed.isEmpty())) {
+                SearchHistoryList(
+                    history = historyShown,
+                    onPick = viewModel::searchFromHistory,
+                    onRemove = viewModel::removeFromHistory,
+                    onClear = viewModel::clearHistory,
+                    modifier = Modifier.weight(1f),
+                )
+                return@Column
+            }
 
             if (uiState.isSearching) {
                 LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
@@ -162,15 +185,41 @@ fun UnifiedSearchScreen(
             val filter = uiState.activeFilter
             LazyColumn(modifier = Modifier.weight(1f)) {
                 if (filter == null || filter == SearchResultKind.SONG) {
+                    // S039 -- sin filtro se ven los 10 primeros temas y un
+                    // acceso a todos, para que las listas, álbumes y
+                    // artistas no queden enterrados bajo cientos de temas
+                    // que siguen llegando. Con el filtro «Sencillo», todos.
+                    val shownSongs = if (filter == null) uiState.songs.take(10) else uiState.songs
                     section(
                         title = "Canciones",
-                        items = uiState.songs,
+                        items = shownSongs,
                         key = { "song-${it.youtubeId}" },
                     ) { song ->
                         SongResultRow(
                             song = song,
                             onClick = { onOpenSong(song.channelTitle, song.title) },
                         )
+                    }
+                    if (filter == null && uiState.songs.size > shownSongs.size) {
+                        item(key = "songs-more") {
+                            TextButton(onClick = { viewModel.setFilter(SearchResultKind.SONG) }) {
+                                Text(
+                                    "Ver los ${uiState.songs.size} temas" +
+                                        if (uiState.songsLoadingMore) " (siguen llegando)" else "",
+                                )
+                            }
+                        }
+                    } else if (uiState.songsLoadingMore && uiState.songs.isNotEmpty()) {
+                        item(key = "songs-loading") {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(12.dp),
+                                horizontalArrangement = Arrangement.Center,
+                            ) {
+                                CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                                Spacer(Modifier.width(8.dp))
+                                Text("Cargando más temas…", style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
                     }
                 }
                 if (filter == null || filter == SearchResultKind.ALBUM) {
@@ -271,6 +320,55 @@ private fun <T> androidx.compose.foundation.lazy.LazyListScope.section(
     items(items, key = { key(it) }) { entry ->
         row(entry)
         HorizontalDivider()
+    }
+}
+
+@Composable
+private fun SearchHistoryList(
+    history: List<String>,
+    onPick: (String) -> Unit,
+    onRemove: (String) -> Unit,
+    onClear: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    LazyColumn(modifier = modifier) {
+        item(key = "history-header") {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    "Búsquedas recientes",
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                TextButton(onClick = onClear) { Text("Borrar todo") }
+            }
+        }
+        items(history, key = { "history-$it" }) { query ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onPick(query) }
+                    .padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    androidx.compose.material.icons.Icons.Filled.History,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.width(12.dp))
+                Text(query, modifier = Modifier.weight(1f))
+                IconButton(onClick = { onRemove(query) }) {
+                    Icon(
+                        androidx.compose.material.icons.Icons.Filled.Close,
+                        contentDescription = "Quitar del historial",
+                    )
+                }
+            }
+            HorizontalDivider()
+        }
     }
 }
 

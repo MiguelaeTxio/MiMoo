@@ -52,6 +52,8 @@ data class UnifiedSearchUiState(
     val playlists: List<SearchTypeResult> = emptyList(),
     val channels: List<SearchTypeResult> = emptyList(),
     val syncBlockedMessage: String? = null,
+    // S039 -- los temas siguen llegando por tandas tras pintar los primeros.
+    val songsLoadingMore: Boolean = false,
     // null = sin restringir, se ven las cinco secciones (S018).
     val activeFilter: SearchResultKind? = null,
 ) {
@@ -103,7 +105,19 @@ class UnifiedSearchViewModel @Inject constructor(
     private val artistDirectoryRepository: ArtistDirectoryRepository,
     private val channelSubscriptionRepository: ChannelSubscriptionRepository,
     private val autoSyncPusher: AutoSyncPusher,
+    private val uiPreferencesManager: com.miguelaetxio.mimoo.data.access.UiPreferencesManager,
+    @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
 ) : ViewModel() {
+
+    /** S039 -- búsquedas recientes, se muestran con el campo vacío o antes de buscar. */
+    val searchHistory: StateFlow<List<String>> = uiPreferencesManager.searchHistory
+
+    private var searchJob: kotlinx.coroutines.Job? = null
+
+    // S039 -- la búsqueda de temas corre en Python y no se cancela con
+    // la corrutina: cada búsqueda nueva sube el número y la anterior se
+    // corta en su siguiente tanda.
+    @Volatile private var searchGeneration = 0
 
     private val _uiState = MutableStateFlow(UnifiedSearchUiState())
     val uiState: StateFlow<UnifiedSearchUiState> = _uiState.asStateFlow()
@@ -123,72 +137,124 @@ class UnifiedSearchViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(activeFilter = if (current == kind) null else kind)
     }
 
+    fun searchFromHistory(query: String) {
+        _uiState.value = _uiState.value.copy(query = query)
+        search()
+    }
+
+    fun removeFromHistory(query: String) = uiPreferencesManager.removeSearchQuery(query)
+
+    fun clearHistory() = uiPreferencesManager.clearSearchHistory()
+
+    /**
+     * S039 -- antes se esperaba a las cinco fuentes y, en temas, a que
+     * ytsearchall: paginara hasta el final de YouTube antes de pintar
+     * nada (de ahí que una búsqueda de mixes «tardara un siglo»). Ahora
+     * cada sección aparece en cuanto su fuente responde, y los temas
+     * llegan por tandas sin tope: los primeros en un par de segundos y
+     * el resto se van añadiendo debajo.
+     */
     fun search() {
         val query = _uiState.value.query.trim()
         if (query.isEmpty()) return
+        uiPreferencesManager.addSearchQuery(query)
 
-        viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(
-                isSearching = true,
-                hasSearched = true,
-                errorMessage = null,
-            )
+        searchJob?.cancel()
+        val generation = ++searchGeneration
+        val startedAt = System.currentTimeMillis()
+        fun log(message: String) = com.miguelaetxio.mimoo.data.playback.StreamingDebugLogger.log(
+            appContext,
+            "búsqueda '$query': $message a los ${System.currentTimeMillis() - startedAt} ms",
+        )
+        _uiState.value = _uiState.value.copy(
+            isSearching = true,
+            hasSearched = true,
+            errorMessage = null,
+            songs = emptyList(),
+            albums = emptyList(),
+            artists = emptyList(),
+            playlists = emptyList(),
+            channels = emptyList(),
+            songsLoadingMore = true,
+        )
+        searchJob = viewModelScope.launch {
             coroutineScope {
-                val songsDeferred = async { searchSongs(query) }
-                val albumsDeferred = async { searchAlbums(query) }
-                val artistsDeferred = async { searchArtists(query) }
-                val playlistsDeferred = async { searchType(query, SearchResultType.PLAYLIST) }
-                val channelsDeferred = async { searchType(query, SearchResultType.CHANNEL) }
-
-                _uiState.value = _uiState.value.copy(
-                    isSearching = false,
-                    songs = songsDeferred.await(),
-                    albums = albumsDeferred.await(),
-                    artists = artistsDeferred.await(),
-                    playlists = playlistsDeferred.await(),
-                    channels = channelsDeferred.await(),
-                )
+                launch {
+                    val albums = searchAlbums(query)
+                    if (generation != searchGeneration) return@launch
+                    _uiState.value = _uiState.value.copy(albums = albums)
+                    log("${albums.size} álbum(es)")
+                }
+                launch {
+                    val artists = searchArtists(query)
+                    if (generation != searchGeneration) return@launch
+                    _uiState.value = _uiState.value.copy(artists = artists)
+                    log("${artists.size} artista(s)")
+                }
+                launch {
+                    val playlists = searchType(query, SearchResultType.PLAYLIST)
+                    if (generation != searchGeneration) return@launch
+                    _uiState.value = _uiState.value.copy(playlists = playlists)
+                    log("${playlists.size} lista(s)")
+                }
+                launch {
+                    val channels = searchType(query, SearchResultType.CHANNEL)
+                    if (generation != searchGeneration) return@launch
+                    _uiState.value = _uiState.value.copy(channels = channels)
+                    log("${channels.size} canal(es)")
+                }
+                launch {
+                    streamSongs(query, generation, ::log)
+                    if (generation == searchGeneration) {
+                        _uiState.value = _uiState.value.copy(songsLoadingMore = false)
+                    }
+                }
+            }
+            if (generation == searchGeneration) {
+                _uiState.value = _uiState.value.copy(isSearching = false, songsLoadingMore = false)
+                log("búsqueda terminada")
             }
         }
     }
 
-    private suspend fun searchSongs(query: String): List<TrackDto> =
+    private suspend fun streamSongs(query: String, generation: Int, log: (String) -> Unit) {
+        val seenKeys = mutableSetOf<String>()
+        var first = true
         try {
-            // S061 -- petición explícita de Miguel Ángel, corrección
-            // sobre los dos arreglos anteriores de esta misma sesión
-            // (que solo subían el tope bruto, primero a 25 y luego a
-            // 50): "he dicho 50 por decir un número. Realmente el
-            // límite coarta la búsqueda [...] limitar a 50 los temas
-            // de los Rolling o del propio DJ Tiësto, es dejar la
-            // búsqueda como una función que no vas a usar." Cualquier
-            // número fijo que se elija aquí se queda corto para un
-            // catálogo grande -- se usa searchYoutubeAll()
-            // (ytsearchall:), que pagina de verdad contra YouTube
-            // hasta agotar los resultados reales, sin ningún tope
-            // inventado. La deduplicación por songTitleKey() sigue
-            // igual de necesaria (o más, con un pool mucho mayor) --
-            // sigue siendo lo que separa "muchos resultados" de
-            // "muchos temas realmente distintos".
-            val rawTracks = externalLinkResolver.searchYoutubeAll(query).tracks
-            val seenKeys = mutableSetOf<String>()
-            rawTracks.mapNotNull { entry ->
-                val cleanedTitle = YoutubeTitleCleaner.clean(entry.title)
-                val key = com.miguelaetxio.mimoo.util.SearchNormalizer.songTitleKey(
-                    cleanedTitle,
-                    entry.channelTitle,
-                )
-                if (!seenKeys.add(key)) return@mapNotNull null
-                TrackDto(
-                    youtubeId = entry.youtubeId,
-                    title = cleanedTitle,
-                    durationSeconds = entry.durationSeconds,
-                    thumbnailUrl = entry.thumbnailUrl,
-                    channelTitle = entry.channelTitle,
-                )
+            val total = externalLinkResolver.searchYoutubeStream(query) { batch ->
+                if (generation != searchGeneration) return@searchYoutubeStream false
+                val fresh = batch.mapNotNull { entry ->
+                    val cleanedTitle = YoutubeTitleCleaner.clean(entry.title)
+                    val key = com.miguelaetxio.mimoo.util.SearchNormalizer.songTitleKey(
+                        cleanedTitle,
+                        entry.channelTitle,
+                    )
+                    if (!seenKeys.add(key)) return@mapNotNull null
+                    TrackDto(
+                        youtubeId = entry.youtubeId,
+                        title = cleanedTitle,
+                        durationSeconds = entry.durationSeconds,
+                        thumbnailUrl = entry.thumbnailUrl,
+                        channelTitle = entry.channelTitle,
+                    )
+                }
+                synchronized(this) {
+                    val current = _uiState.value
+                    _uiState.value = current.copy(songs = current.songs + fresh)
+                }
+                if (first) {
+                    first = false
+                    log("primeros ${fresh.size} tema(s)")
+                }
+                true
             }
+            log("$total resultado(s) de temas de YouTube")
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
         } catch (e: Exception) {
-            emptyList()
+            log("temas FALLÓ (${e.javaClass.simpleName}: ${e.message?.take(200)})")
         }
+    }
 
     private suspend fun searchAlbums(query: String): List<AlbumCandidate> =
         try {
@@ -244,5 +310,10 @@ class UnifiedSearchViewModel @Inject constructor(
 
     fun dismissSyncBlockedMessage() {
         _uiState.value = _uiState.value.copy(syncBlockedMessage = null)
+    }
+
+    override fun onCleared() {
+        searchGeneration++
+        super.onCleared()
     }
 }

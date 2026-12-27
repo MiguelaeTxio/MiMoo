@@ -40,6 +40,7 @@ fun PlaylistsScreen(
     viewModel: PlaylistsViewModel = hiltViewModel(),
     onOpenDrawer: () -> Unit,
     onOpenPlaylist: (playlistId: Long) -> Unit,
+    onOpenSavedYoutubeList: (url: String) -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val activity = LocalContext.current as Activity
@@ -84,7 +85,7 @@ fun PlaylistsScreen(
             )
         },
     ) { padding ->
-        if (uiState.playlists.isEmpty()) {
+        if (uiState.playlists.isEmpty() && uiState.savedYoutubeLists.isEmpty()) {
             Box(
                 modifier = Modifier.fillMaxSize().padding(padding),
                 contentAlignment = Alignment.Center,
@@ -133,7 +134,7 @@ fun PlaylistsScreen(
                     onToggleDirection = viewModel::toggleSortDirection,
                 )
 
-                if (uiState.filteredPlaylists.isEmpty()) {
+                if (uiState.filteredPlaylists.isEmpty() && uiState.filteredSavedYoutubeLists.isEmpty()) {
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
@@ -148,6 +149,32 @@ fun PlaylistsScreen(
                     }
                 } else {
                     LazyColumn(modifier = Modifier.fillMaxSize()) {
+                        // S039 -- listas y mixes de YouTube guardados sin descargar.
+                        if (uiState.filteredSavedYoutubeLists.isNotEmpty()) {
+                            item(key = "saved-header") {
+                                Text(
+                                    "Guardadas de YouTube",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                                )
+                            }
+                            items(uiState.filteredSavedYoutubeLists, key = { "saved-${it.url}" }) { saved ->
+                                SavedYoutubeListRow(
+                                    saved = saved,
+                                    onOpen = { onOpenSavedYoutubeList(saved.url) },
+                                    onRemove = { viewModel.removeSavedYoutubeList(saved.url) },
+                                )
+                            }
+                            if (uiState.filteredPlaylists.isNotEmpty()) {
+                                item(key = "own-header") {
+                                    Text(
+                                        "Mis listas",
+                                        style = MaterialTheme.typography.titleMedium,
+                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                                    )
+                                }
+                            }
+                        }
                         items(uiState.filteredPlaylists, key = { it.id }) { playlist ->
                             PlaylistRow(
                                 playlist = playlist,
@@ -416,4 +443,54 @@ private fun NamePlaylistDialog(
             TextButton(onClick = onDismiss) { Text("Cancelar") }
         },
     )
+}
+
+@Composable
+private fun SavedYoutubeListRow(
+    saved: com.miguelaetxio.mimoo.data.local.entity.SavedYoutubeList,
+    onOpen: () -> Unit,
+    onRemove: () -> Unit,
+) {
+    var confirmRemove by remember { mutableStateOf(false) }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onOpen)
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        coil.compose.AsyncImage(
+            model = saved.thumbnailUrl,
+            contentDescription = null,
+            modifier = Modifier
+                .size(48.dp)
+                .clip(androidx.compose.foundation.shape.RoundedCornerShape(6.dp)),
+            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+        )
+        Spacer(Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(saved.title, style = MaterialTheme.typography.bodyLarge, maxLines = 2)
+            Text(
+                "${saved.trackCount} temas · YouTube",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        IconButton(onClick = { confirmRemove = true }) {
+            Icon(Icons.Filled.Delete, contentDescription = "Quitar de guardadas")
+        }
+    }
+    if (confirmRemove) {
+        com.miguelaetxio.mimoo.ui.common.MiMooAlertDialog(
+            onDismissRequest = { confirmRemove = false },
+            title = { Text("Quitar de guardadas") },
+            text = { Text("«${saved.title}» deja de estar en tus listas guardadas de YouTube.") },
+            confirmButton = {
+                TextButton(onClick = { confirmRemove = false; onRemove() }) { Text("Quitar") }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmRemove = false }) { Text("Cancelar") }
+            },
+        )
+    }
 }

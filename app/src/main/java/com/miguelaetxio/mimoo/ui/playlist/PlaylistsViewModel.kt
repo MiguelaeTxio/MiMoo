@@ -57,6 +57,9 @@ data class PlaylistsUiState(
     // este listado (spinner breve por fila, ver playInternal()). null
     // cuando no hay ninguna en curso.
     val resolvingPlaylistId: Long? = null,
+    // S039 -- listas y mixes de YouTube guardados sin descargar.
+    val savedYoutubeLists: List<com.miguelaetxio.mimoo.data.local.entity.SavedYoutubeList> = emptyList(),
+    val filteredSavedYoutubeLists: List<com.miguelaetxio.mimoo.data.local.entity.SavedYoutubeList> = emptyList(),
 )
 
 /**
@@ -72,6 +75,7 @@ data class PlaylistsUiState(
 class PlaylistsViewModel @Inject constructor(
     private val repository: PlaylistRepository,
     private val favoritePlaylistRepository: FavoritePlaylistRepository,
+    private val savedYoutubeListRepository: com.miguelaetxio.mimoo.data.local.repository.SavedYoutubeListRepository,
     private val autoSyncPusher: AutoSyncPusher,
     // S062 -- petición explícita de Miguel Ángel: "no se puede tocar
     // una lista desde el listado de listas". Hace falta PlayerManager/
@@ -94,6 +98,12 @@ class PlaylistsViewModel @Inject constructor(
         viewModelScope.launch {
             repository.getAllPlaylists().collect { playlists ->
                 _uiState.value = _uiState.value.copy(playlists = playlists)
+                recompute()
+            }
+        }
+        viewModelScope.launch {
+            savedYoutubeListRepository.getAll().collect { saved ->
+                _uiState.value = _uiState.value.copy(savedYoutubeLists = saved)
                 recompute()
             }
         }
@@ -294,6 +304,17 @@ class PlaylistsViewModel @Inject constructor(
             filtered, _uiState.value.sortCriterion, _uiState.value.sortDirection,
             nameOf = { it.name }, addedAtOf = { it.createdAt },
         )
-        _uiState.value = _uiState.value.copy(filteredPlaylists = sorted)
+        val saved = _uiState.value.savedYoutubeLists
+        val savedFiltered = if (query.isEmpty()) saved
+        else saved.filter { SearchNormalizer.normalize(it.title).contains(query) }
+        _uiState.value = _uiState.value.copy(
+            filteredPlaylists = sorted,
+            filteredSavedYoutubeLists = savedFiltered,
+        )
+    }
+
+    /** S039 -- quita una lista/mix de «Guardadas de YouTube». */
+    fun removeSavedYoutubeList(url: String) {
+        viewModelScope.launch { savedYoutubeListRepository.remove(url) }
     }
 }
