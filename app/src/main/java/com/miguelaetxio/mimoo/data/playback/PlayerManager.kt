@@ -1105,6 +1105,7 @@ class PlayerManager @Inject constructor(
                     radioAnchor = null
                     youtubeMixPending.clear()
                     youtubeMixSeeds.clear()
+                    youtubeRelatedExhausted = false
                     // H15 -- una pista propia nueva del usuario vuelve
                     // siempre al modo automático, aunque la sesión
                     // anterior fuera de ancla manual.
@@ -2482,14 +2483,19 @@ class PlayerManager @Inject constructor(
                         )
                         break
                     }
-                    // S039 (H15) -- Miguel Ángel, 27/12: en modo vídeo la
-                    // Radio sigue con los relacionados de YouTube (su Mix),
-                    // no con el sistema de artistas de la Radio de audio.
-                    if (videoMode && !manualAnchorActive) {
+                    // S039 (H15) -- Miguel Ángel, 27/12: la Radio (un tema
+                    // suelto, audio o vídeo) sigue como YouTube, con sus
+                    // relacionados. Si YouTube no da nada (sin id, sin
+                    // red...), sigue la Radio de siempre por artistas.
+                    if (!manualAnchorActive && !youtubeRelatedExhausted) {
                         val mixItem = fetchYoutubeMixTrack()
                         if (mixItem == null) {
-                            sharedResolveLog("topUpRadioQueueIfNeeded() -- modo vídeo: el Mix de YouTube no da más")
-                            break
+                            youtubeRelatedExhausted = true
+                            sharedResolveLog(
+                                "topUpRadioQueueIfNeeded() -- relacionados de YouTube sin más: sigue la " +
+                                    "Radio por artistas",
+                            )
+                            continue
                         }
                         withContext(Dispatchers.Main) {
                             val needsResume = player.playbackState == Player.STATE_ENDED ||
@@ -4798,6 +4804,8 @@ class PlayerManager @Inject constructor(
 
     /** S039 (H15) -- Mix de YouTube pendiente de encolar y semillas ya usadas. */
     private val youtubeMixPending = ArrayDeque<StreamResolver.MixEntry>()
+    /** S039 (H15) -- los relacionados no dieron más en esta sesión de Radio. */
+    private var youtubeRelatedExhausted = false
     private val youtubeMixSeeds = mutableSetOf<String>()
 
     /**
@@ -4817,7 +4825,7 @@ class PlayerManager @Inject constructor(
                 val channel = entry.channel.removeSuffix(" - Topic").trim()
                 val artist = parseArtistFromTitle(entry.title) ?: channel.ifBlank { null }
                 if (containsDislikedArtist(artist, entry.title)) continue
-                sharedResolveLog("modo vídeo: del Mix de YouTube -> añadido '${entry.title}' (${entry.id})")
+                sharedResolveLog("Radio: de los relacionados de YouTube -> añadido '${entry.title}' (${entry.id})")
                 return QueueItem(
                     uri = StreamResolver.lazyUri(entry.id),
                     title = entry.title.ifBlank { artist ?: entry.id },
@@ -4836,16 +4844,16 @@ class PlayerManager @Inject constructor(
             youtubeMixSeeds += seed
             val entries = try {
                 val (found, diag) = streamResolver.youtubeMix(seed, seedItem.title)
-                sharedResolveLog("modo vídeo: Mix de YouTube de $seed -- intentos: $diag")
+                sharedResolveLog("Radio: relacionados de YouTube de $seed -- intentos: $diag")
                 found
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                sharedResolveLog("modo vídeo: Mix de YouTube de $seed falló: ${e.javaClass.simpleName}: ${e.message?.take(200)}")
+                sharedResolveLog("Radio: relacionados de YouTube de $seed fallaron: ${e.javaClass.simpleName}: ${e.message?.take(200)}")
                 if (waitIfOffline()) youtubeMixSeeds -= seed
                 emptyList()
             }
-            sharedResolveLog("modo vídeo: Mix de YouTube de $seed -> ${entries.size} vídeos")
+            sharedResolveLog("Radio: relacionados de YouTube de $seed -> ${entries.size} vídeos")
             youtubeMixPending.addAll(entries.filter { it.id != seed })
         }
         return null
@@ -6947,6 +6955,7 @@ class PlayerManager @Inject constructor(
         radioAnchor = null
         youtubeMixPending.clear()
         youtubeMixSeeds.clear()
+        youtubeRelatedExhausted = false
         manualAnchorActive = false
         radioUsedArtists.clear()
         miMooutCastRecentArtists.clear()
