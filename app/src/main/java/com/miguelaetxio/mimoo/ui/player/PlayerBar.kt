@@ -3,6 +3,9 @@ package com.miguelaetxio.mimoo.ui.player
 import com.miguelaetxio.mimoo.ui.common.MiMooAlertDialog
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -13,6 +16,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.ExpandLess
@@ -579,7 +583,9 @@ fun PlayerBar(
                     }
                 }
 
-                if (state.queueSize > 1) {
+                // S039 (H15) -- Miguel Ángel, 27/12: con un solo tema
+                // también se puede repetir (aleatorio sigue oculto).
+                if (state.queueSize >= 1) {
                     // H13 -- misma chapita encendida que aleatorio.
                     GlassIconButton(
                         onClick = viewModel::toggleRepeat,
@@ -1435,7 +1441,16 @@ private fun android.content.Context.findLifecycleOwner(): androidx.lifecycle.Lif
     return null
 }
 
-/** S039 (H15) -- vídeo a pantalla completa, sobre fondo negro, con giro libre. */
+/**
+ * S039 (H15) -- vídeo a pantalla completa, sobre fondo negro, con giro
+ * libre. Miguel Ángel, 27/12: tocar muestra u oculta los controles
+ * (pausa, anterior/siguiente, barra de tiempo, cerrar); arrastrar hacia
+ * arriba o abajo en la mitad izquierda cambia el brillo, y en la mitad
+ * derecha el volumen.
+ * ---
+ * S039 (H15) -- fullscreen video: tap toggles controls; vertical drag
+ * on the left half sets brightness, on the right half the volume.
+ */
 @Composable
 private fun VideoFullscreenDialog(
     viewModel: PlayerBarViewModel,
@@ -1462,17 +1477,179 @@ private fun VideoFullscreenDialog(
             decorFitsSystemWindows = false,
         ),
     ) {
+        val state by viewModel.state.collectAsState()
+        val positionMs by viewModel.positionMs.collectAsState()
+        val dialogWindow = (androidx.compose.ui.platform.LocalView.current.parent as?
+            androidx.compose.ui.window.DialogWindowProvider)?.window
+        val audioManager = remember(context) {
+            context.getSystemService(android.content.Context.AUDIO_SERVICE) as android.media.AudioManager
+        }
+        val maxVolume = remember(audioManager) {
+            audioManager.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC).coerceAtLeast(1)
+        }
+        var controlsVisible by remember { mutableStateOf(true) }
+        var lastInteraction by remember { mutableStateOf(System.currentTimeMillis()) }
+        var gestureLabel by remember { mutableStateOf<String?>(null) }
+        var brightness by remember {
+            mutableStateOf(
+                dialogWindow?.attributes?.screenBrightness?.takeIf { it >= 0f }
+                    ?: (android.provider.Settings.System.getInt(
+                        context.contentResolver, android.provider.Settings.System.SCREEN_BRIGHTNESS, 128,
+                    ) / 255f)
+            )
+        }
+        var volume by remember {
+            mutableStateOf(
+                audioManager.getStreamVolume(android.media.AudioManager.STREAM_MUSIC).toFloat() / maxVolume
+            )
+        }
+        // Los controles se ocultan solos a los 3 s sin tocar.
+        androidx.compose.runtime.LaunchedEffect(controlsVisible, lastInteraction, state.isPlaying) {
+            if (controlsVisible && state.isPlaying) {
+                kotlinx.coroutines.delay(3_000)
+                controlsVisible = false
+            }
+        }
+        androidx.compose.runtime.LaunchedEffect(gestureLabel) {
+            if (gestureLabel != null) {
+                kotlinx.coroutines.delay(800)
+                gestureLabel = null
+            }
+        }
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(androidx.compose.ui.graphics.Color.Black)
-                .clickable(onClick = onDismiss),
+                .pointerInput(Unit) {
+                    detectTapGestures(onTap = {
+                        controlsVisible = !controlsVisible
+                        lastInteraction = System.currentTimeMillis()
+                    })
+                }
+                .pointerInput(Unit) {
+                    var leftSide = true
+                    detectVerticalDragGestures(
+                        onDragStart = { offset -> leftSide = offset.x < size.width / 2f },
+                        onVerticalDrag = { change, dragAmount ->
+                            change.consume()
+                            // Arrastrar toda la altura = de 0 a 100 %.
+                            val delta = -dragAmount / size.height
+                            if (leftSide) {
+                                brightness = (brightness + delta).coerceIn(0.01f, 1f)
+                                dialogWindow?.let { w ->
+                                    w.attributes = w.attributes.apply { screenBrightness = brightness }
+                                }
+                                gestureLabel = "Brillo ${(brightness * 100).toInt()} %"
+                            } else {
+                                volume = (volume + delta).coerceIn(0f, 1f)
+                                audioManager.setStreamVolume(
+                                    android.media.AudioManager.STREAM_MUSIC,
+                                    (volume * maxVolume).toInt(),
+                                    0,
+                                )
+                                gestureLabel = "Volumen ${(volume * 100).toInt()} %"
+                            }
+                        },
+                    )
+                },
             contentAlignment = Alignment.Center,
         ) {
             MiMooVideoSurface(
                 viewModel = viewModel,
                 modifier = Modifier.aspectRatio(aspectRatio.takeIf { it > 0f } ?: (16f / 9f)),
             )
+            gestureLabel?.let { label ->
+                Text(
+                    label,
+                    color = androidx.compose.ui.graphics.Color.White,
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.6f))
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+            }
+            if (controlsVisible) {
+                val white = androidx.compose.ui.graphics.Color.White
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.35f)),
+                ) {
+                    IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.align(Alignment.TopStart).padding(8.dp),
+                    ) {
+                        Icon(Icons.Filled.Close, contentDescription = "Salir de pantalla completa", tint = white)
+                    }
+                    state.currentTitle?.let { title ->
+                        Text(
+                            title,
+                            color = white,
+                            maxLines = 1,
+                            style = MaterialTheme.typography.titleSmall,
+                            modifier = Modifier
+                                .align(Alignment.TopCenter)
+                                .padding(top = 20.dp, start = 64.dp, end = 64.dp),
+                        )
+                    }
+                    Row(
+                        modifier = Modifier.align(Alignment.Center),
+                        horizontalArrangement = Arrangement.spacedBy(32.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        IconButton(onClick = {
+                            viewModel.playPrevious()
+                            lastInteraction = System.currentTimeMillis()
+                        }) {
+                            Icon(Icons.Filled.SkipPrevious, contentDescription = "Anterior", tint = white)
+                        }
+                        IconButton(
+                            onClick = {
+                                viewModel.togglePlayPause()
+                                lastInteraction = System.currentTimeMillis()
+                            },
+                            modifier = Modifier.size(64.dp),
+                        ) {
+                            Icon(
+                                if (state.isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                                contentDescription = if (state.isPlaying) "Pausar" else "Reproducir",
+                                tint = white,
+                                modifier = Modifier.size(48.dp),
+                            )
+                        }
+                        IconButton(onClick = {
+                            viewModel.playNext()
+                            lastInteraction = System.currentTimeMillis()
+                        }) {
+                            Icon(Icons.Filled.SkipNext, contentDescription = "Siguiente", tint = white)
+                        }
+                    }
+                    Row(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(formatPlaybackTime(positionMs), color = white, style = MaterialTheme.typography.labelSmall)
+                        Slider(
+                            value = positionMs.coerceIn(0L, state.durationMs.coerceAtLeast(1L)).toFloat(),
+                            onValueChange = {
+                                viewModel.seekTo(it.toLong())
+                                lastInteraction = System.currentTimeMillis()
+                            },
+                            valueRange = 0f..state.durationMs.coerceAtLeast(1L).toFloat(),
+                            modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
+                        )
+                        Text(
+                            "-" + formatPlaybackTime(state.durationMs - positionMs),
+                            color = white,
+                            style = MaterialTheme.typography.labelSmall,
+                        )
+                    }
+                }
+            }
         }
     }
 }

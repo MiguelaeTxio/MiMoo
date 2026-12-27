@@ -1103,6 +1103,8 @@ class PlayerManager @Inject constructor(
                     // used-artists list, recalculated from scratch
                     // from this new artist on the next top-up.
                     radioAnchor = null
+                    youtubeMixPending.clear()
+                    youtubeMixSeeds.clear()
                     // H15 -- una pista propia nueva del usuario vuelve
                     // siempre al modo automático, aunque la sesión
                     // anterior fuera de ancla manual.
@@ -2479,6 +2481,30 @@ class PlayerManager @Inject constructor(
                             },
                         )
                         break
+                    }
+                    // S039 (H15) -- Miguel Ángel, 27/12: en modo vídeo la
+                    // Radio sigue con los relacionados de YouTube (su Mix),
+                    // no con el sistema de artistas de la Radio de audio.
+                    if (videoMode && !manualAnchorActive) {
+                        val mixItem = fetchYoutubeMixTrack()
+                        if (mixItem == null) {
+                            sharedResolveLog("topUpRadioQueueIfNeeded() -- modo vídeo: el Mix de YouTube no da más")
+                            break
+                        }
+                        withContext(Dispatchers.Main) {
+                            val needsResume = player.playbackState == Player.STATE_ENDED ||
+                                player.playerError != null
+                            val insertIndex = queueItems.size
+                            queueItems.add(mixItem)
+                            player.addMediaItems(listOf(toMediaItem(mixItem)))
+                            if (needsResume) {
+                                player.prepare()
+                                player.seekTo(insertIndex, 0)
+                                player.play()
+                            }
+                            syncStateFromPlayer()
+                        }
+                        continue
                     }
                     val anchorArtistName = radioAnchorArtist
                     if (anchorArtistName == null) {
@@ -4770,6 +4796,58 @@ class PlayerManager @Inject constructor(
         setVideoMode(true)
     }
 
+    /** S039 (H15) -- Mix de YouTube pendiente de encolar y semillas ya usadas. */
+    private val youtubeMixPending = ArrayDeque<StreamResolver.MixEntry>()
+    private val youtubeMixSeeds = mutableSetOf<String>()
+
+    /**
+     * S039 (H15) -- siguiente tema del Mix de YouTube. La semilla es el
+     * último tema de YouTube de la cola: al agotarse un Mix se pide el
+     * del último que entró, así la lista va derivando como en YouTube.
+     * Se saltan los que ya están en la cola, los vetados y los no
+     * disponibles.
+     */
+    private suspend fun fetchYoutubeMixTrack(): QueueItem? {
+        refreshDislikedSnapshots()
+        repeat(4) {
+            while (true) {
+                val entry = youtubeMixPending.removeFirstOrNull() ?: break
+                val inQueue = withContext(Dispatchers.Main) { queueItems.any { it.youtubeId == entry.id } }
+                if (inQueue || streamResolver.isKnownUnavailable(entry.id)) continue
+                val channel = entry.channel.removeSuffix(" - Topic").trim()
+                val artist = parseArtistFromTitle(entry.title) ?: channel.ifBlank { null }
+                if (containsDislikedArtist(artist, entry.title)) continue
+                sharedResolveLog("modo vídeo: del Mix de YouTube -> añadido '${entry.title}' (${entry.id})")
+                return QueueItem(
+                    uri = StreamResolver.lazyUri(entry.id),
+                    title = entry.title.ifBlank { artist ?: entry.id },
+                    isLocal = false,
+                    artist = artist,
+                    isFromRadio = true,
+                    youtubeId = entry.id,
+                    channelTitle = channel.ifBlank { null },
+                    artworkUri = "https://i.ytimg.com/vi/${entry.id}/hqdefault.jpg",
+                )
+            }
+            val seed = withContext(Dispatchers.Main) {
+                queueItems.asReversed().firstOrNull { !it.youtubeId.isNullOrBlank() && it.youtubeId !in youtubeMixSeeds }?.youtubeId
+            } ?: return null
+            youtubeMixSeeds += seed
+            val entries = try {
+                streamResolver.youtubeMix(seed)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                sharedResolveLog("modo vídeo: Mix de YouTube de $seed falló: ${e.javaClass.simpleName}: ${e.message?.take(200)}")
+                if (waitIfOffline()) youtubeMixSeeds -= seed
+                emptyList()
+            }
+            sharedResolveLog("modo vídeo: Mix de YouTube de $seed -> ${entries.size} vídeos")
+            youtubeMixPending.addAll(entries.filter { it.id != seed })
+        }
+        return null
+    }
+
     /** S039 (H15) -- superficies de vídeo en pantalla (reproductor y pantalla completa). */
     private val videoTextureViews = mutableListOf<android.view.TextureView>()
 
@@ -6864,6 +6942,8 @@ class PlayerManager @Inject constructor(
         radioAnchorArtistFallback = null
         radioAnchorTrackTitle = null
         radioAnchor = null
+        youtubeMixPending.clear()
+        youtubeMixSeeds.clear()
         manualAnchorActive = false
         radioUsedArtists.clear()
         miMooutCastRecentArtists.clear()

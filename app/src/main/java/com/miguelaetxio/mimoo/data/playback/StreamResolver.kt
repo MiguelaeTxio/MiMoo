@@ -120,6 +120,30 @@ class StreamResolver @Inject constructor(
         videoWantedIds += youtubeId
     }
 
+    /** S039 (H15) -- entrada del Mix de YouTube de un vídeo. */
+    data class MixEntry(val id: String, val title: String, val channel: String, val durationSec: Int)
+
+    /**
+     * S039 (H15) -- el «Mix» que arma YouTube con los relacionados de
+     * [youtubeId] (lista RD{id}), sin URLs de audio: hasta 50 entradas.
+     * Miguel Ángel, 27/12: en modo vídeo la Radio sigue con esto.
+     */
+    fun youtubeMix(youtubeId: String): List<MixEntry> {
+        val json = Python.getInstance().getModule("resolver")
+            .callAttr("youtube_mix", youtubeId, cookiesManager.cookiesFilePathOrNull())
+            .toString()
+        val array = org.json.JSONArray(json)
+        return (0 until array.length()).map { i ->
+            val o = array.getJSONObject(i)
+            MixEntry(
+                id = o.optString("id"),
+                title = o.optString("title"),
+                channel = o.optString("channel"),
+                durationSec = o.optInt("duration"),
+            )
+        }.filter { it.id.length == 11 }
+    }
+
     /** Al volver a modo audio: el audio vuelve a resolverse solo. */
     fun clearVideoWanted() {
         videoWantedIds.clear()

@@ -143,3 +143,40 @@ def resolve_av_stream_urls(youtube_url: str, cookies_path: str = None, max_heigh
         else:
             summary += " video=ninguno"
         return video_url + "\t" + audio_url + "\t" + summary
+
+
+def youtube_mix(video_id: str, cookies_path: str = None) -> str:
+    """
+    S039 (H15) -- YouTube's own "Mix" (radio) for a video: the
+    playlist RD{id} that YouTube builds from related videos. Flat
+    extraction (no stream URLs), up to 50 entries, as JSON list of
+    {id, title, channel, duration}.
+    ---
+    S039 (H15) -- el «Mix» de YouTube de un video (lista RD{id}, la que
+    YouTube arma con relacionados). Extraccion plana, hasta 50, como
+    JSON. Pedido por Miguel Angel el 27/12 para la Radio en modo video.
+    """
+    import json
+    url = "https://www.youtube.com/watch?v=%s&list=RD%s" % (video_id, video_id)
+    options = {
+        "extract_flat": "in_playlist",
+        "playlistend": 50,
+        "quiet": True,
+        "no_warnings": True,
+    }
+    if cookies_path and os.path.isfile(cookies_path):
+        options["cookiefile"] = cookies_path
+    with yt_dlp.YoutubeDL(options) as ydl:
+        info = ydl.extract_info(url, download=False)
+    out = []
+    for e in info.get("entries") or []:
+        vid = e.get("id")
+        if not vid or len(vid) != 11:
+            continue
+        out.append({
+            "id": vid,
+            "title": e.get("title") or "",
+            "channel": e.get("channel") or e.get("uploader") or "",
+            "duration": e.get("duration") or 0,
+        })
+    return json.dumps(out, ensure_ascii=False)
