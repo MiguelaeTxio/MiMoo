@@ -522,6 +522,10 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
+                // S039 (H15) -- Miguel Ángel, 27/12: al abrir la app se
+                // busca actualización y, si la hay, se avisa.
+                com.miguelaetxio.mimoo.ui.settings.StartupUpdatePrompt()
+
                 if (showCloseAppDialog) {
                     MiMooAlertDialog(
                         onDismissRequest = { showCloseAppDialog = false },

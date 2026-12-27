@@ -1637,7 +1637,7 @@ private fun SettingsAccordionSection(
  * else in SettingsScreen.
  */
 @Composable
-private fun UpdateCheckSection(
+internal fun UpdateCheckSection(
     viewModel: AppUpdateViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -1804,5 +1804,38 @@ private fun UpdateCheckSection(
                 TextButton(onClick = viewModel::dismiss) { Text("Cerrar") }
             }
         }
+    }
+}
+
+
+/**
+ * S039 (H15) -- Miguel Ángel, 27/12: al abrir la app se busca si hay
+ * una versión nueva y, si la hay, se avisa con un diálogo que lleva el
+ * mismo bloque de Ajustes (descargar, progreso, instalar). Sin red o
+ * con la última versión no se muestra nada. Una vez por apertura.
+ */
+@Composable
+fun StartupUpdatePrompt(viewModel: AppUpdateViewModel = hiltViewModel()) {
+    val uiState by viewModel.uiState.collectAsState()
+    var checked by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var dismissed by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        if (!checked) {
+            checked = true
+            viewModel.checkForUpdate(com.miguelaetxio.mimoo.BuildConfig.VERSION_CODE)
+        }
+    }
+    val show = !dismissed && (
+        uiState is UpdateUiState.UpdateAvailable ||
+            uiState is UpdateUiState.Downloading ||
+            uiState is UpdateUiState.ReadyToInstall
+        )
+    if (show) {
+        com.miguelaetxio.mimoo.ui.common.MiMooAlertDialog(
+            onDismissRequest = { dismissed = true },
+            title = { Text("Actualización disponible") },
+            text = { UpdateCheckSection(viewModel) },
+            confirmButton = {},
+        )
     }
 }
