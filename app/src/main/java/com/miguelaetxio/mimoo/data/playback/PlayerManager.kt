@@ -1121,11 +1121,27 @@ class PlayerManager @Inject constructor(
                     // recopilatorios/mixes/versiones); sin artista
                     // (documentales) van tal cual.
                     radioUsesYoutubeRelated = true
-                    radioRelatedMusicMode = !currentItem?.artist.isNullOrBlank()
-                    val radioMode = if (radioRelatedMusicMode) {
-                        "relacionados de YouTube cribados para música (artista: ${currentItem?.artist})"
+                    // S039 -- 27/12 23:18: un documental de Júpiter salió
+                    // con «artista» (Weyder) y se cribó como música: se
+                    // tiraron todos los relacionados por durar más de
+                    // 15 min y la Radio se paró. Lo que decide es la
+                    // categoría que da el propio YouTube («Music»); si
+                    // aún no se conoce, artista identificado y que el
+                    // tema no pase de 15 min.
+                    val seedCategory = streamResolver.categoryOf(currentItem?.youtubeId)
+                    val seedSeconds = player.duration.takeIf { it > 0 }?.div(1000)
+                    radioRelatedMusicMode = if (seedCategory != null) {
+                        seedCategory.equals("Music", ignoreCase = true)
                     } else {
-                        "relacionados de YouTube (sin artista identificado)"
+                        !currentItem?.artist.isNullOrBlank() &&
+                            (seedSeconds == null || seedSeconds <= RADIO_MAX_TRACK_SECONDS)
+                    }
+                    val radioMode = if (radioRelatedMusicMode) {
+                        "relacionados de YouTube cribados para música " +
+                            "(categoría=${seedCategory ?: "?"}, artista: ${currentItem?.artist}, ${seedSeconds ?: "?"} s)"
+                    } else {
+                        "relacionados de YouTube sin criba, no es música " +
+                            "(categoría=${seedCategory ?: "?"}, artista: ${currentItem?.artist}, ${seedSeconds ?: "?"} s)"
                     }
                     managerScope.launch {
                         RadioDebugLogger.log(appContext, storageManager, "Radio: modo $radioMode")

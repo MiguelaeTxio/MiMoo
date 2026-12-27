@@ -57,7 +57,17 @@ def resolve_audio_stream_url(youtube_url: str, cookies_path: str = None) -> str:
             raise RuntimeError(
                 "yt-dlp no devolvio una URL de stream para: " + youtube_url
             )
-        return url + "\t" + _format_summary(info)
+        return url + "\t" + _format_summary(info) + _category_suffix(info)
+
+
+def _category_suffix(info: dict) -> str:
+    """
+    S039 -- YouTube's own category of the video ("Music", "Education",
+    "Science & Technology"...), always last in the summary so the app
+    can tell music from documentaries for the Radio.
+    """
+    cats = (info or {}).get("categories") or []
+    return " categoría=" + str(cats[0]) if cats else ""
 
 
 def _format_summary(info: dict) -> str:
@@ -142,7 +152,7 @@ def resolve_av_stream_urls(youtube_url: str, cookies_path: str = None, max_heigh
             )
         else:
             summary += " video=ninguno"
-        return video_url + "\t" + audio_url + "\t" + summary
+        return video_url + "\t" + audio_url + "\t" + summary + _category_suffix(info)
 
 
 _DURATION_RE = None

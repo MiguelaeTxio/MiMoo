@@ -121,6 +121,18 @@ class StreamResolver @Inject constructor(
     }
 
     /** S039 (H15) -- entrada del Mix de YouTube de un vídeo. */
+    /** S039 -- categoría de YouTube de cada vídeo resuelto ("Music", "Education"...). */
+    private val categories = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+    private fun rememberCategory(youtubeId: String, summary: String) {
+        Regex("categoría=(.+)$").find(summary)?.groupValues?.get(1)?.trim()
+            ?.takeIf { it.isNotEmpty() }
+            ?.let { categories[youtubeId] = it }
+    }
+
+    /** S039 -- categoría de YouTube del vídeo, si ya se resolvió en esta ejecución. */
+    fun categoryOf(youtubeId: String?): String? = youtubeId?.let { categories[it] }
+
     data class MixEntry(val id: String, val title: String, val channel: String, val durationSec: Int)
 
     /**
@@ -200,6 +212,7 @@ class StreamResolver @Inject constructor(
             val video = parts.getOrElse(0) { "" }
             val audio = parts.getOrElse(1) { "" }
             val summary = parts.getOrElse(2) { "formato=?" }
+            rememberCategory(youtubeId, summary)
             val atMs = System.currentTimeMillis()
             urlCache[youtubeId] = CachedUrl(audio, atMs)
             videoUrlCache[youtubeId] = CachedUrl(video.ifBlank { audio }, atMs)
@@ -301,6 +314,7 @@ class StreamResolver @Inject constructor(
             val url = resolved.substringBefore('\t')
             val formatSummary = resolved.substringAfter('\t', "formato=?")
             val id = lazyId ?: youtubeIdOf(youtubeUrl)
+            if (id != null) rememberCategory(id, formatSummary)
             if (id != null) urlCache[id] = CachedUrl(url, System.currentTimeMillis())
             StreamingDebugLogger.log(
                 context,
