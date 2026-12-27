@@ -444,44 +444,60 @@ class ImportLinkViewModel @Inject constructor(
                     appContext,
                     "playSelected() -- ${selected.size} pista(s) seleccionadas del enlace importado",
                 )
-                val items = selected.mapNotNull { track ->
-                    val streamUrl = streamResolver.resolveAudioStreamUrl(
-                        "https://youtu.be/${track.youtubeId}",
-                    )
-                    // S027 -- antes era `artist = track.channelTitle`
-                    // directo, sin condición ninguna -- el canal se
-                    // reproducía tal cual como si fuera el artista.
-                    // Ahora resolución verificada (artista
-                    // estructurado si lo hay, si no
-                    // identifyFromTitleWords contra MusicBrainz); si
-                    // no identifica nada, la pista se excluye del
-                    // streaming en vez de inventar un artista.
-                    playerManager.resolveStreamItem(
-                        streamUrl = streamUrl,
-                        videoTitle = track.title,
-                        // ExternalLinkTrack no tiene artista
-                        // estructurado (es el resultado crudo de
-                        // resolver el enlace, antes de cualquier
-                        // emparejamiento) -- resolveStreamItem cae
-                        // directo a identifyFromTitleWords().
-                        structuredArtist = null,
-                        youtubeId = track.youtubeId,
-                        artworkUri = track.thumbnailUrl,
-                        channelArtist = track.channelTitle,
-                    )
+                // S039 (H15) -- log del móvil de Silvia, 27/12: la lista
+                // de 439 temas resolvía TODAS las URL de audio antes de
+                // sonar nada (439 consultas a YouTube) y el primer vídeo
+                // retirado (WlC_ReMdoeg) tiraba la lista entera. Ahora
+                // cada tema va con resolución perezosa (se resuelve al
+                // sonar), los retirados se saltan, un fallo solo quita
+                // ese tema, y la cola arranca con el primero que sale
+                // bien mientras se van añadiendo los demás.
+                var queued = 0
+                var started = false
+                for (track in selected) {
+                    if (streamResolver.isKnownUnavailable(track.youtubeId)) continue
+                    val item = try {
+                        playerManager.resolveStreamItem(
+                            streamUrl = com.miguelaetxio.mimoo.data.playback.StreamResolver.lazyUri(track.youtubeId),
+                            videoTitle = track.title,
+                            // ExternalLinkTrack no tiene artista
+                            // estructurado -- resolveStreamItem cae a
+                            // identifyFromTitleWords().
+                            structuredArtist = null,
+                            youtubeId = track.youtubeId,
+                            artworkUri = track.thumbnailUrl,
+                            channelArtist = track.channelTitle,
+                        )
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        com.miguelaetxio.mimoo.data.playback.StreamingDebugLogger.log(
+                            appContext,
+                            "playSelected() -- '${track.title}' (${track.youtubeId}) se salta: " +
+                                "${e.javaClass.simpleName}: ${e.message?.take(200)}",
+                        )
+                        null
+                    } ?: continue
+                    if (!started) {
+                        playerManager.playQueue(listOf(item))
+                        started = true
+                        _uiState.value = _uiState.value.copy(isResolvingQueue = false)
+                    } else {
+                        playerManager.addToQueue(listOf(item))
+                    }
+                    queued++
                 }
                 com.miguelaetxio.mimoo.data.playback.StreamingDebugLogger.log(
                     appContext,
-                    "playSelected() -- ${items.size} de ${selected.size} pista(s) identificadas, a la cola",
+                    "playSelected() -- $queued de ${selected.size} pista(s) a la cola",
                 )
-                playerManager.playQueue(items)
                 _uiState.value = _uiState.value.copy(
                     isResolvingQueue = false,
-                    errorMessage = if (items.size < selected.size) {
-                        "No se pudo identificar el artista de " +
-                            "${selected.size - items.size} pista(s); se reproduce el resto."
-                    } else {
-                        null
+                    errorMessage = when {
+                        queued == 0 -> "No se pudo reproducir ninguna de las pistas seleccionadas."
+                        queued < selected.size ->
+                            "${selected.size - queued} pista(s) no se pudieron reproducir; suena el resto."
+                        else -> null
                     },
                 )
             } catch (e: Exception) {
