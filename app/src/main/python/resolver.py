@@ -145,65 +145,111 @@ def resolve_av_stream_urls(youtube_url: str, cookies_path: str = None, max_heigh
         return video_url + "\t" + audio_url + "\t" + summary
 
 
+def _related_from_next(node, out):
+    """
+    Walks a /next response collecting videos the way YouTube lists them
+    in "related": old compactVideoRenderer and new lockupViewModel
+    (only LOCKUP_CONTENT_TYPE_VIDEO; mixes and playlists are skipped).
+    """
+    if isinstance(node, dict):
+        cvr = node.get("compactVideoRenderer")
+        if isinstance(cvr, dict) and cvr.get("videoId"):
+            title = cvr.get("title") or {}
+            title = title.get("simpleText") or "".join(r.get("text", "") for r in title.get("runs", []))
+            byline = cvr.get("longBylineText") or cvr.get("shortBylineText") or {}
+            channel = "".join(r.get("text", "") for r in byline.get("runs", []))
+            out.append({"id": cvr["videoId"], "title": title, "channel": channel, "duration": 0})
+        lvm = node.get("lockupViewModel")
+        if isinstance(lvm, dict) and lvm.get("contentType") == "LOCKUP_CONTENT_TYPE_VIDEO" and lvm.get("contentId"):
+            meta = (lvm.get("metadata") or {}).get("lockupMetadataViewModel") or {}
+            title = (meta.get("title") or {}).get("content") or ""
+            channel = ""
+            rows = ((meta.get("metadata") or {}).get("contentMetadataViewModel") or {}).get("metadataRows") or []
+            if rows:
+                parts = rows[0].get("metadataParts") or []
+                if parts:
+                    channel = ((parts[0].get("text") or {}).get("content")) or ""
+            out.append({"id": lvm["contentId"], "title": title, "channel": channel, "duration": 0})
+        for v in node.values():
+            _related_from_next(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            _related_from_next(v, out)
+
+
 def youtube_mix(video_id: str, cookies_path: str = None, title: str = "") -> str:
     """
-    S039 (H15) -- YouTube's own "Mix" (radio) for a video, as JSON
+    S039 (H15) -- videos to follow a video in video mode, as JSON
     {"entries": [{id, title, channel, duration}], "diag": "..."}.
-    27/12: the first version (watch?v=ID&list=RDID only) returned 0
-    entries on the phone, so several URL forms are tried in order and
-    each attempt is described in "diag". If no form gives entries, a
-    YouTube search with the video title is used as related videos.
+    27/12: the Mix (list=RD{id}) gave 0 for documentaries -- YouTube
+    only builds Mixes for music. Order now: 1) the "related" column
+    exactly as YouTube shows it (InnerTube /next through yt-dlp's own
+    client, cookies included); 2) the Mix; 3) a YouTube search with the
+    title. The official Data API has no related videos since 2023.
     ---
-    S039 (H15) -- el «Mix» de YouTube de un video. El 27/12 la primera
-    version devolvio 0 en el movil: se prueban varias formas de URL en
-    orden, se describe cada intento en "diag" y, si ninguna da nada, se
-    usa una busqueda en YouTube con el titulo del video.
+    S039 (H15) -- videos para seguir a uno en modo video. El 27/12 el
+    Mix dio 0 con documentales (YouTube solo hace Mix de musica). Orden:
+    1) la columna de relacionados tal como la muestra YouTube (/next de
+    InnerTube con el cliente de yt-dlp y las cookies); 2) el Mix; 3) una
+    busqueda con el titulo. La API oficial no da relacionados desde 2023.
     """
     import json
     import re
-    attempts = [
-        "https://www.youtube.com/watch?v=%s&list=RD%s" % (video_id, video_id),
-        "https://www.youtube.com/watch?v=%s&list=RD%s&start_radio=1" % (video_id, video_id),
-        "https://music.youtube.com/watch?v=%s&list=RDAMVM%s" % (video_id, video_id),
-    ]
+    diag = []
+    base_opts = {"quiet": True, "no_warnings": True}
+    if cookies_path and os.path.isfile(cookies_path):
+        base_opts["cookiefile"] = cookies_path
+
+    def finish(entries):
+        seen = set()
+        clean = []
+        for e in entries:
+            vid = e.get("id")
+            if not vid or len(vid) != 11 or vid == video_id or vid in seen:
+                continue
+            seen.add(vid)
+            clean.append(e)
+        return clean[:50]
+
+    # 1) Relacionados de YouTube.
+    try:
+        with yt_dlp.YoutubeDL(base_opts) as ydl:
+            ie = ydl.get_info_extractor("Youtube")
+            resp = ie._call_api("next", {"videoId": video_id}, video_id, fatal=True)
+        found = []
+        _related_from_next(
+            ((resp or {}).get("contents") or {}).get("twoColumnWatchNextResults", {}).get("secondaryResults")
+            or (resp or {}).get("contents"),
+            found,
+        )
+        found = finish(found)
+        diag.append("relacionados -> %d" % len(found))
+        if found:
+            return json.dumps({"entries": found, "diag": " | ".join(diag), "source": "relacionados"}, ensure_ascii=False)
+    except Exception as e:
+        diag.append("relacionados -> error %s: %s" % (type(e).__name__, str(e)[:150]))
+
+    # 2) Mix de YouTube (musica).
     clean_title = re.sub(r"[\[\(].*?[\]\)]", " ", title or "")
     clean_title = re.sub(r"\bS\d+E\d+\b|\b\d{3,4}p\b|\bHD\b", " ", clean_title, flags=re.I)
     clean_title = re.sub(r"\s+", " ", clean_title).strip(" -|")
+    attempts = [("mix", "https://www.youtube.com/watch?v=%s&list=RD%s" % (video_id, video_id))]
     if clean_title:
-        attempts.append("ytsearch25:" + clean_title)
-    diag = []
-    for url in attempts:
-        options = {
-            "extract_flat": "in_playlist",
-            "noplaylist": False,
-            "playlistend": 50,
-            "quiet": True,
-            "no_warnings": True,
-        }
-        if cookies_path and os.path.isfile(cookies_path):
-            options["cookiefile"] = cookies_path
+        attempts.append(("busqueda", "ytsearch25:" + clean_title))
+    for name, url in attempts:
+        options = dict(base_opts, extract_flat="in_playlist", noplaylist=False, playlistend=50)
         try:
             with yt_dlp.YoutubeDL(options) as ydl:
                 info = ydl.extract_info(url, download=False)
         except Exception as e:
-            diag.append("%s -> error %s: %s" % (url, type(e).__name__, str(e)[:150]))
+            diag.append("%s -> error %s: %s" % (name, type(e).__name__, str(e)[:150]))
             continue
-        out = []
-        for e in (info or {}).get("entries") or []:
-            if not isinstance(e, dict):
-                continue
-            vid = e.get("id")
-            if not vid or len(vid) != 11 or vid == video_id:
-                continue
-            out.append({
-                "id": vid,
-                "title": e.get("title") or "",
-                "channel": e.get("channel") or e.get("uploader") or "",
-                "duration": e.get("duration") or 0,
-            })
-        diag.append("%s -> %s tipo=%s extractor=%s entradas=%d" % (
-            url, "ok" if out else "vacio", (info or {}).get("_type"),
-            (info or {}).get("extractor_key"), len(out)))
-        if out:
-            return json.dumps({"entries": out, "diag": " | ".join(diag)}, ensure_ascii=False)
-    return json.dumps({"entries": [], "diag": " | ".join(diag)}, ensure_ascii=False)
+        found = finish([
+            {"id": e.get("id"), "title": e.get("title") or "",
+             "channel": e.get("channel") or e.get("uploader") or "", "duration": e.get("duration") or 0}
+            for e in (info or {}).get("entries") or [] if isinstance(e, dict)
+        ])
+        diag.append("%s -> %d" % (name, len(found)))
+        if found:
+            return json.dumps({"entries": found, "diag": " | ".join(diag), "source": name}, ensure_ascii=False)
+    return json.dumps({"entries": [], "diag": " | ".join(diag), "source": ""}, ensure_ascii=False)
