@@ -1114,11 +1114,18 @@ class PlayerManager @Inject constructor(
                     // tema con artista identificado -> Radio por
                     // artistas; sin artista (no es música) ->
                     // relacionados de YouTube.
-                    radioUsesYoutubeRelated = currentItem?.artist.isNullOrBlank()
-                    val radioMode = if (radioUsesYoutubeRelated) {
-                        "relacionados de YouTube (sin artista identificado)"
+                    // S039 -- Miguel Ángel, 27/12 20:30: probar los
+                    // relacionados también con música, pero cribando lo
+                    // repetido. Con artista identificado se criba
+                    // (artista en los últimos 10, tema ya sonado,
+                    // recopilatorios/mixes/versiones); sin artista
+                    // (documentales) van tal cual.
+                    radioUsesYoutubeRelated = true
+                    radioRelatedMusicMode = !currentItem?.artist.isNullOrBlank()
+                    val radioMode = if (radioRelatedMusicMode) {
+                        "relacionados de YouTube cribados para música (artista: ${currentItem?.artist})"
                     } else {
-                        "por artistas (artista: ${currentItem?.artist})"
+                        "relacionados de YouTube (sin artista identificado)"
                     }
                     managerScope.launch {
                         RadioDebugLogger.log(appContext, storageManager, "Radio: modo $radioMode")
@@ -4825,6 +4832,65 @@ class PlayerManager @Inject constructor(
     private var youtubeRelatedExhausted = false
     /** S039 -- la sesión de Radio sigue los relacionados (solo si el tema no es música identificada). */
     @Volatile private var radioUsesYoutubeRelated = false
+    /** S039 -- la sesión de Radio es de música: los relacionados se criban. */
+    @Volatile private var radioRelatedMusicMode = false
+    /**
+     * S039 -- temas ya puestos por la Radio de relacionados en música
+     * (clave de título, sin artista), de esta sesión y de las
+     * anteriores: los últimos RELATED_MUSIC_HISTORY_MAX, guardados en
+     * preferencias para que no vuelvan de una sesión a otra.
+     */
+    private val relatedMusicHistory: ArrayDeque<String> by lazy {
+        val raw = appContext.getSharedPreferences(RELATED_MUSIC_PREFS, android.content.Context.MODE_PRIVATE)
+            .getString(RELATED_MUSIC_HISTORY_KEY, null).orEmpty()
+        ArrayDeque(raw.split('\n').filter { it.isNotBlank() })
+    }
+
+    private fun rememberRelatedMusicSong(key: String) {
+        if (key.isBlank()) return
+        relatedMusicHistory.remove(key)
+        relatedMusicHistory.addLast(key)
+        while (relatedMusicHistory.size > RELATED_MUSIC_HISTORY_MAX) relatedMusicHistory.removeFirst()
+        appContext.getSharedPreferences(RELATED_MUSIC_PREFS, android.content.Context.MODE_PRIVATE)
+            .edit().putString(RELATED_MUSIC_HISTORY_KEY, relatedMusicHistory.joinToString("\n")).apply()
+    }
+
+    private fun songKeyOf(title: String, artist: String?): String =
+        com.miguelaetxio.mimoo.util.SearchNormalizer.songTitleKey(
+            com.miguelaetxio.mimoo.util.YoutubeTitleCleaner.clean(title), artist,
+        )
+
+    private fun artistKeyOf(artist: String): String =
+        com.miguelaetxio.mimoo.util.SearchNormalizer.tight(
+            com.miguelaetxio.mimoo.util.SearchNormalizer.normalizeArtistName(artist),
+        )
+
+    /**
+     * S039 -- criba de un relacionado en modo música. Devuelve el motivo
+     * del descarte, o null si vale. Sin artista en el título se descarta:
+     * el nombre del canal no cuenta como artista.
+     */
+    private fun relatedMusicRejection(
+        entry: StreamResolver.MixEntry,
+        artist: String?,
+        recentArtistKeys: Set<String>,
+        queuedSongKeys: Set<String>,
+    ): String? {
+        if (entry.durationSec > RADIO_MAX_TRACK_SECONDS) return "dura ${entry.durationSec / 60} min"
+        if (looksLikeNonSong(entry.title) || looksLikeDerivativeVersion(entry.title, null)) {
+            return "recopilatorio, versión o no es un tema"
+        }
+        val normalized = com.miguelaetxio.mimoo.util.SearchNormalizer.normalize(entry.title)
+        if (RELATED_MUSIC_EXTRA_HINTS.any { Regex("(^|\\s)" + Regex.escape(it) + "($|\\s)").containsMatchIn(normalized) }) {
+            return "mix o recopilatorio"
+        }
+        if (artist == null) return "sin artista en el título"
+        if (artistKeyOf(artist) in recentArtistKeys) return "artista '$artist' en los últimos 10"
+        val key = songKeyOf(entry.title, artist)
+        if (key in queuedSongKeys) return "tema ya en la cola"
+        if (key in relatedMusicHistory) return "tema ya sonado en la Radio"
+        return null
+    }
     private val youtubeMixSeeds = mutableSetOf<String>()
 
     /**
@@ -4842,8 +4908,23 @@ class PlayerManager @Inject constructor(
                 val inQueue = withContext(Dispatchers.Main) { queueItems.any { it.youtubeId == entry.id } }
                 if (inQueue || streamResolver.isKnownUnavailable(entry.id)) continue
                 val channel = entry.channel.removeSuffix(" - Topic").trim()
-                val artist = parseArtistFromTitle(entry.title) ?: channel.ifBlank { null }
+                // S039 -- el canal nunca cuenta como artista en la Radio.
+                val artist = parseArtistFromTitle(entry.title)
                 if (containsDislikedArtist(artist, entry.title)) continue
+                if (radioRelatedMusicMode) {
+                    val (recentArtistKeys, queuedSongKeys) = withContext(Dispatchers.Main) {
+                        queueItems.takeLast(10).mapNotNull { item ->
+                            (item.artist?.takeIf { it.isNotBlank() } ?: parseArtistFromTitle(item.title))
+                                ?.let { artistKeyOf(it) }
+                        }.toSet() to queueItems.map { songKeyOf(it.title, it.artist) }.toSet()
+                    }
+                    val rejection = relatedMusicRejection(entry, artist, recentArtistKeys, queuedSongKeys)
+                    if (rejection != null) {
+                        sharedResolveLog("Radio: relacionado descartado ($rejection): '${entry.title}' (${entry.id})")
+                        continue
+                    }
+                    rememberRelatedMusicSong(songKeyOf(entry.title, artist))
+                }
                 sharedResolveLog("Radio: de los relacionados de YouTube -> añadido '${entry.title}' (${entry.id})")
                 return QueueItem(
                     uri = StreamResolver.lazyUri(entry.id),
@@ -7658,6 +7739,16 @@ class PlayerManager @Inject constructor(
          * aplican -- ver `looksLikeNonSong()`.
          */
         /** S039 (H15) -- ver looksLikeDerivativeVersion(). Ya normalizadas (minúsculas, sin acentos). */
+        /** S039 -- criba de relacionados en música: mixes y recopilatorios que no pilla COMPILATION_TITLE_HINTS. Normalizadas. */
+        val RELATED_MUSIC_EXTRA_HINTS = listOf(
+            "mix", "videomix", "mixes", "hits", "essential", "collection",
+            "legends", "clasicos", "musica de los", "lo mejor del", "mejores canciones",
+            "en vivo completo", "live full", "full show", "remix compilation",
+        )
+        const val RELATED_MUSIC_PREFS = "radio_relacionados"
+        const val RELATED_MUSIC_HISTORY_KEY = "temas_sonados"
+        const val RELATED_MUSIC_HISTORY_MAX = 300
+
         val DERIVATIVE_VERSION_HINTS = listOf(
             "nightcore", "slowed", "sped up", "speed up", "8d", "8d audio",
             "karaoke", "bass boosted", "daycore", "reverb",

@@ -145,6 +145,33 @@ def resolve_av_stream_urls(youtube_url: str, cookies_path: str = None, max_heigh
         return video_url + "\t" + audio_url + "\t" + summary
 
 
+_DURATION_RE = None
+
+
+def _duration_in(node):
+    """
+    S039 -- first "m:ss" / "h:mm:ss" text inside node (the length badge
+    of a related video), in seconds; 0 if none.
+    """
+    global _DURATION_RE
+    if _DURATION_RE is None:
+        import re
+        _DURATION_RE = re.compile(r"^\d{1,2}(:\d{2}){1,2}$")
+    stack = [node]
+    while stack:
+        cur = stack.pop()
+        if isinstance(cur, dict):
+            stack.extend(cur.values())
+        elif isinstance(cur, list):
+            stack.extend(cur)
+        elif isinstance(cur, str) and _DURATION_RE.match(cur.strip()):
+            seconds = 0
+            for part in cur.strip().split(":"):
+                seconds = seconds * 60 + int(part)
+            return seconds
+    return 0
+
+
 def _related_from_next(node, out):
     """
     Walks a /next response collecting videos the way YouTube lists them
@@ -158,7 +185,8 @@ def _related_from_next(node, out):
             title = title.get("simpleText") or "".join(r.get("text", "") for r in title.get("runs", []))
             byline = cvr.get("longBylineText") or cvr.get("shortBylineText") or {}
             channel = "".join(r.get("text", "") for r in byline.get("runs", []))
-            out.append({"id": cvr["videoId"], "title": title, "channel": channel, "duration": 0})
+            out.append({"id": cvr["videoId"], "title": title, "channel": channel,
+                        "duration": _duration_in(cvr.get("lengthText") or cvr.get("thumbnailOverlays") or {})})
         lvm = node.get("lockupViewModel")
         if isinstance(lvm, dict) and lvm.get("contentType") == "LOCKUP_CONTENT_TYPE_VIDEO" and lvm.get("contentId"):
             meta = (lvm.get("metadata") or {}).get("lockupMetadataViewModel") or {}
@@ -169,7 +197,8 @@ def _related_from_next(node, out):
                 parts = rows[0].get("metadataParts") or []
                 if parts:
                     channel = ((parts[0].get("text") or {}).get("content")) or ""
-            out.append({"id": lvm["contentId"], "title": title, "channel": channel, "duration": 0})
+            out.append({"id": lvm["contentId"], "title": title, "channel": channel,
+                        "duration": _duration_in(lvm.get("contentImage") or {})})
         for v in node.values():
             _related_from_next(v, out)
     elif isinstance(node, list):
