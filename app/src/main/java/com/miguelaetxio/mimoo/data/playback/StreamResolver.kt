@@ -128,12 +128,13 @@ class StreamResolver @Inject constructor(
      * [youtubeId] (lista RD{id}), sin URLs de audio: hasta 50 entradas.
      * Miguel Ángel, 27/12: en modo vídeo la Radio sigue con esto.
      */
-    fun youtubeMix(youtubeId: String): List<MixEntry> {
+    fun youtubeMix(youtubeId: String, title: String): Pair<List<MixEntry>, String> {
         val json = Python.getInstance().getModule("resolver")
-            .callAttr("youtube_mix", youtubeId, cookiesManager.cookiesFilePathOrNull())
+            .callAttr("youtube_mix", youtubeId, cookiesManager.cookiesFilePathOrNull(), title)
             .toString()
-        val array = org.json.JSONArray(json)
-        return (0 until array.length()).map { i ->
+        val root = org.json.JSONObject(json)
+        val array = root.optJSONArray("entries") ?: org.json.JSONArray()
+        val entries = (0 until array.length()).map { i ->
             val o = array.getJSONObject(i)
             MixEntry(
                 id = o.optString("id"),
@@ -142,6 +143,7 @@ class StreamResolver @Inject constructor(
                 durationSec = o.optInt("duration"),
             )
         }.filter { it.id.length == 11 }
+        return entries to root.optString("diag")
     }
 
     /** Al volver a modo audio: el audio vuelve a resolverse solo. */

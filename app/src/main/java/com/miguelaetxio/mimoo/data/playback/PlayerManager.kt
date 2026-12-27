@@ -4829,12 +4829,15 @@ class PlayerManager @Inject constructor(
                     artworkUri = "https://i.ytimg.com/vi/${entry.id}/hqdefault.jpg",
                 )
             }
-            val seed = withContext(Dispatchers.Main) {
-                queueItems.asReversed().firstOrNull { !it.youtubeId.isNullOrBlank() && it.youtubeId !in youtubeMixSeeds }?.youtubeId
+            val seedItem = withContext(Dispatchers.Main) {
+                queueItems.asReversed().firstOrNull { !it.youtubeId.isNullOrBlank() && it.youtubeId !in youtubeMixSeeds }
             } ?: return null
+            val seed = seedItem.youtubeId!!
             youtubeMixSeeds += seed
             val entries = try {
-                streamResolver.youtubeMix(seed)
+                val (found, diag) = streamResolver.youtubeMix(seed, seedItem.title)
+                sharedResolveLog("modo vídeo: Mix de YouTube de $seed -- intentos: $diag")
+                found
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

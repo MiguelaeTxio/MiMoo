@@ -145,38 +145,65 @@ def resolve_av_stream_urls(youtube_url: str, cookies_path: str = None, max_heigh
         return video_url + "\t" + audio_url + "\t" + summary
 
 
-def youtube_mix(video_id: str, cookies_path: str = None) -> str:
+def youtube_mix(video_id: str, cookies_path: str = None, title: str = "") -> str:
     """
-    S039 (H15) -- YouTube's own "Mix" (radio) for a video: the
-    playlist RD{id} that YouTube builds from related videos. Flat
-    extraction (no stream URLs), up to 50 entries, as JSON list of
-    {id, title, channel, duration}.
+    S039 (H15) -- YouTube's own "Mix" (radio) for a video, as JSON
+    {"entries": [{id, title, channel, duration}], "diag": "..."}.
+    27/12: the first version (watch?v=ID&list=RDID only) returned 0
+    entries on the phone, so several URL forms are tried in order and
+    each attempt is described in "diag". If no form gives entries, a
+    YouTube search with the video title is used as related videos.
     ---
-    S039 (H15) -- el «Mix» de YouTube de un video (lista RD{id}, la que
-    YouTube arma con relacionados). Extraccion plana, hasta 50, como
-    JSON. Pedido por Miguel Angel el 27/12 para la Radio en modo video.
+    S039 (H15) -- el «Mix» de YouTube de un video. El 27/12 la primera
+    version devolvio 0 en el movil: se prueban varias formas de URL en
+    orden, se describe cada intento en "diag" y, si ninguna da nada, se
+    usa una busqueda en YouTube con el titulo del video.
     """
     import json
-    url = "https://www.youtube.com/watch?v=%s&list=RD%s" % (video_id, video_id)
-    options = {
-        "extract_flat": "in_playlist",
-        "playlistend": 50,
-        "quiet": True,
-        "no_warnings": True,
-    }
-    if cookies_path and os.path.isfile(cookies_path):
-        options["cookiefile"] = cookies_path
-    with yt_dlp.YoutubeDL(options) as ydl:
-        info = ydl.extract_info(url, download=False)
-    out = []
-    for e in info.get("entries") or []:
-        vid = e.get("id")
-        if not vid or len(vid) != 11:
+    import re
+    attempts = [
+        "https://www.youtube.com/watch?v=%s&list=RD%s" % (video_id, video_id),
+        "https://www.youtube.com/watch?v=%s&list=RD%s&start_radio=1" % (video_id, video_id),
+        "https://music.youtube.com/watch?v=%s&list=RDAMVM%s" % (video_id, video_id),
+    ]
+    clean_title = re.sub(r"[\[\(].*?[\]\)]", " ", title or "")
+    clean_title = re.sub(r"\bS\d+E\d+\b|\b\d{3,4}p\b|\bHD\b", " ", clean_title, flags=re.I)
+    clean_title = re.sub(r"\s+", " ", clean_title).strip(" -|")
+    if clean_title:
+        attempts.append("ytsearch25:" + clean_title)
+    diag = []
+    for url in attempts:
+        options = {
+            "extract_flat": "in_playlist",
+            "noplaylist": False,
+            "playlistend": 50,
+            "quiet": True,
+            "no_warnings": True,
+        }
+        if cookies_path and os.path.isfile(cookies_path):
+            options["cookiefile"] = cookies_path
+        try:
+            with yt_dlp.YoutubeDL(options) as ydl:
+                info = ydl.extract_info(url, download=False)
+        except Exception as e:
+            diag.append("%s -> error %s: %s" % (url, type(e).__name__, str(e)[:150]))
             continue
-        out.append({
-            "id": vid,
-            "title": e.get("title") or "",
-            "channel": e.get("channel") or e.get("uploader") or "",
-            "duration": e.get("duration") or 0,
-        })
-    return json.dumps(out, ensure_ascii=False)
+        out = []
+        for e in (info or {}).get("entries") or []:
+            if not isinstance(e, dict):
+                continue
+            vid = e.get("id")
+            if not vid or len(vid) != 11 or vid == video_id:
+                continue
+            out.append({
+                "id": vid,
+                "title": e.get("title") or "",
+                "channel": e.get("channel") or e.get("uploader") or "",
+                "duration": e.get("duration") or 0,
+            })
+        diag.append("%s -> %s tipo=%s extractor=%s entradas=%d" % (
+            url, "ok" if out else "vacio", (info or {}).get("_type"),
+            (info or {}).get("extractor_key"), len(out)))
+        if out:
+            return json.dumps({"entries": out, "diag": " | ".join(diag)}, ensure_ascii=False)
+    return json.dumps({"entries": [], "diag": " | ".join(diag)}, ensure_ascii=False)
