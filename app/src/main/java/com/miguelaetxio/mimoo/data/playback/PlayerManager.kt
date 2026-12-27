@@ -1106,6 +1106,23 @@ class PlayerManager @Inject constructor(
                     youtubeMixPending.clear()
                     youtubeMixSeeds.clear()
                     youtubeRelatedExhausted = false
+                    // S039 -- Miguel Ángel, 27/12: con música, los
+                    // relacionados de YouTube repiten artistas y temas y
+                    // meten recopilatorios; la Radio por artistas de
+                    // antes iba mejor. Con documentales y vídeos
+                    // temáticos los relacionados sí van bien. Así que:
+                    // tema con artista identificado -> Radio por
+                    // artistas; sin artista (no es música) ->
+                    // relacionados de YouTube.
+                    radioUsesYoutubeRelated = currentItem?.artist.isNullOrBlank()
+                    val radioMode = if (radioUsesYoutubeRelated) {
+                        "relacionados de YouTube (sin artista identificado)"
+                    } else {
+                        "por artistas (artista: ${currentItem?.artist})"
+                    }
+                    managerScope.launch {
+                        RadioDebugLogger.log(appContext, storageManager, "Radio: modo $radioMode")
+                    }
                     // H15 -- una pista propia nueva del usuario vuelve
                     // siempre al modo automático, aunque la sesión
                     // anterior fuera de ancla manual.
@@ -2487,7 +2504,7 @@ class PlayerManager @Inject constructor(
                     // suelto, audio o vídeo) sigue como YouTube, con sus
                     // relacionados. Si YouTube no da nada (sin id, sin
                     // red...), sigue la Radio de siempre por artistas.
-                    if (!manualAnchorActive && !youtubeRelatedExhausted) {
+                    if (!manualAnchorActive && radioUsesYoutubeRelated && !youtubeRelatedExhausted) {
                         val mixItem = fetchYoutubeMixTrack()
                         if (mixItem == null) {
                             youtubeRelatedExhausted = true
@@ -4806,6 +4823,8 @@ class PlayerManager @Inject constructor(
     private val youtubeMixPending = ArrayDeque<StreamResolver.MixEntry>()
     /** S039 (H15) -- los relacionados no dieron más en esta sesión de Radio. */
     private var youtubeRelatedExhausted = false
+    /** S039 -- la sesión de Radio sigue los relacionados (solo si el tema no es música identificada). */
+    @Volatile private var radioUsesYoutubeRelated = false
     private val youtubeMixSeeds = mutableSetOf<String>()
 
     /**
