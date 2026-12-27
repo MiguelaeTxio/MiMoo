@@ -21,3 +21,4 @@ Thumbs.db
 # Bytecode Python generado localmente (verificacion py_compile) -- nunca versionar
 __pycache__/
 *.pyc
+tools/youtube_related_probe.log

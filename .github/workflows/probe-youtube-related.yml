@@ -1,0 +1,34 @@
+name: Probar relacionados / Mix de YouTube
+
+# S039 (H15) -- disparo manual. Prueba las formas de sacar los
+# relacionados de un vídeo (yt-dlp Mix, InnerTube next) y commitea el
+# informe tools/youtube_related_probe.md: solo ids y títulos públicos.
+on:
+  workflow_dispatch:
+    inputs:
+      ytdlp_version:
+        description: "Versión de yt-dlp (la del móvil)"
+        default: "2026.12.12"
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install "yt-dlp==${{ inputs.ytdlp_version }}"
+      - run: python3 tools/probe_youtube_related.py
+      - name: Commitear el informe
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tools/youtube_related_probe.md || true
+          git diff --cached --quiet && exit 0
+          git commit -m "data(H15): informe de la prueba de relacionados / Mix de YouTube"
+          git pull --rebase origin main && git push origin main
